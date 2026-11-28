@@ -103,7 +103,7 @@ import arrowUp from "../Images/arrow_up.svg";
 import arrowUpLeft from "../Images/arrow_up_left.svg";
 import arrowUpRight from "../Images/arrow_up_right.svg";
 import selectButton from "../Images/select_button.png";
-import { presetUserObject } from "../userObjects.js";
+import { presetUserObject, userObjectMaxRange } from "../userObjects.js";
 import { loadMusicFonts } from "../musicFonts.js";
 
 const msgAtLeastFiveColumns = "There must be at least 5 columns.";
@@ -156,7 +156,8 @@ let createLevelStonesPages = 2;
 let createLevelTicks = -1;
 let createLevelTranspose = 0;
 let createLevelVolume = 90;
-let createLevelUserObjectPages = 2;
+let createLevelUserObjectPagesA = 2;
+let createLevelUserObjectPagesB = 3;
 let createLevelWaterPages = 2;
 let ctx;
 let ignoreGravity = true;
@@ -1372,15 +1373,25 @@ function BalPage() {
             break;
           case 10:
             // User objects
-            switch (globalVars.createLevelUserObjectPage) {
+            switch (globalVars.createLevelUserObjectPageA) {
               case 2:
-                arr1 = [263, 2151, 2225, 2226, 2224, 2133, 2208, 2300, 2301, 2302, 2144, 2303, 2304, 0, 0, 2222];
-                arr2 = [2242, 2243, 2244, 2245, 2252, 2253, 2254, 2246, 2247, 2248, 2249, 2250, 2251, 2255, 0, 2101];
+                arr1 = [2304, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2222, 2101];
                 break;
               default:
                 // page 1
-                arr1 = [263, 2151, 2225, 2226, 2224, 2133, 2208, 2300, 2301, 2302, 2144, 2303, 2304, 0, 0, 2222];
-                arr2 = [2227, 2228, 2229, 2230, 2231, 2232, 2233, 2234, 2235, 2236, 2237, 2238, 2239, 2240, 2241, 2101];
+                arr1 = [263, 2092, 2215, 2151, 2225, 2226, 2224, 2133, 2208, 2300, 2301, 2302, 2144, 2303, 2222, 2101];
+                break;
+            }
+            switch (globalVars.createLevelUserObjectPageB) {
+              case 2:
+                arr2 = [2241, 2242, 2243, 2244, 2245, 2252, 2253, 2254, 2246, 2247, 2248, 2249, 2250, 2251, 2100, 2101];
+                break;
+              case 3:
+                arr2 = [2255, 2256, 2257, 2258, 2259, 2260, 2261, 0, 0, 0, 0, 0, 0, 0, 2100, 2101];
+                break;
+              default:
+                // page 1
+                arr2 = [2227, 2228, 2229, 2230, 2231, 2232, 2233, 2234, 2235, 2236, 2237, 2238, 2239, 2240, 2100, 2101];
                 break;
             }
             break;
@@ -3753,7 +3764,7 @@ function BalPage() {
                   }
                 }
 
-                if (createLevelObject >= 2227 && createLevelObject <= 2255) {
+                if (createLevelObject >= 2227 && createLevelObject <= 2261) {
                   deleteIfLava(backData, gameInfo, column, row);
                   deleteIfSeaAnemone(backData, gameInfo, column, row);
                   deleteIfPurpleTeleport(backData, gameInfo, column, row);
@@ -3850,6 +3861,24 @@ function BalPage() {
                       break;
                     case 2255:
                       presetUserObject(obj, "spike1");
+                      break;
+                    case 2256:
+                      presetUserObject(obj, "ghost1");
+                      break;
+                    case 2257:
+                      presetUserObject(obj, "ghost2");
+                      break;
+                    case 2258:
+                      presetUserObject(obj, "ghost3");
+                      break;
+                    case 2259:
+                      presetUserObject(obj, "ghost4");
+                      break;
+                    case 2260:
+                      presetUserObject(obj, "ghost5");
+                      break;
+                    case 2261:
+                      presetUserObject(obj, "ghost6");
                       break;
                     default:
                       break;
@@ -4634,6 +4663,31 @@ function BalPage() {
             }
           }
           switch (createLevelObject) {
+            case 2092:
+              ok = false;
+              if (row > 0) {
+                newValue = await showSelect("User objects", "Mode:", ["static", "move to player"], 0);
+                if (newValue !== null) {
+                  createLevelMode = removeChar(newValue, " ");
+                  ok = true;
+                }
+              }
+              handleCancel();
+              break;
+            case 2215:
+              ok = false;
+              if (row > 0) {
+                if (createLevelRange < 1 || createLevelRange > userObjectMaxRange) {
+                  createLevelRange = 1;
+                }
+                newValue = await showInput("User objects", "Range", createLevelRange.toString());
+                if (newValue !== null) {
+                  createLevelRange = tryParseInt(newValue, -1);
+                  ok = checkInt(createLevelRange, 1, userObjectMaxRange);
+                }
+              }
+              handleCancel();
+              break;
             case 2224:
               ok = false;
               if (row > 0) {
@@ -4740,6 +4794,34 @@ function BalPage() {
             // Info
             createLevelObject = -5;
             break;
+          case 2100:
+            // Previous
+            if (row === 0) {
+              globalVars.createLevelMenuPage--;
+              if (globalVars.createLevelMenuPage < 1) {
+                globalVars.createLevelMenuPage = createLevelMenuPages;
+              }
+              fillMenu(1);
+              updateCreateLevelCanvas();
+              createLevelObject = -1;
+            } else if (createLevelMenu === menuToNumber("userobjects")) {
+              if (row === 1) {
+                globalVars.createLevelUserObjectPageA--;
+                if (globalVars.createLevelUserObjectPageA < 1) {
+                  globalVars.createLevelUserObjectPageA = createLevelUserObjectPagesA;
+                }
+              }
+              if (row === 2) {
+                globalVars.createLevelUserObjectPageB--;
+                if (globalVars.createLevelUserObjectPageB < 1) {
+                  globalVars.createLevelUserObjectPageB = createLevelUserObjectPagesB;
+                }
+              }
+              fillMenu(menuToNumber("userobjects"));
+              updateCreateLevelCanvas();
+              createLevelObject = -1;
+            }
+            break;
           case 2101:
             // Next
             if (row === 0) {
@@ -4790,9 +4872,17 @@ function BalPage() {
               updateCreateLevelCanvas();
               createLevelObject = -1;
             } else if (createLevelMenu === menuToNumber("userobjects")) {
-              globalVars.createLevelUserObjectPage++;
-              if (globalVars.createLevelUserObjectPage > createLevelUserObjectPages) {
-                globalVars.createLevelUserObjectPage = 1;
+              if (row === 1) {
+                globalVars.createLevelUserObjectPageA++;
+                if (globalVars.createLevelUserObjectPageA > createLevelUserObjectPagesA) {
+                  globalVars.createLevelUserObjectPageA = 1;
+                }
+              }
+              if (row === 2) {
+                globalVars.createLevelUserObjectPageB++;
+                if (globalVars.createLevelUserObjectPageB > createLevelUserObjectPagesB) {
+                  globalVars.createLevelUserObjectPageB = 1;
+                }
               }
               fillMenu(menuToNumber("userobjects"));
               updateCreateLevelCanvas();

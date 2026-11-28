@@ -260,10 +260,11 @@ export function copyCell(backData, gameData, gameInfo, x1, y1, x2, y2) {
                 target.direction = source.direction;
                 target.gameOverMode = source.gameOverMode;
                 target.group = source.group;
-                target.id = source.id;
+                target.id = source.id;                
+                target.mode = source.mode;
                 target.movable = source.movable;
                 setArray(target.parameters, source.parameters);
-                target.rotation = source.rotation;
+                target.range = source.range;
                 target.shape = source.shape;
             }
             break;

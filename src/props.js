@@ -15,7 +15,7 @@ import { objectNumberToObjectName } from "./objects.js"
 import { pistonModes } from "./pistons.js";
 import { pusherDirections, pusherModes } from "./pushers.js";
 import { tropicalFishStripes, tropicalFishTailStripes } from "./tropicalFish.js";
-import { gameOverModes, userObjectDirections } from "./userObjects.js";
+import { gameOverModes, userObjectDirections, userObjectMaxRange, userObjectModes } from "./userObjects.js";
 import { setArray } from "./utils.js";
 
 export function setProp(gameData, gameInfo, x, y, prop, value, message) {
@@ -285,6 +285,9 @@ export function setProp(gameData, gameInfo, x, y, prop, value, message) {
             if (isPusher && !pusherModes().includes(value)) {
                 error = true;
             }
+            if (isUserObject && !userObjectModes().includes(value)) {
+                error = true;
+            }
             break;
         case "eyeOffsetX":
         case "eyeOffsetY":
@@ -316,6 +319,9 @@ export function setProp(gameData, gameInfo, x, y, prop, value, message) {
                 error = true;
             }
             if (isFlamethrower && ((value < 1) || (value > flamethrowerMaxRange))) {
+                error = true;
+            }
+            if (isUserObject && ((value < 1) || (value > userObjectMaxRange))) {
                 error = true;
             }
             break;
@@ -431,7 +437,7 @@ export function setProp(gameData, gameInfo, x, y, prop, value, message) {
         list = "tropicalFish";
     }
     if (isUserObject && ["activeSides", "canFall", "color1", "color2", "combustible", "delIfNearSameId", "direction",
-        "gameOverMode", "group", "id", "movable",].includes(prop)) {
+        "gameOverMode", "group", "id", "mode", "movable", "range"].includes(prop)) {
         list = "userObjects";
     }
 

@@ -21,7 +21,7 @@ import { seaAnemonesPalettes, seaAnemonesShapes } from "./seaAnemone.js";
 import { maxStonePatterns } from "./stonePatterns.js";
 import { deleteIfPurpleTeleport, getPurpleTeleportColor } from "./teleports.js";
 import { tropicalFishFinVariations, tropicalFishShapes, tropicalFishPalettes, tropicalFishStripes, tropicalFishTails, tropicalFishTailStripes } from "./tropicalFish.js";
-import { gameOverModes, userObjectDirections, userObjectShapes } from "./userObjects.js";
+import { gameOverModes, userObjectDirections, userObjectMaxRange, userObjectModes, userObjectShapes } from "./userObjects.js";
 import { randomInt, setArray, tryParseInt } from "./utils.js";
 
 export const series1Start = 200;
@@ -48,7 +48,7 @@ export const seriesMusic1End = 3207;
 export const series4Start = 700;
 export const series4End = 749;
 export const series5Start = 3300;
-export const series5End = 3323;
+export const series5End = 3324;
 export const series6Start = 5000;
 export const series6End = 5028;
 export const seriesEasy2Start = 6000;
@@ -401,6 +401,7 @@ export function checkSettings(data, settings) {
     { name: "$userint4", params: 1, xy: false, yesno: -1 },
     { name: "$userkey1", params: 0, xy: false, yesno: -1 },
     { name: "$userkey2", params: 0, xy: false, yesno: -1 },
+    { name: "$userobjectmode", params: 3, xy: true, yesno: -1 },
     { name: "$value", params: 0, xy: true, yesno: -1 },
     { name: "$whiteballdisplayoverride", params: 0, xy: false, yesno: -1 },
   ];
@@ -690,7 +691,7 @@ export function checkSettings(data, settings) {
               break;
             case "$gameticks":
               if (!["brownball", "conveyorbelt", "disappearingstone", "fish", "elevator", "ice", "lava", "message",
-                "mover", "phaseability", "pinkball", "piston", "pusher", "timebomb", "tropicalfish", "yellowslowdowner"].includes(valuesLowerCase[0])) {
+                "mover", "phaseability", "pinkball", "piston", "pusher", "timebomb", "tropicalfish", "userobject", "yellowslowdowner"].includes(valuesLowerCase[0])) {
                 msg += `${settingNr(i)}Invalid value ${values[0]} for object name.\n`;
               }
               gameTicks = tryParseInt(values[1], -1);
@@ -935,8 +936,15 @@ export function checkSettings(data, settings) {
                     msg += `${settingNr(i)}Invalid value ${values[2]} for range.\n`;
                   }
                   break;
+                case "Ӿ":
+                case 263:
+                  val_int = tryParseInt(values[2], -1);
+                  if ((val_int < 1) || (val_int > userObjectMaxRange)) {
+                    msg += `${settingNr(i)}Invalid value ${values[2]} for range.\n`;
+                  }
+                  break;
                 default:
-                  msg += `${settingNr(i)}No detector or flamethrower found at the coordinates ${x}, ${y}.\n`;
+                  msg += `${settingNr(i)}No detector, flamethrower or user object found at the coordinates ${x}, ${y}.\n`;
                   break;
               }
               break;
@@ -1080,6 +1088,14 @@ export function checkSettings(data, settings) {
               val_int = tryParseInt(value, null);
               if (val_int === null) {
                 msg += `${settingNr(i)}Invalid value ${value} for userInt${name.slice(name.length - 1)}.\n`;
+              }
+              break;
+            case "$userobjectmode":
+              if (!userObjectModes().includes(valuesLowerCase[2])) {
+                msg += `${settingNr(i)}Invalid user object mode ${values[2]}.\n`;
+              }
+              if (validXY && !["Ӿ", 263].includes(data[y][x])) {
+                msg += `${settingNr(i)}No user object found at the coordinates ${x}, ${y}.\n`;
               }
               break;
             case "$value":
@@ -1826,6 +1842,7 @@ export function loadLevelSettings(backData, gameData, gameInfo, gameVars, levelS
         case "$movermode":
         case "$pistonmode":
         case "$pushermode":
+        case "$userobjectmode":
           if (values.length !== 3 || !validXY) {
             break;
           }
@@ -2043,6 +2060,9 @@ export function loadLevelSettings(backData, gameData, gameInfo, gameVars, levelS
                 break;
               case "tropicalfish":
                 gameVars.tropicalFishCountToOverride = gameTicks;
+                break;
+              case "userobject":
+                gameVars.userObjectCountTo = gameTicks;
                 break;
               case "yellowslowdowner":
                 gameVars.yellowSlowdownerDurationTicks = gameTicks;

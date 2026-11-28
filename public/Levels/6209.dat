@@ -1,8 +1,16 @@
 $extra: 1
 $stonepattern: 9
-$answer: 10, 2, C
 $answer: 8, 2, A
 $answer: 9, 2, B
+$answer: 10, 2, C
+$activesides: 12, 1, left
+$display: 12, 1, stone
+$detectormode: 12, 1, blueball
+$movable: 12, 1, no
+$onetime: 12, 1, yes
+$range: 12, 1, 5
+$target: 12, 1, command
+$value: 12, 1, random, userInt1, 1, 3
 $condition: 14, 1, userInt1 = 1
 $display: 14, 1, stone
 $movable: 14, 1, no
@@ -52,12 +60,6 @@ $display: 12, 5, stone
 $group: 12, 5, 3
 $detectormode: 12, 5, blueball
 $movable: 12, 5, no
-$display: 10, 10, stone
-$detectormode: 10, 10, blueball
-$movable: 10, 10, no
-$onetime: 10, 10, yes
-$target: 10, 10, command
-$value: 10, 10, random, userInt1, 1, 3
 $activesides: 3, 8, bottom
 $condition: 3, 8, answer = A
 $display: 3, 8, stone
@@ -66,14 +68,12 @@ $detectormode: 3, 8, purpleball
 $movable: 3, 8, no
 $target: 3, 8, command
 $value: 3, 8, delete, PurpleBalls, rel, 0, 1 | delete,  UserObject, rellist, -1, 1, -2, 1
-$activesides: 12, 1, left
-$display: 12, 1, stone
-$detectormode: 12, 1, blueball
-$movable: 12, 1, no
-$onetime: 12, 1, yes
-$range: 12, 1, 5
-$target: 12, 1, command
-$value: 12, 1, random, userInt1, 1, 3
+$display: 10, 10, stone
+$detectormode: 10, 10, blueball
+$movable: 10, 10, no
+$onetime: 10, 10, yes
+$target: 10, 10, command
+$value: 10, 10, random, userInt1, 1, 3
 $movable: 4, 4, no
 $range: 4, 4, 1
 $group: 7, 4, 2
@@ -102,39 +102,46 @@ $instrument: 10, 6, piano, 90
 $musicbox: 10, 6, near, 5
 $notes: 10, 6, D4, F4, E4, A4, D5, -, -, -
 $repeat: 10, 6, no
-$direction: 1, 1, up
+$color1: 1, 1, #263445
+$color2: 1, 1, #F5F7FA
 $movable: 1, 1, no
 $parameters: 1, 1, 20,4,0,0
 $shape: 1, 1, 7
-$direction: 2, 1, up
+$color1: 2, 1, #263445
+$color2: 2, 1, #F5F7FA
 $id: 2, 1, 6
 $movable: 2, 1, no
 $parameters: 2, 1, 0,0,0,0
 $shape: 2, 1, 7
-$direction: 3, 1, up
+$color1: 3, 1, #263445
+$color2: 3, 1, #F5F7FA
 $id: 3, 1, 6
 $movable: 3, 1, no
 $parameters: 3, 1, 0,0,0,0
 $shape: 3, 1, 7
-$direction: 4, 1, up
+$color1: 4, 1, #263445
+$color2: 4, 1, #F5F7FA
 $id: 4, 1, 6
 $movable: 4, 1, no
 $parameters: 4, 1, 0,0,0,0
 $shape: 4, 1, 7
-$direction: 5, 1, up
+$color1: 5, 1, #263445
+$color2: 5, 1, #F5F7FA
 $id: 5, 1, 6
 $movable: 5, 1, no
 $parameters: 5, 1, 0,0,0,0
 $shape: 5, 1, 7
-$direction: 2, 9, up
+$color1: 1, 9, #263445
+$color2: 1, 9, #F5F7FA
+$movable: 1, 9, no
+$parameters: 1, 9, 20,4,0,0
+$shape: 1, 9, 7
+$color1: 2, 9, #263445
+$color2: 2, 9, #F5F7FA
 $id: 2, 9, 6
 $movable: 2, 9, no
 $parameters: 2, 9, 1,2,0,0
 $shape: 2, 9, 7
-$direction: 1, 9, up
-$movable: 1, 9, no
-$parameters: 1, 9, 20,4,0,0
-$shape: 1, 9, 7
 111111111111111
 1ӾӾӾӾӾ1     ђ1ђ
 1       ҹҹҹ 11ђ

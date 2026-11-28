@@ -289,6 +289,11 @@ function buildLevelText(backData, gameData, gameInfo, gameVars) {
         }
     }
 
+    if (gameVars.userObjectCountTo !== 12) {
+        line = `$gameticks: userobject, ${gameVars.userObjectCountTo}`;
+        lines.push(line);
+    }
+
     if (gameVars.whiteBallDisplayOverride !== "none") {
         line = `$whiteballdisplayoverride: ${gameVars.whiteBallDisplayOverride}`;
         lines.push(line);
@@ -880,7 +885,7 @@ function buildLevelText(backData, gameData, gameInfo, gameVars) {
         if (userObject.direction !== "up") {
             line = `$direction: ${coordinates}, ${userObject.direction}`;
             lines.push(line);
-        }
+        }        
         if (userObject.gameOverMode !== "none") {
             line = `$gameovermode: ${coordinates}, ${userObject.gameOverMode}`;
             lines.push(line);
@@ -893,12 +898,20 @@ function buildLevelText(backData, gameData, gameInfo, gameVars) {
             line = `$id: ${coordinates}, ${userObject.id}`;
             lines.push(line);
         }
+        if (userObject.mode !== "static") {
+            line = `$userobjectmode: ${coordinates}, ${userObject.mode}`;
+            lines.push(line);
+        }
         if (!userObject.movable) {
             line = `$movable: ${coordinates}, no`;
             lines.push(line);
         }
         if (JSON.stringify(userObject.parameters) !== JSON.stringify([50, 50, 50, 50])) {
             line = `$parameters: ${coordinates}, ${userObject.parameters}`;
+            lines.push(line);
+        }
+        if (userObject.range !== 5) {
+            line = `$range: ${coordinates}, ${userObject.range}`;
             lines.push(line);
         }
         if (userObject.shape !== 1) {

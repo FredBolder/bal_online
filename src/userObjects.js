@@ -1,10 +1,10 @@
-import { findElementByCoordinates, getGameDataValue, hasWeightAbove, hasWeightBelow } from "./balUtils";
+import { findElementByCoordinates, getGameDataValue, hasWeightAbove, hasWeightBelow, moveObject } from "./balUtils";
 import { drawBricks } from "./bricks.js";
 import { drawStone } from "./drawObjects";
 import { hasForceLeft, hasForceRight } from "./force.js";
 import { globalVars } from "./glob";
-import { midPoint } from "./graphicUtils.js";
-import { setArray } from "./utils";
+import { dist, midPoint } from "./graphicUtils.js";
+import { setArray, tryParseInt } from "./utils";
 
 export function checkUserObjects(backData, gameData, gameInfo, gameVars) {
   let gameOver = false;
@@ -343,7 +343,7 @@ function drawClef(context, x, y, lineDistance, color, clef) {
   drawMusicGlyph(context, x, y, lineDistance, color, symbol, baselineOffset);
 }
 
-export function drawGhost(ctx, xmin, ymin, xmax, ymax, parameters) {
+export function drawGhost(ctx, xmin, ymin, xmax, ymax, parameters, color1, color2) {
   if (!Array.isArray(parameters)) {
     return;
   }
@@ -353,7 +353,6 @@ export function drawGhost(ctx, xmin, ymin, xmax, ymax, parameters) {
   }
 
   const p1 = parameters[0] * 0.01;
-  const p2 = parameters[1] * 0.01;
 
   const w = xmax - xmin;
   const h = ymax - ymin;
@@ -366,62 +365,195 @@ export function drawGhost(ctx, xmin, ymin, xmax, ymax, parameters) {
   const ghostHeight = size * 0.85;
 
   const topY = yc - size * 0.455;
-  const middleY = topY + ghostHeight * 0.5;
+  const middleY = topY + (ghostHeight * 0.5);
   const bottomY = topY + ghostHeight;
 
   const rx = ghostWidth * 0.5;
   const leftX = xc - rx;
   const rightX = xc + rx;
 
-  // Sides
-  const sideRadius = ghostHeight * 2;
-  const sideAngle = Math.asin((bottomY - middleY) / sideRadius);
-  const offset = sideRadius * (1 - Math.cos(sideAngle));
+  const bottom = parameters[3];
+  let bottomWidthFactor = 0.4;
+  switch (bottom) {
+    case 3:
+    case 4:
+      bottomWidthFactor = 0.65;
+      break;
+    case 5:
+      bottomWidthFactor = 0.5;
+      break;
+    case 6:
+      bottomWidthFactor = 0.1;
+      break;
+    case 8:
+      bottomWidthFactor = 0.55;
+      break;
+    case 9:
+    case 10:
+      bottomWidthFactor = 0.6;
+      break;
+    default:
+      break;
+  }
 
-  const bottomLeft = leftX + offset;
-  const bottomRight = rightX - offset;
+  // Sides
+
+  const bottomLeft = xc - (ghostWidth * bottomWidthFactor);
+  const bottomRight = xc + (ghostWidth * bottomWidthFactor);
 
   ctx.beginPath();
-  ctx.fillStyle = "white";
+  ctx.fillStyle = color1;
 
   // Top
   ctx.ellipse(xc, middleY, rx, ghostHeight * 0.5, 0, Math.PI, 0, false);
 
   // Right side
-  ctx.arc(rightX - sideRadius, middleY, sideRadius, 0, sideAngle);
+  if (bottom === 11) {
+    const cp1x = rightX;
+    const cp1y = ((bottomY - middleY) / 3) + middleY;
+    const cp2x = rightX - (size * 0.1);
+    const cp2y = (((bottomY - middleY) * 2) / 3) + middleY;
+    ctx.bezierCurveTo(cp1x, cp1y, cp2x, cp2y, xmax - (size * 0.8), bottomY);
+  } else {
+    ctx.quadraticCurveTo(rightX, (middleY + bottomY) / 2, bottomRight, bottomY);
+  }
 
   // Bottom
-  const segments = 3;
+  let segments = 3;
+  let yp = bottomY + (ghostHeight * 0.1);
+  switch (bottom) {
+    case 1:
+    case 4:
+    case 5:
+      segments = 4;
+      break;
+    case 2:
+    case 3:
+    case 6:
+      segments = 1;
+      yp = bottomY + (ghostHeight * 0.05);
+      break;
+    case 7:
+      yp = bottomY + (ghostHeight * 0.05);
+      break;
+    case 8:
+      segments = 3;
+      yp = bottomY + (ghostHeight * 0.05);
+      break;
+    case 9:
+      segments = 5;
+      yp = bottomY + (ghostHeight * 0.05);
+      break;
+    case 10:
+      segments = 4;
+      yp = bottomY + (ghostHeight * 0.15);
+      break;
+    case 11:
+      segments = 0;
+      break;
+    default:
+      break;
+  }
   const segmentWidth = (bottomRight - bottomLeft) / segments;
 
   for (let i = 0; i < segments; i++) {
-    const x = bottomRight - segmentWidth * (i + 0.5);
-    ctx.arc(x, bottomY, segmentWidth * 0.5, 0, Math.PI);
+    const x = bottomRight - segmentWidth * (i + 1);
+    const xp = bottomRight - segmentWidth * (i + 0.5);
+    ctx.quadraticCurveTo(xp, yp, x, bottomY);
   }
 
   // Left side
-  ctx.arc(leftX + sideRadius, middleY, sideRadius, Math.PI - sideAngle, Math.PI);
+  if (bottom === 11) {
+    const cp1x = leftX + (size * 0.15);
+    const cp1y = (((bottomY - middleY) * 2) / 3) + middleY;
+    const cp2x = leftX;
+    const cp2y = ((bottomY - middleY) / 3) + middleY;
+    ctx.bezierCurveTo(cp1x, cp1y, cp2x, cp2y, leftX, middleY);
+  } else {
+    ctx.quadraticCurveTo(leftX, (middleY + bottomY) / 2, leftX, middleY);
+  }
 
   ctx.closePath();
-  ctx.fill();
+  if (globalVars.debug) {
+    ctx.stroke();
+  } else {
+    ctx.fill();
+    if (bottom === 11) {
+      ctx.stroke();
+    }
+  }
 
   // Eyes
+
+  // Default 0
+  let eyeAngleStart = 0;
+  let eyeAngleEnd = Math.PI * 2;
+  let eyeRotation = p1 * Math.PI;
+  let eyeRX = ghostWidth * 0.07;
+  let eyeRY = ghostHeight * 0.09;
+  let eyeX = ghostWidth * 0.2;
+  let eyeY = topY + ghostHeight * 0.3;
+
+  switch (parameters[1]) {
+    case 1:
+      eyeAngleStart = 0;
+      eyeAngleEnd = Math.PI;
+      eyeRX = ghostWidth * 0.11;
+      eyeX = ghostWidth * 0.17;
+      break;
+    case 2:
+      eyeRX = ghostWidth * 0.10;
+      eyeRY = ghostHeight * 0.08;
+      break;
+    case 3:
+      eyeRX = ghostWidth * 0.08;
+      eyeRY = ghostHeight * 0.07;
+      eyeX = ghostWidth * 0.15;
+      break;
+    case 4:
+      eyeAngleStart = 1.9 * Math.PI;
+      eyeAngleEnd = 1.1 * Math.PI;
+      eyeRX = ghostWidth * 0.11;
+      eyeX = ghostWidth * 0.17;
+      break;
+    case 5:
+      eyeRY = ghostHeight * 0.08;
+      eyeX = ghostWidth * 0.17;
+      eyeY = topY + ghostHeight * 0.31;
+      break;
+    case 6:
+      eyeRX = ghostWidth * 0.07;
+      eyeRY = ghostHeight * 0.06;
+      eyeX = ghostWidth * 0.15;
+      break;
+    default:
+      break;
+  }
+
   ctx.beginPath();
-  ctx.fillStyle = "black";
-
-  const eyeAngle = p1 * Math.PI;
-  const eyeY = topY + ghostHeight * 0.3;
-  const eyeX = ghostWidth * 0.2;
-  const eyeRX = ghostWidth * (0.07 + (0.05 * p2));
-  const eyeRY = ghostHeight * 0.09;
-
-  ctx.ellipse(xc - eyeX, eyeY, eyeRX, eyeRY, eyeAngle, 0, Math.PI * 2);
-  ctx.ellipse(xc + eyeX, eyeY, eyeRX, eyeRY, Math.PI - eyeAngle, 0, Math.PI * 2);
-  ctx.fill();
+  ctx.fillStyle = color2;
+  if (parameters[1] === 5) {
+    ctx.ellipse(xc - eyeX, eyeY, eyeRX, eyeRY * 1.4, eyeRotation, 0, Math.PI, true);
+    ctx.ellipse(xc - eyeX, eyeY, eyeRX, eyeRY * 0.6, eyeRotation, 0, Math.PI, false);
+    ctx.fill();
+    ctx.beginPath();
+    ctx.fillStyle = color2;
+    ctx.ellipse(xc + eyeX, eyeY, eyeRX, eyeRY * 1.4, -eyeRotation, 0, Math.PI, true);
+    ctx.ellipse(xc + eyeX, eyeY, eyeRX, eyeRY * 0.6, -eyeRotation, 0, Math.PI, false);
+    ctx.fill();
+  } else {
+    ctx.ellipse(xc - eyeX, eyeY, eyeRX, eyeRY, eyeRotation, eyeAngleStart, eyeAngleEnd);
+    ctx.fill();
+    ctx.beginPath();
+    ctx.fillStyle = color2;
+    ctx.ellipse(xc + eyeX, eyeY, eyeRX, eyeRY, - eyeRotation, eyeAngleStart, eyeAngleEnd);
+    ctx.fill();
+  }
 
   // Mouth
+  const mouth = parameters[2];
 
-  // Default (1)
+  // Default 1
   let mouthAngleStart = Math.PI;
   let mouthAngleEnd = 0;
   let mouthRX = ghostWidth * 0.1;
@@ -436,14 +568,142 @@ export function drawGhost(ctx, xmin, ymin, xmax, ymax, parameters) {
       mouthRY = ghostHeight * 0.1;
       mouthY = eyeY + (ghostHeight * 0.18);
       break;
+    case 3:
+      mouthY = eyeY + (ghostHeight * 0.18);
+      break;
+    case 4:
+      mouthAngleStart = 0;
+      mouthAngleEnd = Math.PI;
+      mouthRX = ghostWidth * 0.14;
+      mouthRY = ghostHeight * 0.08;
+      mouthY = eyeY + (ghostHeight * 0.18);
+      break;
+    case 5:
+      mouthY = eyeY + (ghostHeight * 0.25);
+      break;
+    case 6:
+      mouthY = eyeY;
+      break;
+    case 7:
+    case 8:
+      mouthY = eyeY + (ghostHeight * 0.2);
+      break;
     default:
       break;
   }
-  if (parameters[2] > 0) {
+
+  if (mouth > 0) {
+    // 0 = no mouth
     ctx.beginPath();
-    ctx.ellipse(xc, mouthY, mouthRX, mouthRY, 0, mouthAngleStart, mouthAngleEnd, false);
-    ctx.fill();
+    ctx.fillStyle = color2;
+    ctx.strokeStyle = color2;
+    switch (mouth) {
+      case 1:
+      case 2:
+      case 4:
+        ctx.ellipse(xc, mouthY, mouthRX, mouthRY, 0, mouthAngleStart, mouthAngleEnd, false);
+        ctx.fill();
+        break;
+      case 3: {
+        const dx1 = ghostWidth * 0.08;
+        const dx2 = ghostWidth * 0.12;
+        const dx3 = ghostWidth * 0.1;
+        const dy1 = ghostHeight * 0.04;
+        const dy2 = ghostHeight * 0.055;
+        const dy3 = ghostHeight * 0.03;
+        const dy4 = ghostHeight * 0.05;
+        ctx.moveTo(xc, mouthY);
+        ctx.lineTo(xc + dx1, mouthY - dy1);
+        ctx.lineTo(xc + dx1 + dx1, mouthY);
+        ctx.lineTo(xc + dx1 + dx1 + dx2, mouthY - dy2);
+        ctx.lineTo(xc + dx1 + dx3, mouthY + dy3 + dy4);
+        ctx.lineTo(xc + dx1, mouthY + dy4);
+        ctx.lineTo(xc, mouthY + dy1 + dy4);
+        ctx.lineTo(xc - dx1, mouthY + dy4);
+        ctx.lineTo(xc - dx1 - dx3, mouthY + dy3 + dy4);
+        ctx.lineTo(xc - dx1 - dx1 - dx2, mouthY - dy2);
+        ctx.lineTo(xc - dx1 - dx1, mouthY);
+        ctx.lineTo(xc - dx1, mouthY - dy1);
+        ctx.fill();
+        break;
+      }
+      case 5: {
+        ctx.lineCap = "round";
+        ctx.lineWidth = ghostWidth * 0.08;
+        ctx.arc(xc, mouthY, ghostWidth * 0.2, 1.1 * Math.PI, 1.9 * Math.PI);
+        ctx.stroke();
+        break;
+      }
+      case 6: {
+        ctx.lineCap = "round";
+        ctx.lineWidth = ghostWidth * 0.08;
+        ctx.arc(xc, mouthY, ghostWidth * 0.4, 0.3 * Math.PI, 0.7 * Math.PI);
+        ctx.stroke();
+        break;
+      }
+      case 7: {
+        const dx1 = ghostWidth * 0.07;
+        const dy1 = ghostHeight * 0.03;
+        const dy2 = ghostHeight * 0.04;
+        const dy3 = ghostHeight * 0.08;
+
+        ctx.moveTo(xc - (dx1 * 4), mouthY - dy1);
+        for (let i = -4; i <= 4; i++) {
+          ctx.lineTo(xc + (dx1 * i), (mouthY - dy2) + (dy1 * ((i % 2) === 0) ? -dy1 : dy1));
+        }
+        for (let i = 4; i >= -4; i--) {
+          ctx.lineTo(xc + (dx1 * i), (mouthY + dy3) + (dy1 * ((i % 2) === 0) ? dy1 : -dy1));
+        }
+        ctx.closePath();
+        ctx.fill();
+        break;
+      }
+      case 8: {
+        const dx1 = ghostWidth * 0.07;
+        const dy1 = ghostHeight * 0.02;
+        ctx.lineCap = "round";
+        ctx.lineWidth = ghostWidth * 0.08;
+        for (let i = -3; i <= 3; i++) {
+          if (i === -3) {
+            ctx.moveTo(xc + (dx1 * i), mouthY + (dy1 * ((i % 2) === 0) ? -dy1 : dy1));
+          } else {
+            ctx.lineTo(xc + (dx1 * i), mouthY + (dy1 * ((i % 2) === 0) ? -dy1 : dy1));
+          }
+        }
+        ctx.stroke();
+        break;
+      }
+      case 9:
+      case 10: {
+        const dx1 = ghostWidth * 0.2;
+        let dy1 = ghostHeight * 0.04;
+        let dy2 = ghostHeight * 0.25;
+        let dy3 = ghostHeight * 0.1;
+        if (mouth === 10) {
+          dy1 = -ghostHeight * 0.1;
+          dy2 = -dy2;
+          dy3 = -dy3;
+        }
+        const xp1 = xc;
+        const yp1 = (mouthY + dy1) - dy2;
+        const xp2 = xc;
+        const yp2 = (mouthY + dy1) - dy3;
+
+        ctx.moveTo(xc - dx1, mouthY + dy1);
+        ctx.quadraticCurveTo(xp1, yp1, xc + dx1, mouthY + dy1);
+        ctx.quadraticCurveTo(xp2, yp2, xc - dx1, mouthY + dy1);
+        ctx.fill();
+        break;
+      }
+      default:
+        ctx.ellipse(xc, mouthY, mouthRX, mouthRY, 0, mouthAngleStart, mouthAngleEnd, false);
+        ctx.fill();
+        break;
+    }
   }
+
+  ctx.lineCap = "butt";
+  ctx.lineWidth = 1;
 }
 
 export function drawMeander(ctx, xmin, ymin, xmax, ymax, pattern, flip, position) {
@@ -730,6 +990,7 @@ export function drawUserObject(context, x, y, preset = null) {
   }
 
   if (color1.toLowerCase() === "stone") {
+    color1 = "#464646";
     stone = true;
   }
 
@@ -739,8 +1000,10 @@ export function drawUserObject(context, x, y, preset = null) {
 
   if (shape === 7) {
     stone = false;
-    color1 = "black";
-    color2 = "white";
+    if (color1 === color2) {
+      color1 = "black";
+      color2 = "white";
+    }
   }
 
   if (parameters.length !== 4) {
@@ -880,26 +1143,26 @@ export function drawUserObject(context, x, y, preset = null) {
         case 20:
         case 21:
         case 22:
-          drawClef(context, x1 + (w1 * 0.1), cy, lineDist, "black", parameters[0] - 20);
+          drawClef(context, x1 + (w1 * 0.1), cy, lineDist, color1, parameters[0] - 20);
           topNumber = parameters[1] & 31;
           bottomNumber = 4;
           if ((parameters[1] & 32) > 0) {
             bottomNumber = 8;
           }
           if (topNumber > 0 && bottomNumber > 0) {
-            drawTimeSignature(context, cx + (w1 * 0.2), cy + (2 * lineDist), lineDist, topNumber, bottomNumber, "black")
+            drawTimeSignature(context, cx + (w1 * 0.2), cy + (2 * lineDist), lineDist, topNumber, bottomNumber, color1);
           }
           break;
         default:
           if (parameters[0] > 0 && noteInfo1.value !== "") {
             noteX = cx - (w1 * 0.3);
             noteY = cy + (position1 * lineDist * 0.5);
-            drawNoteOnScore(context, noteX, noteY, lineDist, noteInfo1.value, noteInfo1.dots, "black");
+            drawNoteOnScore(context, noteX, noteY, lineDist, noteInfo1.value, noteInfo1.dots, color1);
           }
           if (parameters[2] > 0 && noteInfo2.value !== "") {
             noteX = cx + (w1 * 0.1);
             noteY = cy + (position2 * lineDist * 0.5);
-            drawNoteOnScore(context, noteX, noteY, lineDist, noteInfo2.value, noteInfo2.dots, "black");
+            drawNoteOnScore(context, noteX, noteY, lineDist, noteInfo2.value, noteInfo2.dots, color1);
           }
           break;
       }
@@ -929,7 +1192,7 @@ export function drawUserObject(context, x, y, preset = null) {
       break;
     }
     case 10:
-      drawGhost(ctx, x1, y1, x2, y2, parameters);
+      drawGhost(ctx, x1, y1, x2, y2, parameters, color1, color2);
       ready = true;
       break;
     default:
@@ -965,6 +1228,136 @@ export function drawUserObject(context, x, y, preset = null) {
 
 export function gameOverModes() {
   return ["forceonactiveside", "nearactiveside", "none"];
+}
+
+export function moveUserObject(gameData, gameInfo, gameVars) {
+  let update = false;
+
+  const gravityDown = (gameVars.gravity === "down");
+
+  for (let i = 0; i < gameInfo.userObjects.length; i++) {
+    let empty = false;
+    let emptyAbove = false;
+    let emptyAboveLeft = false;
+    let emptyAboveRight = false;
+    let emptyBelow = false;
+    let emptyBelowLeft = false;
+    let emptyBelowRight = false;
+    let emptyLeft = false;
+    let emptyRight = false;
+    const userObject = gameInfo.userObjects[i];
+    const canFall = userObject.canFall;
+    const range = userObject.range;
+    const x = userObject.x;
+    const y = userObject.y;
+    const xb1 = gameInfo.blueBall1.x;
+    const yb1 = gameInfo.blueBall1.y;
+    const xb2 = gameInfo.blueBall2.x;
+    const yb2 = gameInfo.blueBall2.y;
+    let xb = -1;
+    let yb = -1;
+    let newX = x;
+    let newY = y;
+    if (userObject.mode !== "movetoplayer") {
+      continue;
+    }
+    let dist1 = 10000;
+    let dist2 = 10000;
+    if (xb1 >= 0 && yb1 >= 0) {
+      dist1 = dist(x, y, xb1, yb1);
+    }
+    if (gameInfo.twoBlue && xb2 >= 0 && yb2 >= 0) {
+      dist2 = dist(x, y, xb2, yb2);
+    }
+    if (dist1 > range && dist2 > range) {
+      continue;
+    }
+    xb = -1;
+    yb = -1;
+    if (dist1 <= range && dist1 < dist2) {
+      xb = xb1;
+      yb = yb1;
+    } else if (dist2 <= range) {
+      xb = xb2;
+      yb = yb2;
+    }
+    if (xb < 0 || yb < 0) {
+      continue;
+    }
+    if (dist(x, y, xb, yb) <= 1) {
+      continue;
+    }
+
+    emptyLeft = getGameDataValue(gameData, newX - 1, newY) === 0;
+    emptyRight = getGameDataValue(gameData, newX + 1, newY) === 0;
+    if (x === xb) {
+      emptyAbove = getGameDataValue(gameData, newX, newY - 1) === 0;
+      emptyBelow = getGameDataValue(gameData, newX, newY + 1) === 0;
+      emptyBelowRight = getGameDataValue(gameData, newX + 1, newY + 1) === 0;
+      emptyAboveRight = getGameDataValue(gameData, newX + 1, newY - 1) === 0;
+      if (yb > y && !emptyBelow && emptyBelowRight && emptyRight) {
+        newX++;
+      }
+      if (yb < y && !emptyAbove && emptyAboveRight && emptyRight) {
+        newX++;
+      }
+      if (newX === x && emptyLeft) {
+        newX--;
+      }
+    } else {
+      if (x < xb && emptyRight) {
+        newX++;
+      }
+      if (x > xb && emptyLeft) {
+        newX--;
+      }
+    }
+    if (!canFall) {
+      emptyAbove = getGameDataValue(gameData, newX, newY - 1) === 0;
+      emptyBelow = getGameDataValue(gameData, newX, newY + 1) === 0;
+      if (y < yb && emptyBelow) {
+        newY++;
+      }
+      if (y > yb && emptyAbove) {
+        newY--;
+      }
+    }
+
+    if ((!canFall || gravityDown) && newX === x && newY === y) {
+      emptyAbove = getGameDataValue(gameData, newX, newY - 1) === 0;
+      emptyAboveLeft = getGameDataValue(gameData, newX - 1, newY - 1) === 0;
+      emptyAboveRight = getGameDataValue(gameData, newX + 1, newY - 1) === 0;
+      if (x < xb && emptyAbove && emptyAboveRight) {
+        newX++;
+        newY--;
+      } else if (x > xb && emptyAbove && emptyAboveLeft) {
+        newX--;
+        newY--;
+      }
+    }
+    if ((!canFall || !gravityDown) && newX === x && newY === y) {
+      emptyBelow = getGameDataValue(gameData, newX, newY + 1) === 0;
+      emptyBelowLeft = getGameDataValue(gameData, newX - 1, newY + 1) === 0;
+      emptyBelowRight = getGameDataValue(gameData, newX + 1, newY + 1) === 0;
+      if (x < xb && emptyBelow && emptyBelowRight) {
+        newX++;
+        newY++;
+      } else if (x > xb && emptyBelow && emptyBelowLeft) {
+        newX--;
+        newY++;
+      }
+    }
+
+    empty = getGameDataValue(gameData, newX, newY) === 0;
+    if (!empty) {
+      continue;
+    }
+    if (newX !== x || newY !== y) {
+      moveObject(gameData, gameInfo, x, y, newX, newY);
+    }
+  }
+
+  return update;
 }
 
 export function numberToNoteSymbol(n) {
@@ -1188,6 +1581,27 @@ export function presetUserObject(userObject, preset) {
       setArray(userObject.parameters, [70, 0, 0, 0]);
       userObject.shape = 9;
       break;
+    case "ghost1":
+    case "ghost2":
+    case "ghost3":
+    case "ghost4":
+    case "ghost5":
+    case "ghost6": {
+      setArray(userObject.activeSides, ["bottom", "left", "right", "top"]);
+      userObject.color1 = "#F8F8FF";
+      userObject.color2 = "black";
+      userObject.direction = "up";
+      userObject.gameOverMode = (preset === "ghost6") ? "none" : "nearactiveside";
+      userObject.mode = "movetoplayer";
+      userObject.shape = 10;
+      const paramList = [[10, 1, 3, 3], [10, 0, 1, 1], [10, 4, 7, 7], [15, 1, 8, 8], [10, 5, 9, 9], [0, 0, 4, 4]];
+      let idx = tryParseInt(preset.slice(5), 0) - 1;
+      if (idx < 0 || idx >= paramList.length) {
+        idx = 0;
+      }
+      setArray(userObject.parameters, paramList[idx]);
+      break;
+    }
     default:
       break;
   }
@@ -1195,6 +1609,12 @@ export function presetUserObject(userObject, preset) {
 
 export function userObjectDirections() {
   return ["left", "right", "up", "down"];
+}
+
+export const userObjectMaxRange = 50;
+
+export function userObjectModes() {
+  return ["static", "movetoplayer"];
 }
 
 export const userObjectShapes = 10;

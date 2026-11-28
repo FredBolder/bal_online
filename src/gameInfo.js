@@ -385,8 +385,8 @@ export function getGameInfo(backData, gameData, gameInfo) {
                     break;
                 }
                 case 263: {
-                    let userObject = { x: j, y: i, color1: "stone", color2: "stone", shape: 1, parameters: [50, 50, 50, 50], direction: "up", movable: true, id: 0, 
-                        delIfNearSameId: false, delete: false, combustible: false, activeSides: [], gameOverMode: "none", canFall: false, group: 1 };
+                    let userObject = { x: j, y: i, mode: "static", color1: "stone", color2: "stone", shape: 1, parameters: [50, 50, 50, 50], direction: "up", movable: true, id: 0, 
+                        delIfNearSameId: false, delete: false, combustible: false, activeSides: [], gameOverMode: "none", canFall: false, range: 5, group: 1 };
                     gameInfo.userObjects.push(userObject);
                     break;
                 }
@@ -1265,12 +1265,12 @@ export function getInfoByCoordinates(backData, gameData, gameInfo, x, y, all) {
                 break;
             case 263:
                 idx = findElementByCoordinates(x, y, gameInfo.userObjects);
-                if (idx >= 0) {
+                if (idx >= 0) {                    
                     obj = gameInfo.userObjects[idx];
-                    extraInfo = `Color 1: ${obj.color1}, Color 2: ${obj.color2}, Shape: ${obj.shape}, Parameters: ${obj.parameters}, `; 
+                    extraInfo = `Mode: ${obj.mode}, Color 1: ${obj.color1}, Color 2: ${obj.color2}, Shape: ${obj.shape}, Parameters: ${obj.parameters}, `; 
                     extraInfo += `Direction: ${obj.direction}, Movable: ${obj.movable}, ID:  ${obj.id}, `;
                     extraInfo += `Delete if near to same ID:  ${obj.delIfNearSameId}, Combustible: ${obj.combustible}, Active sides: ${obj.activeSides}, `;
-                    extraInfo += `Game over mode: ${obj.gameOverMode}, Can fall: ${obj.canFall}, Group: ${obj.group}`;
+                    extraInfo += `Game over mode: ${obj.gameOverMode}, Can fall: ${obj.canFall}, Range: ${obj.range}, Group: ${obj.group}`;
                 }
                 info = `User object, ` + extraInfo;
                 break;
@@ -1488,6 +1488,8 @@ export function initGameVars(vars) {
     vars.userInt2 = 0;
     vars.userInt3 = 0;
     vars.userInt4 = 0;
+    vars.userObjectCounter = 0;
+    vars.userObjectCountTo = 12;
     vars.wave1 = 0;
     vars.wave2 = 0;
     vars.whiteBallDisplayOverride = "none";

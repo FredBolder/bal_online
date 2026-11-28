@@ -39,7 +39,7 @@ import { checkYellowPushersTriggers } from "./yellowPushers.js";
 import { checkYellowStoppers } from "./yellowStoppers.js";
 import { checkFlames } from "./flamethrowers.js";
 import { globalVars } from "./glob.js";
-import { checkUserObjects } from "./userObjects.js";
+import { checkUserObjects, moveUserObject } from "./userObjects.js";
 
 export async function gameScheduler(backData, gameData, gameInfo, gameVars, checkAll = true) {
     let info = {};
@@ -338,7 +338,7 @@ export async function gameScheduler(backData, gameData, gameInfo, gameVars, chec
             }
         }
 
-        if ((gameInfo.pistons.length > 0) || (gameInfo.pistonsTriggers.length > 0) || 
+        if ((gameInfo.pistons.length > 0) || (gameInfo.pistonsTriggers.length > 0) ||
             (gameInfo.musicBoxes.length > 0) || (gameInfo.conveyorBelts.length > 0) ||
             (gameInfo.pushers.length > 0) || (gameInfo.detectors.length > 0) || (gameInfo.disappearingStones.length > 0)) {
             info = checkPistonsDetector(gameData, gameInfo);
@@ -473,6 +473,16 @@ export async function gameScheduler(backData, gameData, gameInfo, gameVars, chec
             }
             if (checkBrownBalls(gameData, gameInfo)) {
                 updateCanvas = true;
+            }
+
+            if ((gameVars.timeFreezer === 0) && (gameInfo.userObjects.length > 0)) {
+                if (gameVars.userObjectCounter >= gameVars.userObjectCountTo) {
+                    gameVars.userObjectCounter = 0;
+                    if (moveUserObject(gameData, gameInfo, gameVars)) {
+                        updateCanvas = true;
+                    }
+                }
+                gameVars.userObjectCounter++;
             }
 
             info = checkUserObjects(backData, gameData, gameInfo, gameVars);

@@ -307,8 +307,8 @@ function drawLevel(
 
       const fish = {};
       const userObject = {
-        x: currentCol, y: currentRow, color1: "stone", color2: "stone", shape: 1, parameters: [50, 50, 50, 50], direction: "up", movable: true, id: 0,
-        delIfNearSameId: false, delete: false, combustible: false, activeSides: [], gameOverMode: "none", canFall: false, group: 1
+        x: currentCol, y: currentRow, mode: "static", color1: "stone", color2: "stone", shape: 1, parameters: [50, 50, 50, 50], direction: "up", movable: true, id: 0,
+        delIfNearSameId: false, delete: false, combustible: false, activeSides: [], gameOverMode: "none", canFall: false, range: 5, group: 1
       };
 
       if (backgroundColor !== "") {
@@ -1503,6 +1503,30 @@ function drawLevel(
           break;
         case 2255:
           presetUserObject(userObject, "spike1");
+          drawUserObject(context, currentCol, currentRow, userObject);
+          break;
+        case 2256:
+          presetUserObject(userObject, "ghost1");
+          drawUserObject(context, currentCol, currentRow, userObject);
+          break;
+        case 2257:
+          presetUserObject(userObject, "ghost2");
+          drawUserObject(context, currentCol, currentRow, userObject);
+          break;
+        case 2258:
+          presetUserObject(userObject, "ghost3");
+          drawUserObject(context, currentCol, currentRow, userObject);
+          break;
+        case 2259:
+          presetUserObject(userObject, "ghost4");
+          drawUserObject(context, currentCol, currentRow, userObject);
+          break;
+        case 2260:
+          presetUserObject(userObject, "ghost5");
+          drawUserObject(context, currentCol, currentRow, userObject);
+          break;
+        case 2261:
+          presetUserObject(userObject, "ghost6");
           drawUserObject(context, currentCol, currentRow, userObject);
           break;
         case 2300:
