@@ -372,9 +372,9 @@ export function drawGhost(ctx, xmin, ymin, xmax, ymax, parameters, color1, color
   const leftX = xc - rx;
   const rightX = xc + rx;
 
-  const bottom = parameters[3];
+  const shape = parameters[3];
   let bottomWidthFactor = 0.4;
-  switch (bottom) {
+  switch (shape) {
     case 3:
     case 4:
       bottomWidthFactor = 0.65;
@@ -392,6 +392,9 @@ export function drawGhost(ctx, xmin, ymin, xmax, ymax, parameters, color1, color
     case 10:
       bottomWidthFactor = 0.6;
       break;
+    case 12:
+      bottomWidthFactor = 0.1;
+      break;
     default:
       break;
   }
@@ -405,23 +408,53 @@ export function drawGhost(ctx, xmin, ymin, xmax, ymax, parameters, color1, color
   ctx.fillStyle = color1;
 
   // Top
-  ctx.ellipse(xc, middleY, rx, ghostHeight * 0.5, 0, Math.PI, 0, false);
+  let topDeltaHeight = 0;
+  let armY = middleY;
+  if (shape === 12) {
+    topDeltaHeight = (ghostHeight * 0.2);
+    armY = middleY - topDeltaHeight;
+    const radiusFactor = 0.8;
+    const dx = rx * (1 - radiusFactor);
+    ctx.moveTo(leftX, armY);
+    ctx.quadraticCurveTo(leftX + (0.5 * dx), armY + (ghostHeight * 0.03), leftX + dx, armY);
+    ctx.ellipse(xc, middleY - topDeltaHeight, rx * radiusFactor, (ghostHeight * 0.5) - topDeltaHeight, 0, Math.PI, 0, false);
+    ctx.quadraticCurveTo(rightX - (0.5 * dx), armY + (ghostHeight * 0.03), rightX, armY);
+  } else {
+    ctx.ellipse(xc, middleY, rx, (ghostHeight * 0.5), 0, Math.PI, 0, false);
+  }
+
 
   // Right side
-  if (bottom === 11) {
-    const cp1x = rightX;
-    const cp1y = ((bottomY - middleY) / 3) + middleY;
-    const cp2x = rightX - (size * 0.1);
-    const cp2y = (((bottomY - middleY) * 2) / 3) + middleY;
-    ctx.bezierCurveTo(cp1x, cp1y, cp2x, cp2y, xmax - (size * 0.8), bottomY);
-  } else {
-    ctx.quadraticCurveTo(rightX, (middleY + bottomY) / 2, bottomRight, bottomY);
+  switch (shape) {
+    case 11: {
+      const cp1x = rightX;
+      const cp1y = ((bottomY - middleY) / 3) + middleY;
+      const cp2x = rightX - (size * 0.1);
+      const cp2y = (((bottomY - middleY) * 2) / 3) + middleY;
+      ctx.bezierCurveTo(cp1x, cp1y, cp2x, cp2y, xmax - (size * 0.8), bottomY);
+      break;
+    }
+    case 12: {
+      const handRight = xmax - (size * 0.05);
+      const cp1x = handRight + (size * 0.05);
+      const cp1y = armY - (ghostHeight * 0.2);
+      const cp2x = rightX + (size * 0.1);
+      const cp2y = ((bottomY - armY) / 3) + armY;
+      const cp3x = xc + (size * 0.1);
+      const cp3y = (((bottomY - armY) * 2) / 3) + armY;
+      ctx.quadraticCurveTo(cp1x, cp1y, handRight, armY);
+      ctx.bezierCurveTo(cp2x, cp2y, cp3x, cp3y, bottomRight, bottomY);
+      break;
+    }
+    default:
+      ctx.quadraticCurveTo(rightX, (middleY + bottomY) / 2, bottomRight, bottomY);
+      break;
   }
 
   // Bottom
   let segments = 3;
   let yp = bottomY + (ghostHeight * 0.1);
-  switch (bottom) {
+  switch (shape) {
     case 1:
     case 4:
     case 5:
@@ -451,6 +484,10 @@ export function drawGhost(ctx, xmin, ymin, xmax, ymax, parameters, color1, color
     case 11:
       segments = 0;
       break;
+    case 12:
+      segments = 1;
+      yp = bottomY + (ghostHeight * 0.05);
+      break;
     default:
       break;
   }
@@ -463,14 +500,30 @@ export function drawGhost(ctx, xmin, ymin, xmax, ymax, parameters, color1, color
   }
 
   // Left side
-  if (bottom === 11) {
-    const cp1x = leftX + (size * 0.15);
-    const cp1y = (((bottomY - middleY) * 2) / 3) + middleY;
-    const cp2x = leftX;
-    const cp2y = ((bottomY - middleY) / 3) + middleY;
-    ctx.bezierCurveTo(cp1x, cp1y, cp2x, cp2y, leftX, middleY);
-  } else {
-    ctx.quadraticCurveTo(leftX, (middleY + bottomY) / 2, leftX, middleY);
+  switch (shape) {
+    case 11: {
+      const cp1x = leftX + (size * 0.15);
+      const cp1y = (((bottomY - middleY) * 2) / 3) + middleY;
+      const cp2x = leftX;
+      const cp2y = ((bottomY - middleY) / 3) + middleY;
+      ctx.bezierCurveTo(cp1x, cp1y, cp2x, cp2y, leftX, middleY);
+      break;
+    }
+    case 12: {
+      const handLeft = xmin + (size * 0.05);
+      const cp1x = xc - (size * 0.1);
+      const cp1y = (((bottomY - armY) * 2) / 3) + armY;
+      const cp2x = leftX - (size * 0.1);
+      const cp2y = ((bottomY - armY) / 3) + armY;
+      const cp3x = handLeft - (size * 0.05);
+      const cp3y = armY - (ghostHeight * 0.2);
+      ctx.bezierCurveTo(cp1x, cp1y, cp2x, cp2y, handLeft, armY);
+      ctx.quadraticCurveTo(cp3x, cp3y, leftX, armY);
+      break;
+    }
+    default:
+      ctx.quadraticCurveTo(leftX, (middleY + bottomY) / 2, leftX, middleY);
+      break;
   }
 
   ctx.closePath();
@@ -478,7 +531,7 @@ export function drawGhost(ctx, xmin, ymin, xmax, ymax, parameters, color1, color
     ctx.stroke();
   } else {
     ctx.fill();
-    if (bottom === 11) {
+    if (shape === 11) {
       ctx.stroke();
     }
   }
@@ -588,6 +641,13 @@ export function drawGhost(ctx, xmin, ymin, xmax, ymax, parameters, color1, color
     case 8:
       mouthY = eyeY + (ghostHeight * 0.2);
       break;
+    case 11:
+      mouthAngleStart = 0;
+      mouthAngleEnd = 2 * Math.PI;
+      mouthRX = ghostWidth * 0.07;
+      mouthRY = ghostHeight * 0.08;
+      mouthY = eyeY + (ghostHeight * 0.15);
+      break;
     default:
       break;
   }
@@ -601,6 +661,7 @@ export function drawGhost(ctx, xmin, ymin, xmax, ymax, parameters, color1, color
       case 1:
       case 2:
       case 4:
+      case 11:
         ctx.ellipse(xc, mouthY, mouthRX, mouthRY, 0, mouthAngleStart, mouthAngleEnd, false);
         ctx.fill();
         break;

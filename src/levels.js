@@ -64,7 +64,7 @@ export const seriesFishEnd = 6367;
 export const seriesProgrammingStart = 6400;
 export const seriesProgrammingEnd = 6402;
 export const seriesAnnoyingStart = 6450;
-export const seriesAnnoyingEnd = 6471;
+export const seriesAnnoyingEnd = 6472;
 export const seriesPatternsStart = 6500;
 export const seriesPatternsEnd = 6500;
 

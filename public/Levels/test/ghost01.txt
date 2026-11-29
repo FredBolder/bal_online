@@ -22,32 +22,36 @@ $color1: 7, 1, #DDF5FF
 $color2: 7, 1, black
 $parameters: 7, 1, 95,0,5,5
 $shape: 7, 1, 10
-$color1: 2, 3, #FFE5EF
+$color1: 8, 1, #FFE5EF
+$color2: 8, 1, black
+$parameters: 8, 1, 0,3,6,6
+$shape: 8, 1, 10
+$color1: 2, 3, #E0FFE9
 $color2: 2, 3, black
-$parameters: 2, 3, 0,3,6,6
+$parameters: 2, 3, 10,4,7,7
 $shape: 2, 3, 10
-$color1: 3, 3, #E0FFE9
+$color1: 3, 3, #F5F5FF
 $color2: 3, 3, black
-$parameters: 3, 3, 10,4,7,7
+$parameters: 3, 3, 15,1,8,8
 $shape: 3, 3, 10
 $color1: 4, 3, #F5F5FF
 $color2: 4, 3, black
-$parameters: 4, 3, 15,1,8,8
+$parameters: 4, 3, 10,5,9,9
 $shape: 4, 3, 10
-$color1: 5, 3, #F5F5FF
+$color1: 5, 3, #FFE5EF
 $color2: 5, 3, black
-$parameters: 5, 3, 10,5,9,9
+$parameters: 5, 3, 0,6,10,10
 $shape: 5, 3, 10
-$color1: 6, 3, #FFE5EF
+$color1: 6, 3, #E8F5C8
 $color2: 6, 3, black
-$parameters: 6, 3, 0,6,10,10
+$parameters: 6, 3, 5,5,2,11
 $shape: 6, 3, 10
-$color1: 7, 3, #E8F5C8
+$color1: 7, 3, #F5F5FF
 $color2: 7, 3, black
-$parameters: 7, 3, 5,5,2,11
+$parameters: 7, 3, 0,5,11,12
 $shape: 7, 3, 10
-300000000
-0 ӾӾӾӾӾӾ0
-0       0
-2 ӾӾӾӾӾӾ0
-100000000
+3000000000
+0 ӾӾӾӾӾӾӾ0
+0        0
+2 ӾӾӾӾӾӾ 0
+1000000000

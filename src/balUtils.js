@@ -2523,8 +2523,8 @@ function take(backData, gameData, gameInfo, gameVars, result, x, y) {
       gameInfo.hasTelekineticPower = true;
       result.message = "You have now telekinetic power! By pressing the Space bar or the A button you can move the ";
       result.message += "following objects that are close to you (one at the time): white ball, light blue ball, yellow ball, "
-      result.message += "purple ball, answer ball, moveable gray ball, orange ball, pink ball, brown ball, direction changer, ";
-      result.message += "time bomb, conveyor belt part, mover";
+      result.message += "purple ball, answer ball, movable gray ball, orange ball, pink ball, brown ball, direction changer, ";
+      result.message += "time bomb, conveyor belt part, mover, movable user object";
       break;
     case 156:
       result.slowDownYellow = gameVars.yellowSlowdownerDurationTicks;
