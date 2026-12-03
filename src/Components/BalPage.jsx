@@ -13,7 +13,6 @@ import {
   changePalette,
   changeShape,
   changeStyle,
-  changeTicks,
   dropObject,
   inWater,
   jump,
@@ -1363,7 +1362,7 @@ function BalPage() {
             break;
           case 8:
             // Misc
-            arr1 = [91, 119, 120, 97, 208, 157, 167, 2145, 89, 183, 184, 185, 21];
+            arr1 = [91, 119, 120, 97, 208, 157, 167, 89, 183, 184, 185, 21, 0, 0, 0, 2145];
             arr2 = [257, 2092, 2133, 2215, 2202, 2208];
             break;
           case 9:
@@ -3204,6 +3203,9 @@ function BalPage() {
             msg = "";
 
             if (createLevelObject >= 2000) {
+              if (createLevelObject === 2144) {
+                msg = setProp(gameData, gameInfo, column, row, "activeSides", createLevelSides, oneSelected);
+              }
               if (createLevelObject === 2304) {
                 msg = setProp(gameData, gameInfo, column, row, "canFall", createLevelCanFall, oneSelected);
               }
@@ -3221,6 +3223,9 @@ function BalPage() {
               }
               if (createLevelObject === 2303) {
                 msg = setProp(gameData, gameInfo, column, row, "gameOverMode", createLevelGameOverMode, oneSelected);
+              }
+              if (createLevelObject === 2145) {
+                msg = setProp(gameData, gameInfo, column, row, "gameTicks", createLevelTicks, oneSelected);
               }
               if ((createLevelObject >= 2001) && (createLevelObject <= 2032)) {
                 msg = setProp(gameData, gameInfo, column, row, "group", createLevelObject - 2000, oneSelected);
@@ -3246,21 +3251,11 @@ function BalPage() {
               if (createLevelObject === 2212) {
                 msg = setProp(gameData, gameInfo, column, row, "repeat", createLevelRepeat, oneSelected);
               }
-              if (createLevelObject === 2144) {
-                msg = setProp(gameData, gameInfo, column, row, "activeSides", createLevelSides, oneSelected);
-              }
 
               if (createLevelObject === 2202) {
                 if (changeDisplay(gameData, gameInfo, column, row, e.altKey) === -1) {
                   if (oneSelected) {
                     showMessage("Info", "Click on a detector, flamethrower or a music box to change the display.");
-                  }
-                }
-              }
-              if ((createLevelObject === 2145) && (createLevelTicks >= 0)) {
-                if (changeTicks(gameInfo, column, row, createLevelTicks) === -1) {
-                  if (oneSelected) {
-                    showMessage("Info", "Click on a delay to set the number of game ticks.");
                   }
                 }
               }
@@ -4470,7 +4465,7 @@ function BalPage() {
             case 2092:
               ok = false;
               if (row > 0) {
-                newValue = await showSelect("Flamethrowers", "Mode:", ["group", "on"], 0);
+                newValue = await showSelect("Flamethrowers", "Mode:", ["group", "delay", "on", "repeat"], 0);
                 if (newValue !== null) {
                   createLevelMode = removeChar(newValue, " ");
                   ok = true;
@@ -5001,13 +4996,13 @@ function BalPage() {
           case 2145:
             ok = false;
             if ((row > 0) && (createLevelMenu === menuToNumber("misc"))) {
-              if (createLevelTicks < 1 || createLevelTicks > 100000) {
+              if (createLevelTicks < 0 || createLevelTicks > 100000) {
                 createLevelTicks = 3;
               }
               newValue = await showInput("Ticks", "Enter the number of game ticks.", createLevelTicks.toString());
               if (newValue !== null) {
                 createLevelTicks = tryParseInt(newValue, -1);
-                ok = checkInt(createLevelTicks, 1, 100000);
+                ok = checkInt(createLevelTicks, 0, 100000);
               }
             }
             handleCancel();

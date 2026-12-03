@@ -1039,8 +1039,8 @@ describe("Pistons", () => {
             ...defaultGameInfo,
             blueBall: { x: 2, y: 4 },
             flamethrowers: [
-                { x: 5, y: 1, mode: "group", active: false, direction: "right", range: 2, display: "default", movable: false, group: 5 },
-                { x: 6, y: 1, mode: "group", active: false, direction: "right", range: 2, display: "default", movable: false, group: 6 }
+                { x: 5, y: 1, mode: "group", active: false, gameTicks: 0, elapsed: 0, direction: "right", range: 2, display: "default", movable: false, group: 5 },
+                { x: 6, y: 1, mode: "group", active: false, gameTicks: 0, elapsed: 0, direction: "right", range: 2, display: "default", movable: false, group: 6 }
             ],
             greenBalls: 1,
             detectors: [
@@ -1064,8 +1064,8 @@ describe("Pistons", () => {
         const info = checkPistonsTriggers(backData, input, gameInfo, gameVars, "scheduler");
         expect(info).toEqual({ updated: true, explosion: false });
         expect(gameInfo.flamethrowers).toEqual([
-            { x: 5, y: 1, mode: "group", active: true, direction: "right", range: 2, display: "default", movable: false, group: 5 },
-            { x: 6, y: 1, mode: "group", active: true, direction: "right", range: 2, display: "default", movable: false, group: 6 }
+            { x: 5, y: 1, mode: "group", active: true, gameTicks: 0, elapsed: 0, direction: "right", range: 2, display: "default", movable: false, group: 5 },
+            { x: 6, y: 1, mode: "group", active: true, gameTicks: 0, elapsed: 0, direction: "right", range: 2, display: "default", movable: false, group: 6 }
         ]);
     });
 
@@ -1074,8 +1074,8 @@ describe("Pistons", () => {
             ...defaultGameInfo,
             blueBall: { x: 2, y: 4 },
             flamethrowers: [
-                { x: 5, y: 1, mode: "group", active: false, direction: "right", range: 2, display: "default", movable: false, group: 5 },
-                { x: 6, y: 1, mode: "group", active: false, direction: "right", range: 2, display: "default", movable: false, group: 6 }
+                { x: 5, y: 1, mode: "group", active: false, gameTicks: 0, elapsed: 0, direction: "right", range: 2, display: "default", movable: false, group: 5 },
+                { x: 6, y: 1, mode: "group", active: false, gameTicks: 0, elapsed: 0, direction: "right", range: 2, display: "default", movable: false, group: 6 }
             ],
             greenBalls: 1,
             detectors: [
@@ -1096,11 +1096,11 @@ describe("Pistons", () => {
             [1, 1, 255, 1, 1, 1, 1, 1, 1],
             [1, 1, 1, 1, 1, 1, 1, 1, 1],
         ];
-        const info = checkPistonsTriggers(backData, input, gameInfo, gameVars, "scheduler");
+       const info = checkPistonsTriggers(backData, input, gameInfo, gameVars, "scheduler");
         expect(info).toEqual({ updated: true, explosion: false });
         expect(gameInfo.flamethrowers).toEqual([
-            { x: 5, y: 1, mode: "group", active: true, direction: "right", range: 2, display: "default", movable: false, group: 5 },
-            { x: 6, y: 1, mode: "group", active: false, direction: "right", range: 2, display: "default", movable: false, group: 6 }
+            { x: 5, y: 1, mode: "group", active: true, gameTicks: 0, elapsed: 0, direction: "right", range: 2, display: "default", movable: false, group: 5 },
+            { x: 6, y: 1, mode: "group", active: false, gameTicks: 0, elapsed: 0, direction: "right", range: 2, display: "default", movable: false, group: 6 }
         ]);
     });
 

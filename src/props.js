@@ -24,6 +24,7 @@ export function setProp(gameData, gameInfo, x, y, prop, value, message) {
     let isAnswerBall = false;
     let isChanger = false;
     let isConveyorBelt = false;
+    let isDelay = false;
     let isDetector = false;
     let isDisappearingStone = false;
     let isElevator = false;
@@ -86,6 +87,9 @@ export function setProp(gameData, gameInfo, x, y, prop, value, message) {
         case 165:
             isPiston = true;
             break;
+        case 167:
+            isDelay = true;
+            break;
         case 171:
             isConveyorBelt = true;
             break;
@@ -138,6 +142,15 @@ export function setProp(gameData, gameInfo, x, y, prop, value, message) {
         case "text":
         case "value":
             if (typeof value !== "string") {
+                error = true;
+            }
+            break;
+        case "gameTicks":
+            if (typeof value !== "number") {
+                error = true;
+                break;
+            }
+            if (value < 0) {
                 error = true;
             }
             break;
@@ -393,6 +406,9 @@ export function setProp(gameData, gameInfo, x, y, prop, value, message) {
     if (isConveyorBelt && ["direction", "group", "mode"].includes(prop)) {
         list = "conveyorBelts";
     }
+    if (isDelay && ["gameTicks"].includes(prop)) {
+        list = "delays";
+    }
     if (isDetector && ["activeSides", "condition", "display", "event", "group", "group2", "movable", "mode", "oneCommand", "oneTime", "randomChance", "range", "sequence", "target", "text", "value"].includes(prop)) {
         list = "detectors";
     }
@@ -402,7 +418,7 @@ export function setProp(gameData, gameInfo, x, y, prop, value, message) {
     if (isForce && ["movable"].includes(prop)) {
         list = "forces";
     }
-    if (isFlamethrower && ["direction", "display", "group", "mode", "movable", "range"].includes(prop)) {
+    if (isFlamethrower && ["direction", "display", "gameTicks", "group", "mode", "movable", "range"].includes(prop)) {
         list = "flamethrowers";
     }
     if (isKey && ["color"].includes(prop)) {

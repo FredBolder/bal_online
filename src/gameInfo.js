@@ -378,7 +378,7 @@ export function getGameInfo(backData, gameData, gameInfo) {
                 }
                 case 257: {
                     let flamethrower = {
-                        x: j, y: i, mode: "group", active: false, direction: "right", range: 3, display: "default",
+                        x: j, y: i, mode: "group", active: false, gameTicks: 0, elapsed: 0, direction: "right", range: 3, display: "default",
                         movable: true, group: 1
                     };
                     gameInfo.flamethrowers.push(flamethrower);
@@ -1247,7 +1247,8 @@ export function getInfoByCoordinates(backData, gameData, gameInfo, x, y, all) {
                 idx = findElementByCoordinates(x, y, gameInfo.flamethrowers);
                 if (idx >= 0) {
                     obj = gameInfo.flamethrowers[idx];
-                    extraInfo = `Mode: ${obj.mode}, Active: ${obj.active}, Direction: ${obj.direction}, Range: ${obj.range}, Display: ${obj.display}, Movable: ${obj.movable}, Group:  ${obj.group}`;
+                    extraInfo = `Mode: ${obj.mode}, Active: ${obj.active}, Game ticks: ${obj.gameTicks}, Elapsed: ${obj.elapsed}, `;
+                    extraInfo += `Direction: ${obj.direction}, Range: ${obj.range}, Display: ${obj.display}, Movable: ${obj.movable}, Group:  ${obj.group}`;
                 }
                 info = `Flamethrower, ` + extraInfo;
                 break;

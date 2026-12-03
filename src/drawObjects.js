@@ -1186,7 +1186,7 @@ export function drawFlamethrower(context, x, y) {
   }
 
   drawFilledBox(ctx, xmin, ymin, w1, w2, "#464646", true);
-  if (mode === "group") {
+  if (mode === "group" || mode === "delay") {
     drawText(ctx, xc, yc, group.toString(), "middle", "white", w2 * 0.6, w1 * 0.6);
   }
   switch (direction) {

@@ -308,6 +308,11 @@ function buildLevelText(backData, gameData, gameInfo, gameVars) {
         line = `$electricitymode: ${gameInfo.electricityMode}`;
         lines.push(line);
     }
+
+    if (gameInfo.hasBrownBall) {
+        line = `$has: brownball`;
+        lines.push(line);
+    }
     if (gameInfo.hasCoilSpring) {
         line = `$has: coilspring`;
         lines.push(line);
@@ -418,6 +423,7 @@ function buildLevelText(backData, gameData, gameInfo, gameVars) {
         line = `$has: yellowball`;
         lines.push(line);
     }
+
     if (gameInfo.playerCanMoveStones) {
         line = `$playercanmovestones: yes`;
         lines.push(line);
@@ -583,6 +589,10 @@ function buildLevelText(backData, gameData, gameInfo, gameVars) {
         }
         if (flamethrower.display !== "default") {
             line = `$display: ${coordinates}, ${flamethrower.display}`;
+            lines.push(line);
+        }
+        if (flamethrower.gameTicks > 0) {
+            line = `$gameticksxy: ${coordinates}, ${flamethrower.gameTicks}`;
             lines.push(line);
         }
         if (flamethrower.group > 1) {

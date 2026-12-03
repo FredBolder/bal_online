@@ -331,7 +331,7 @@ export function flamethrowerDirections() {
 export const flamethrowerMaxRange = 10;
 
 export function flamethrowerModes() {
-    return ["group", "on"];
+    return ["group", "delay", "on", "repeat"];
 }
 
 export function setFlamethrowers(gameInfo, activeGroups) {
@@ -340,11 +340,66 @@ export function setFlamethrowers(gameInfo, activeGroups) {
 
     for (let i = 0; i < gameInfo.flamethrowers.length; i++) {
         const flamethrower = gameInfo.flamethrowers[i];
-        active = (flamethrower.mode === "on") || 
-            (flamethrower.mode === "group" && activeGroups.includes(flamethrower.group));
-        if (flamethrower.active !== active) {
-            flamethrower.active = active;
-            result.updated = true;
+        switch (flamethrower.mode) {
+            case "group":
+                active = activeGroups.includes(flamethrower.group);
+                if (active) {
+                    flamethrower.elapsed = 0;
+                    if (!flamethrower.active) {
+                        flamethrower.active = true;
+                        result.updated = true;
+                    }
+                } else {
+                    if (!flamethrower.active) {
+                        break;
+                    }
+                    if (flamethrower.elapsed >= flamethrower.gameTicks) {
+                        flamethrower.active = false;
+                        flamethrower.elapsed = 0;
+                        result.updated = true;
+                    } else {
+                        flamethrower.elapsed++;
+                    }
+                }
+                break;
+            case "delay":
+                active = activeGroups.includes(flamethrower.group);
+                if (active) {
+                    if (!flamethrower.active) {
+                        if (flamethrower.elapsed >= flamethrower.gameTicks) {
+                            flamethrower.active = true;
+                            flamethrower.elapsed = 0;
+                            result.updated = true;
+                        } else {
+                            flamethrower.elapsed++;
+                        }
+                    }
+                } else {
+                    flamethrower.elapsed = 0;
+                    if (flamethrower.active) {
+                        flamethrower.active = false;
+                        result.updated = true;
+                    }
+                }
+                break;
+            case "on":
+                flamethrower.elapsed = 0;
+                if (!flamethrower.active) {
+                    flamethrower.active = active;
+                    result.updated = true;
+                }
+                break;
+            case "repeat":
+                if (flamethrower.elapsed >= flamethrower.gameTicks) {
+                    flamethrower.active = !flamethrower.active;
+                    flamethrower.elapsed = 0;
+                    result.updated = true;
+                } else {
+                    flamethrower.elapsed++;
+                }
+                break;
+            default:
+                break;
         }
     }
     return result;

@@ -48,7 +48,7 @@ export const seriesMusic1End = 3207;
 export const series4Start = 700;
 export const series4End = 749;
 export const series5Start = 3300;
-export const series5End = 3324;
+export const series5End = 3325;
 export const series6Start = 5000;
 export const series6End = 5028;
 export const seriesEasy2Start = 6000;
@@ -700,11 +700,11 @@ export function checkSettings(data, settings) {
               }
               break;
             case "$gameticksxy":
-              if (validXY && ![")", 167].includes(data[y][x])) {
-                msg += `${settingNr(i)}No delay found at the coordinates ${x}, ${y}.\n`;
+              if (validXY && ![")", "й", 167, 257].includes(data[y][x])) {
+                msg += `${settingNr(i)}No delay or flame thrower found at the coordinates ${x}, ${y}.\n`;
               }
               gameTicks = tryParseInt(values[2], -1);
-              if (gameTicks < 1) {
+              if (gameTicks < 0) {
                 msg += `${settingNr(i)}Invalid value ${values[2]} for ticks.\n`;
               }
               break;
@@ -724,7 +724,7 @@ export function checkSettings(data, settings) {
               }
               break;
             case "$has":
-              if (!["nothing", "coilspring", "divingglasses", "fishfood", "freezegun", "key", "bluekey", "greenkey", "pinkkey", "purplekey",
+              if (!["nothing", "brownball", "coilspring", "divingglasses", "fishfood", "freezegun", "key", "bluekey", "greenkey", "pinkkey", "purplekey",
                 "redkey", "whitekey", "yellowkey", "ladder", "lightblueball", "orangeball", "pickaxe", "pinkball", "propeller",
                 "purpleball", "redball", "selfdestructingteleportscreator", "shrinker", "telekineticpower", "teleportscreator", "whiteball",
                 "weakstone", "yellowball"].includes(valuesLowerCase[0])) {
@@ -2076,13 +2076,8 @@ export function loadLevelSettings(backData, gameData, gameInfo, gameVars, levelS
           if (values.length !== 3 || !validXY) {
             break;
           }
-          gameTicks = tryParseInt(values[2], -1);
-          if (gameTicks >= 1) {
-            idx = findElementByCoordinates(x, y, gameInfo.delays);
-            if (idx >= 0) {
-              gameInfo.delays[idx].gameTicks = gameTicks;
-            }
-          }
+          val_int = tryParseInt(values[2], -1);
+          setProp(gameData, gameInfo, x, y, "gameTicks", val_int, false);
           break;
         case "$group":
           if (values.length !== 3 || !validXY) {
@@ -2101,6 +2096,7 @@ export function loadLevelSettings(backData, gameData, gameInfo, gameVars, levelS
         case "$has":
           switch (valuesLowerCase[0]) {
             case "nothing":
+              gameInfo.hasBrownBall = false;
               gameInfo.hasCoilSpring = false;
               gameInfo.hasDivingGlasses = false;
               gameInfo.hasFishFood = false;
@@ -2128,6 +2124,9 @@ export function loadLevelSettings(backData, gameData, gameInfo, gameVars, levelS
               gameInfo.hasWeakStone = false;
               gameInfo.hasWhiteBall = false;
               gameInfo.hasYellowBall = false;
+              break;
+            case "brownball":
+              gameInfo.hasBrownBall = true;
               break;
             case "coilspring":
               gameInfo.hasCoilSpring = true;
