@@ -4,6 +4,7 @@ import { drawStone } from "./drawObjects";
 import { hasForceLeft, hasForceRight } from "./force.js";
 import { globalVars } from "./glob";
 import { dist, midPoint } from "./graphicUtils.js";
+import { drawMonster } from "./monsters.js";
 import { setArray, tryParseInt } from "./utils";
 
 export function checkUserObjects(backData, gameData, gameInfo, gameVars) {
@@ -343,7 +344,7 @@ function drawClef(context, x, y, lineDistance, color, clef) {
   drawMusicGlyph(context, x, y, lineDistance, color, symbol, baselineOffset);
 }
 
-export function drawGhost(ctx, xmin, ymin, xmax, ymax, parameters, color1, color2) {
+function drawGhost(ctx, xmin, ymin, xmax, ymax, parameters, color1, color2) {
   if (!Array.isArray(parameters)) {
     return;
   }
@@ -767,7 +768,7 @@ export function drawGhost(ctx, xmin, ymin, xmax, ymax, parameters, color1, color
   ctx.lineWidth = 1;
 }
 
-export function drawMeander(ctx, xmin, ymin, xmax, ymax, pattern, flip, position) {
+function drawMeander(ctx, xmin, ymin, xmax, ymax, pattern, flip, position) {
   let n = 10;
 
   switch (pattern) {
@@ -1015,6 +1016,7 @@ export function drawUserObject(context, x, y, preset = null) {
   let background = false;
   let color1 = "stone";
   let color2 = "stone";
+  let color3 = "stone";
   let direction = 0;
   let idx = -1;
   let path = null;
@@ -1035,6 +1037,7 @@ export function drawUserObject(context, x, y, preset = null) {
   if (preset !== null) {
     color1 = preset.color1;
     color2 = preset.color2;
+    color3 = preset.color3;
     direction = preset.direction;
     setArray(parameters, preset.parameters);
     shape = preset.shape;
@@ -1044,6 +1047,7 @@ export function drawUserObject(context, x, y, preset = null) {
       const userObject = gameInfo.userObjects[idx];
       color1 = userObject.color1;
       color2 = userObject.color2;
+      color3 = userObject.color3;
       direction = userObject.direction;
       setArray(parameters, userObject.parameters);
       shape = userObject.shape;
@@ -1057,6 +1061,10 @@ export function drawUserObject(context, x, y, preset = null) {
 
   if (color2.toLowerCase() === "stone") {
     color2 = "#464646";
+  }
+
+  if (color3.toLowerCase() === "stone") {
+    color3 = "#464646";
   }
 
   if (shape === 7) {
@@ -1256,6 +1264,10 @@ export function drawUserObject(context, x, y, preset = null) {
       drawGhost(ctx, x1, y1, x2, y2, parameters, color1, color2);
       ready = true;
       break;
+    case 11:
+      drawMonster(ctx, x1, y1, x2, y2, parameters, color1, color2, color3);
+      ready = true;
+      break;
     default:
       // 1
       path.moveTo(x1, cy);
@@ -1436,6 +1448,8 @@ export function numberToNoteSymbol(n) {
 }
 
 export function presetUserObject(userObject, preset) {
+  userObject.color3 = "stone";
+  userObject.canFall = false;
   switch (preset) {
     case "stretcherbond1":
       userObject.color1 = "#A64B35";
@@ -1663,6 +1677,66 @@ export function presetUserObject(userObject, preset) {
       setArray(userObject.parameters, paramList[idx]);
       break;
     }
+    case "monster1":
+      setArray(userObject.activeSides, ["bottom", "left", "right"]);
+      userObject.canFall = true;
+      userObject.color1 = "#78B86A";
+      userObject.color2 = "#B7D98B";
+      userObject.color3 = "#26352D";
+      userObject.direction = "up";
+      userObject.gameOverMode = "nearactiveside";
+      userObject.mode = "movetoplayer";
+      userObject.shape = 11;
+      setArray(userObject.parameters, [0, 0, 50, 0]);
+      break;
+    case "monster2":
+      setArray(userObject.activeSides, ["bottom", "left", "right"]);
+      userObject.canFall = true;
+      userObject.color1 = "#438FC2";
+      userObject.color2 = "#A9D9E8";
+      userObject.color3 = "#173B5A";
+      userObject.direction = "up";
+      userObject.gameOverMode = "nearactiveside";
+      userObject.mode = "movetoplayer";
+      userObject.shape = 11;
+      setArray(userObject.parameters, [0, 2, 50, 0]);
+      break;
+    case "monster3":
+      setArray(userObject.activeSides, ["bottom", "left", "right"]);
+      userObject.canFall = true;
+      userObject.color1 = "#A6B83F";
+      userObject.color2 = "#DDE68B";
+      userObject.color3 = "#39451C";
+      userObject.direction = "up";
+      userObject.gameOverMode = "nearactiveside";
+      userObject.mode = "movetoplayer";
+      userObject.shape = 11;
+      setArray(userObject.parameters, [2, 3, 40, 0]);
+      break;
+    case "monster4":
+      setArray(userObject.activeSides, ["bottom", "left", "right"]);
+      userObject.canFall = true;
+      userObject.color1 = "#9363B5";
+      userObject.color2 = "#D5B4E8";
+      userObject.color3 = "#392047";
+      userObject.direction = "up";
+      userObject.gameOverMode = "none";
+      userObject.mode = "movetoplayer";
+      userObject.shape = 11;
+      setArray(userObject.parameters, [1, 1, 40, 0]);
+      break;
+    case "monster5":
+      setArray(userObject.activeSides, ["bottom", "left", "right"]);
+      userObject.canFall = true;
+      userObject.color1 = "#8A929C";
+      userObject.color2 = "#C9CDD2";
+      userObject.color3 = "#303943";
+      userObject.direction = "up";
+      userObject.gameOverMode = "nearactiveside";
+      userObject.mode = "movetoplayer";
+      userObject.shape = 11;
+      setArray(userObject.parameters, [3, 0, 50, 0]);
+      break;
     default:
       break;
   }
@@ -1678,4 +1752,4 @@ export function userObjectModes() {
   return ["static", "movetoplayer"];
 }
 
-export const userObjectShapes = 10;
+export const userObjectShapes = 11;

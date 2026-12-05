@@ -48,7 +48,7 @@ export const seriesMusic1End = 3207;
 export const series4Start = 700;
 export const series4End = 749;
 export const series5Start = 3300;
-export const series5End = 3325;
+export const series5End = 3323;
 export const series6Start = 5000;
 export const series6End = 5028;
 export const seriesEasy2Start = 6000;
@@ -67,6 +67,8 @@ export const seriesAnnoyingStart = 6450;
 export const seriesAnnoyingEnd = 6472;
 export const seriesPatternsStart = 6500;
 export const seriesPatternsEnd = 6500;
+export const seriesGhostsStart = 6550;
+export const seriesGhostsEnd = 6552;
 
 export function addSolvedLevels(levelStr) {
   let level = -1;
@@ -315,6 +317,7 @@ export function checkSettings(data, settings) {
     { name: "$color", params: 2, xy: false, yesno: -1 },
     { name: "$color1", params: 0, xy: true, yesno: -1 },
     { name: "$color2", params: 0, xy: true, yesno: -1 },
+    { name: "$color3", params: 0, xy: true, yesno: -1 },
     { name: "$combustible", params: 3, xy: true, yesno: 2 },
     { name: "$condition", params: 0, xy: true, yesno: -1 },
     { name: "$conveyorbeltmode", params: 3, xy: true, yesno: -1 },
@@ -522,6 +525,7 @@ export function checkSettings(data, settings) {
               break;
             case "$color1":
             case "$color2":
+            case "$color3":
               if (validXY && !["Ӿ", 263].includes(data[y][x])) {
                 msg += `${settingNr(i)}No user object found at the coordinates ${x}, ${y}.\n`;
               }
@@ -1283,6 +1287,10 @@ export function displayLevelNumber(level, addInfo = false) {
     current = (level - seriesPatternsStart) + 1;
     total = (seriesPatternsEnd - seriesPatternsStart) + 1;
     series = "Patterns";
+  } else if ((level >= seriesGhostsStart) && (level <= seriesGhostsEnd)) {
+    current = (level - seriesGhostsStart) + 1;
+    total = (seriesGhostsEnd - seriesGhostsStart) + 1;
+    series = "Ghosts and Monsters";
   }
 
   if (current === -1) {
@@ -1304,7 +1312,7 @@ export function firstOfSeries(level) {
   return [series1Start, series2Start, series3Start, series4Start, series5Start,
     seriesSmallStart, seriesEasy1Start, seriesExtremeStart, seriesMusic1Start, series6Start,
     seriesEasy2Start, seriesMusic2Start, seriesMathStart, seriesLanguageStart, seriesFishStart,
-    seriesProgrammingStart, seriesAnnoyingStart, seriesPatternsStart].includes(level)
+    seriesProgrammingStart, seriesAnnoyingStart, seriesPatternsStart, seriesGhostsStart].includes(level)
 }
 
 export function fixLevel(backData, gameData, gameInfo) {
@@ -1560,6 +1568,9 @@ export function getAllLevels() {
   for (let i = seriesPatternsStart; i <= seriesPatternsEnd; i++) {
     levels.push(i);
   }
+  for (let i = seriesGhostsStart; i <= seriesGhostsEnd; i++) {
+    levels.push(i);
+  }
   if (globalVars.uf) {
     for (let i = seriesChroniaPollaStart; i <= seriesChroniaPollaEnd; i++) {
       levels.push(i);
@@ -1611,7 +1622,8 @@ export async function getLevel(n, gateTravelling = false) {
       (n >= seriesFishStart && n <= seriesFishEnd) ||
       (n >= seriesProgrammingStart && n <= seriesProgrammingEnd) ||
       (n >= seriesAnnoyingStart && n <= seriesAnnoyingEnd) ||
-      (n >= seriesPatternsStart && n <= seriesPatternsEnd)
+      (n >= seriesPatternsStart && n <= seriesPatternsEnd) ||
+      (n >= seriesGhostsStart && n <= seriesGhostsEnd)
     )) ||
     ((n >= 9995) && (n <= 9999)) ||
     (n === 0)
@@ -1684,7 +1696,8 @@ export function isExtra(n) {
     ((n >= seriesFishStart) && (n <= seriesFishEnd)) ||
     ((n >= seriesProgrammingStart) && (n <= seriesProgrammingEnd)) ||
     ((n >= seriesAnnoyingStart) && (n <= seriesAnnoyingEnd)) ||
-    ((n >= seriesPatternsStart) && (n <= seriesPatternsEnd))
+    ((n >= seriesPatternsStart) && (n <= seriesPatternsEnd)) ||
+    ((n >= seriesGhostsStart) && (n <= seriesGhostsEnd))
   )
 }
 
@@ -1824,6 +1837,7 @@ export function loadLevelSettings(backData, gameData, gameInfo, gameVars, levelS
         case "$answer":
         case "$color1":
         case "$color2":
+        case "$color3":
         case "$condition":
         case "$event":
         case "$text":
@@ -2706,6 +2720,7 @@ export function numberOfLevels() {
   n += (seriesProgrammingEnd - seriesProgrammingStart) + 1;
   n += (seriesAnnoyingEnd - seriesAnnoyingStart) + 1;
   n += (seriesPatternsEnd - seriesPatternsStart) + 1;
+  n += (seriesGhostsEnd - seriesGhostsStart) + 1;
   return n;
 }
 

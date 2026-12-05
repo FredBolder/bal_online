@@ -206,6 +206,7 @@ export function setProp(gameData, gameInfo, x, y, prop, value, message) {
             break;
         case "color1":
         case "color2":
+        case "color3":
             if (typeof value !== "string") {
                 error = true;
                 break;
@@ -452,7 +453,7 @@ export function setProp(gameData, gameInfo, x, y, prop, value, message) {
         "stripes", "tailStripes"].includes(prop)) {
         list = "tropicalFish";
     }
-    if (isUserObject && ["activeSides", "canFall", "color1", "color2", "combustible", "delIfNearSameId", "direction",
+    if (isUserObject && ["activeSides", "canFall", "color1", "color2", "color3", "combustible", "delIfNearSameId", "direction",
         "gameOverMode", "group", "id", "mode", "movable", "range"].includes(prop)) {
         list = "userObjects";
     }

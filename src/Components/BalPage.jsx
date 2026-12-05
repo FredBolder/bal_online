@@ -116,8 +116,7 @@ let createLevelBallsPages = 2;
 let createLevelCanFall = false;
 let createLevelChangerColors = "";
 let createLevelColor = "";
-let createLevelColor1 = "stone";
-let createLevelColor2 = "stone";
+let createLevelColors = ["stone", "stone", "stone"];
 let createLevelColorPages = 2;
 let createLevelCombustible = false;
 let createLevelCommand = "";
@@ -1374,11 +1373,11 @@ function BalPage() {
             // User objects
             switch (globalVars.createLevelUserObjectPageA) {
               case 2:
-                arr1 = [2304, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2222, 2101];
+                arr1 = [2303, 2304, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2222, 2101];
                 break;
               default:
                 // page 1
-                arr1 = [263, 2092, 2215, 2151, 2225, 2226, 2224, 2133, 2208, 2300, 2301, 2302, 2144, 2303, 2222, 2101];
+                arr1 = [263, 2092, 2215, 2151, 2225, 2226, 2305, 2224, 2133, 2208, 2300, 2301, 2302, 2144, 2222, 2101];
                 break;
             }
             switch (globalVars.createLevelUserObjectPageB) {
@@ -1386,7 +1385,7 @@ function BalPage() {
                 arr2 = [2241, 2242, 2243, 2244, 2245, 2252, 2253, 2254, 2246, 2247, 2248, 2249, 2250, 2251, 2100, 2101];
                 break;
               case 3:
-                arr2 = [2255, 2256, 2257, 2258, 2259, 2260, 2261, 0, 0, 0, 0, 0, 0, 0, 2100, 2101];
+                arr2 = [2255, 2256, 2257, 2258, 2259, 2260, 2261, 2270, 2271, 2272, 2273, 2274, 0, 0, 2100, 2101];
                 break;
               default:
                 // page 1
@@ -2544,10 +2543,14 @@ function BalPage() {
             variables = `brownCountTo: ${gameVars.brownCountTo}, `;
             variables += `conveyorBeltCountTo: ${gameVars.conveyorBeltCountTo}, darkPercentage: ${gameVars.darkPercentage}, `;
             variables += `disappearingStonesCountTo: ${gameVars.disappearingStonesCountTo}, elevatorCountTo: ${gameVars.elevatorCountTo}, `;
-            variables += `fishCountTo: ${gameVars.fishCountTo}, pinkCountTo: ${gameVars.pinkCountTo}, `;
+            variables += `fishCountTo: ${gameVars.fishCountTo}, moverCountTo: ${gameVars.moverCountTo}, `;
+            variables += `pinkCountTo: ${gameVars.pinkCountTo}, pushersCountTo: ${gameVars.pushersCountTo}, `;
             variables += `stonePattern: ${gameVars.stonePattern}, tropicalFishCountToOverride: ${gameVars.tropicalFishCountToOverride}, `;
             variables += `userInt1: ${gameVars.userInt1}, userInt2: ${gameVars.userInt2}, `;
             variables += `userInt3: ${gameVars.userInt3}, userInt4: ${gameVars.userInt4}`;
+            if (globalVars.uf) {
+              variables = JSON.stringify(gameVars);
+            }
             showMessage("Variables", variables);
             break;
           default:
@@ -3696,7 +3699,7 @@ function BalPage() {
 
               if (createLevelMenu === menuToNumber("userobjects")) {
                 let userObject = null;
-                if (createLevelEdit && [2224, 2225, 2226].includes(createLevelObject)) {
+                if (createLevelEdit && [2224, 2225, 2226, 2305].includes(createLevelObject)) {
                   if (!oneSelected) {
                     break;
                   }
@@ -3727,9 +3730,10 @@ function BalPage() {
                   }
                 }
 
-                if (createLevelObject === 2225) {
+                if ([2225, 2226, 2305].includes(createLevelObject)) {
+                  const idx = [2225, 2226, 2305].indexOf(createLevelObject);
                   if (createLevelEdit) {
-                    newValue = await showInput("User objects", "Color 1", userObject.color1);
+                    newValue = await showInput("User objects", `Color ${idx + 1}`, userObject[`color${idx + 1}`]);
                     if (newValue === null) {
                       newValue = "";
                       continue;
@@ -3737,29 +3741,13 @@ function BalPage() {
                     if (!checkColor(newValue.trim())) {
                       continue;
                     }
-                    userObject.color1 = newValue.trim();
+                    userObject[`color${idx + 1}`] = newValue.trim();
                   } else {
-                    msg = setProp(gameData, gameInfo, column, row, "color1", createLevelColor1, oneSelected);
+                    msg = setProp(gameData, gameInfo, column, row, `color${idx + 1}`, createLevelColors[idx], oneSelected);
                   }
                 }
 
-                if (createLevelObject === 2226) {
-                  if (createLevelEdit) {
-                    newValue = await showInput("User objects", "Color 2", userObject.color2);
-                    if (newValue === null) {
-                      newValue = "";
-                      continue;
-                    }
-                    if (!checkColor(newValue.trim())) {
-                      continue;
-                    }
-                    userObject.color2 = newValue.trim();
-                  } else {
-                    msg = setProp(gameData, gameInfo, column, row, "color2", createLevelColor2, oneSelected);
-                  }
-                }
-
-                if (createLevelObject >= 2227 && createLevelObject <= 2261) {
+                if (createLevelObject >= 2227 && createLevelObject <= 2274) {
                   deleteIfLava(backData, gameInfo, column, row);
                   deleteIfSeaAnemone(backData, gameInfo, column, row);
                   deleteIfPurpleTeleport(backData, gameInfo, column, row);
@@ -3874,6 +3862,21 @@ function BalPage() {
                       break;
                     case 2261:
                       presetUserObject(obj, "ghost6");
+                      break;
+                    case 2270:
+                      presetUserObject(obj, "monster1");
+                      break;
+                    case 2271:
+                      presetUserObject(obj, "monster2");
+                      break;
+                    case 2272:
+                      presetUserObject(obj, "monster3");
+                      break;
+                    case 2273:
+                      presetUserObject(obj, "monster4");
+                      break;
+                    case 2274:
+                      presetUserObject(obj, "monster5");
                       break;
                     default:
                       break;
@@ -4651,7 +4654,7 @@ function BalPage() {
         }
 
         if (createLevelMenu === menuToNumber("userobjects")) {
-          if ([2224, 2225, 2226].includes(createLevelObject)) {
+          if ([2224, 2225, 2226, 2305].includes(createLevelObject)) {
             createLevelEdit = globalVars.createLevelEditMode;
             if (createLevelEdit) {
               return;
@@ -4695,33 +4698,23 @@ function BalPage() {
               handleCancel();
               break;
             case 2225:
-              ok = false;
-              if (row > 0) {
-                newValue = await showInput("User objects", "Color 1", createLevelColor1);
-                if (newValue !== null) {
-                  newValue = newValue.trim();
-                  if (checkColor(newValue)) {
-                    createLevelColor1 = newValue;
-                    ok = true;
-                  }
-                }
-              }
-              handleCancel();
-              break;
             case 2226:
+            case 2305: {
+              const idx = [2225, 2226, 2305].indexOf(createLevelObject);
               ok = false;
               if (row > 0) {
-                newValue = await showInput("User objects", "Color 2", createLevelColor2);
+                newValue = await showInput("User objects", `Color ${idx + 1}`, createLevelColors[idx]);
                 if (newValue !== null) {
                   newValue = newValue.trim();
                   if (checkColor(newValue)) {
-                    createLevelColor2 = newValue;
+                    createLevelColors[idx] = newValue;
                     ok = true;
                   }
                 }
               }
               handleCancel();
               break;
+            }
             case 2300:
               ok = false;
               if (row > 0) {

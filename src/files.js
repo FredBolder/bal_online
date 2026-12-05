@@ -884,6 +884,10 @@ function buildLevelText(backData, gameData, gameInfo, gameVars) {
             line = `$color2: ${coordinates}, ${userObject.color2}`;
             lines.push(line);
         }
+        if (userObject.color3 !== "stone") {
+            line = `$color3: ${coordinates}, ${userObject.color3}`;
+            lines.push(line);
+        }
         if (userObject.combustible) {
             line = `$combustible: ${coordinates}, yes`;
             lines.push(line);

@@ -256,6 +256,7 @@ export function copyCell(backData, gameData, gameInfo, x1, y1, x2, y2) {
                 target.canFall = source.canFall;
                 target.color1 = source.color1;
                 target.color2 = source.color2;
+                target.color3 = source.color3;
                 target.combustible = source.combustible;
                 target.delIfNearSameId = source.delIfNearSameId;
                 target.direction = source.direction;

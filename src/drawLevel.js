@@ -307,7 +307,7 @@ function drawLevel(
 
       const fish = {};
       const userObject = {
-        x: currentCol, y: currentRow, mode: "static", color1: "stone", color2: "stone", shape: 1, parameters: [50, 50, 50, 50], direction: "up", movable: true, id: 0,
+        x: currentCol, y: currentRow, mode: "static", color1: "stone", color2: "stone", color3: "stone", shape: 1, parameters: [50, 50, 50, 50], direction: "up", movable: true, id: 0,
         delIfNearSameId: false, delete: false, combustible: false, activeSides: [], gameOverMode: "none", canFall: false, range: 5, group: 1
       };
 
@@ -1529,6 +1529,26 @@ function drawLevel(
           presetUserObject(userObject, "ghost6");
           drawUserObject(context, currentCol, currentRow, userObject);
           break;
+        case 2270:
+          presetUserObject(userObject, "monster1");
+          drawUserObject(context, currentCol, currentRow, userObject);
+          break;
+        case 2271:
+          presetUserObject(userObject, "monster2");
+          drawUserObject(context, currentCol, currentRow, userObject);
+          break;
+        case 2272:
+          presetUserObject(userObject, "monster3");
+          drawUserObject(context, currentCol, currentRow, userObject);
+          break;
+        case 2273:
+          presetUserObject(userObject, "monster4");
+          drawUserObject(context, currentCol, currentRow, userObject);
+          break;
+        case 2274:
+          presetUserObject(userObject, "monster5");
+          drawUserObject(context, currentCol, currentRow, userObject);
+          break;
         case 2300:
           drawAbbreviation(context, "id");
           break;
@@ -1544,6 +1564,9 @@ function drawLevel(
           break;
         case 2304:
           drawTwoTextLines(context, "can", "fall");
+          break;
+        case 2305:
+          drawAbbreviation(context, "col 3", "black", "green");
           break;
         default:
           drawFilledBox(ctx, xmin, ymin, w1, w2, "#464646");

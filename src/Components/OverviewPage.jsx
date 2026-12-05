@@ -27,6 +27,7 @@ import {
   seriesProgrammingStart, seriesProgrammingEnd,
   seriesAnnoyingStart, seriesAnnoyingEnd,
   seriesPatternsStart, seriesPatternsEnd,
+  seriesGhostsStart, seriesGhostsEnd,
 } from "../levels.js";
 import { loadProgress, solvedLevels } from "../progress.js";
 import { loadSettings } from "../settings.js";
@@ -86,6 +87,7 @@ function OverviewPage() {
   const [seriesProgrammingList, setSeriesProgrammingList] = useState([]);
   const [seriesAnnoyingList, setSeriesAnnoyingList] = useState([]);
   const [seriesPatternsList, setSeriesPatternsList] = useState([]);
+  const [seriesGhostsList, setSeriesGhostsList] = useState([]);
 
   const [progressText, setProgressText] = useState("");
 
@@ -225,6 +227,12 @@ function OverviewPage() {
       listPatterns.push(i);
     }
     setSeriesPatternsList(listPatterns);
+
+    const listGhosts = [];
+    for (let i = seriesGhostsStart; i <= seriesGhostsEnd; i++) {
+      listGhosts.push(i);
+    }
+    setSeriesGhostsList(listGhosts);
   }
 
   function updateProgressText() {
@@ -458,6 +466,15 @@ function OverviewPage() {
           <h2>Patterns</h2>
           <div className="seriesList">
             {seriesPatternsList.map((level) => (<div
+              key={level}
+              style={{ color: levelNumberColor(level), cursor: levelNumberCursor(level) }}
+              onClick={() => handleClick(level)} >
+              {displayLevelNumber(level)}
+            </div>))}
+          </div>
+          <h2>Ghosts and Monsters</h2>
+          <div className="seriesList">
+            {seriesGhostsList.map((level) => (<div
               key={level}
               style={{ color: levelNumberColor(level), cursor: levelNumberCursor(level) }}
               onClick={() => handleClick(level)} >
