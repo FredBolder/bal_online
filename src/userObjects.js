@@ -1678,7 +1678,7 @@ export function presetUserObject(userObject, preset) {
       break;
     }
     case "monster1":
-      setArray(userObject.activeSides, ["bottom", "left", "right"]);
+      setArray(userObject.activeSides, ["bottom", "left", "right", "top"]);
       userObject.canFall = true;
       userObject.color1 = "#78B86A";
       userObject.color2 = "#B7D98B";
@@ -1690,7 +1690,7 @@ export function presetUserObject(userObject, preset) {
       setArray(userObject.parameters, [0, 0, 50, 0]);
       break;
     case "monster2":
-      setArray(userObject.activeSides, ["bottom", "left", "right"]);
+      setArray(userObject.activeSides, ["bottom", "left", "right", "top"]);
       userObject.canFall = true;
       userObject.color1 = "#438FC2";
       userObject.color2 = "#A9D9E8";
@@ -1702,7 +1702,7 @@ export function presetUserObject(userObject, preset) {
       setArray(userObject.parameters, [0, 2, 50, 0]);
       break;
     case "monster3":
-      setArray(userObject.activeSides, ["bottom", "left", "right"]);
+      setArray(userObject.activeSides, ["bottom", "left", "right", "top"]);
       userObject.canFall = true;
       userObject.color1 = "#A6B83F";
       userObject.color2 = "#DDE68B";
@@ -1714,7 +1714,7 @@ export function presetUserObject(userObject, preset) {
       setArray(userObject.parameters, [2, 3, 40, 0]);
       break;
     case "monster4":
-      setArray(userObject.activeSides, ["bottom", "left", "right"]);
+      setArray(userObject.activeSides, ["bottom", "left", "right", "top"]);
       userObject.canFall = true;
       userObject.color1 = "#9363B5";
       userObject.color2 = "#D5B4E8";
@@ -1726,7 +1726,7 @@ export function presetUserObject(userObject, preset) {
       setArray(userObject.parameters, [1, 1, 40, 0]);
       break;
     case "monster5":
-      setArray(userObject.activeSides, ["bottom", "left", "right"]);
+      setArray(userObject.activeSides, ["bottom", "left", "right", "top"]);
       userObject.canFall = true;
       userObject.color1 = "#8A929C";
       userObject.color2 = "#C9CDD2";

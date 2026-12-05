@@ -522,6 +522,37 @@ export function drawMonster(ctx, xmin, ymin, xmax, ymax, parameters, color1, col
     const outline = color3;
     const hornColor = '#D8C7A1';
 
+    // Variations
+    let horns = true;
+    let ears = true;
+    let eyebrows = true;
+
+    switch (parameters[3]) {
+        case 1:
+            horns = false;
+            break;
+        case 2:
+            eyebrows = false;
+            break;
+        case 3:
+            horns = false;
+            eyebrows = false;
+            break;
+        case 4:
+            ears = false;
+            break;
+        case 5:
+            ears = false;
+            horns = false;
+            break;
+        case 6:
+            ears = false;
+            eyebrows = false;
+            break;
+        default:
+            break;
+    }
+
     ctx.save();
     ctx.lineCap = 'round';
     ctx.lineJoin = 'round';
@@ -540,7 +571,7 @@ export function drawMonster(ctx, xmin, ymin, xmax, ymax, parameters, color1, col
         ctx.stroke();
     }
 
-    // Armens
+    // Arms
     drawLimb(
         cx - size * 0.19, top + size * 0.57,
         cx - size * 0.34, top + size * 0.62,
@@ -647,40 +678,44 @@ export function drawMonster(ctx, xmin, ymin, xmax, ymax, parameters, color1, col
     ctx.fill();
 
     // Ears
-    for (const side of [-1, 1]) {
-        ctx.beginPath();
-        ctx.ellipse(
-            cx + side * size * 0.275,
-            top + size * 0.34,
-            size * 0.075, size * 0.09,
-            side * 0.2, 0, Math.PI * 2
-        );
-        ctx.fillStyle = bodyColor;
-        ctx.fill();
-        ctx.strokeStyle = outline;
-        ctx.lineWidth = lineWidth;
-        ctx.stroke();
+    if (ears) {
+        for (const side of [-1, 1]) {
+            ctx.beginPath();
+            ctx.ellipse(
+                cx + side * size * 0.275,
+                top + size * 0.34,
+                size * 0.075, size * 0.09,
+                side * 0.2, 0, Math.PI * 2
+            );
+            ctx.fillStyle = bodyColor;
+            ctx.fill();
+            ctx.strokeStyle = outline;
+            ctx.lineWidth = lineWidth;
+            ctx.stroke();
+        }
     }
 
     // Horns
-    for (const side of [-1, 1]) {
-        ctx.beginPath();
-        ctx.moveTo(cx + side * size * 0.13, top + size * 0.19);
-        ctx.quadraticCurveTo(
-            cx + side * size * 0.19, top + size * 0.02,
-            cx + side * size * 0.265, top + size * 0.075
-        );
-        ctx.quadraticCurveTo(
-            cx + side * size * 0.24, top + size * 0.16,
-            cx + side * size * 0.22, top + size * 0.21
-        );
-        ctx.closePath();
+    if (horns) {
+        for (const side of [-1, 1]) {
+            ctx.beginPath();
+            ctx.moveTo(cx + side * size * 0.13, top + size * 0.19);
+            ctx.quadraticCurveTo(
+                cx + side * size * 0.19, top + size * 0.02,
+                cx + side * size * 0.265, top + size * 0.075
+            );
+            ctx.quadraticCurveTo(
+                cx + side * size * 0.24, top + size * 0.16,
+                cx + side * size * 0.22, top + size * 0.21
+            );
+            ctx.closePath();
 
-        ctx.fillStyle = hornColor;
-        ctx.fill();
-        ctx.strokeStyle = outline;
-        ctx.lineWidth = lineWidth;
-        ctx.stroke();
+            ctx.fillStyle = hornColor;
+            ctx.fill();
+            ctx.strokeStyle = outline;
+            ctx.lineWidth = lineWidth;
+            ctx.stroke();
+        }
     }
 
     // Head
@@ -700,19 +735,27 @@ export function drawMonster(ctx, xmin, ymin, xmax, ymax, parameters, color1, col
     switch (parameters[0]) {
         case 1:
             drawEyes02(ctx, size, cx, top, outline);
-            drawEyebrows02(ctx, size, cx, top, outline);
+            if (eyebrows) {
+                drawEyebrows02(ctx, size, cx, top, outline);
+            }
             break;
         case 2:
             drawEyes03(ctx, size, cx, top, outline);
-            drawEyebrows01(ctx, size, cx, top, outline);
+            if (eyebrows) {
+                drawEyebrows01(ctx, size, cx, top, outline);
+            }
             break;
         case 3:
             drawEyes04(ctx, size, cx, top, outline);
-            drawEyebrows03(ctx, size, cx, top, outline);
+            if (eyebrows) {
+                drawEyebrows03(ctx, size, cx, top, outline);
+            }
             break;
         default:
             drawEyes01(ctx, size, cx, top, outline);
-            drawEyebrows01(ctx, size, cx, top, outline);
+            if (eyebrows) {
+                drawEyebrows01(ctx, size, cx, top, outline);
+            }
             break;
     }
 

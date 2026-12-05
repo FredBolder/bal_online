@@ -1,26 +1,45 @@
+$activesides: 2, 1, bottom, left, right, top
+$canfall: 2, 1, yes
 $color1: 2, 1, #78B86A
 $color2: 2, 1, #B7D98B
 $color3: 2, 1, #26352D
+$gameovermode: 2, 1, nearactiveside
+$userobjectmode: 2, 1, movetoplayer
 $parameters: 2, 1, 0,0,50,0
 $shape: 2, 1, 11
+$activesides: 4, 1, bottom, left, right, top
+$canfall: 4, 1, yes
 $color1: 4, 1, #438FC2
 $color2: 4, 1, #A9D9E8
 $color3: 4, 1, #173B5A
+$gameovermode: 4, 1, nearactiveside
+$userobjectmode: 4, 1, movetoplayer
 $parameters: 4, 1, 0,2,50,0
 $shape: 4, 1, 11
+$activesides: 6, 1, bottom, left, right, top
+$canfall: 6, 1, yes
 $color1: 6, 1, #A6B83F
 $color2: 6, 1, #DDE68B
 $color3: 6, 1, #39451C
+$gameovermode: 6, 1, nearactiveside
+$userobjectmode: 6, 1, movetoplayer
 $parameters: 6, 1, 2,3,40,0
 $shape: 6, 1, 11
+$activesides: 8, 1, bottom, left, right, top
+$canfall: 8, 1, yes
 $color1: 8, 1, #9363B5
 $color2: 8, 1, #D5B4E8
 $color3: 8, 1, #392047
+$userobjectmode: 8, 1, movetoplayer
 $parameters: 8, 1, 1,1,40,0
 $shape: 8, 1, 11
+$activesides: 2, 3, bottom, left, right, top
+$canfall: 2, 3, yes
 $color1: 2, 3, #8A929C
 $color2: 2, 3, #C9CDD2
 $color3: 2, 3, #303943
+$gameovermode: 2, 3, nearactiveside
+$userobjectmode: 2, 3, movetoplayer
 $parameters: 2, 3, 3,0,50,0
 $shape: 2, 3, 11
 0000000000

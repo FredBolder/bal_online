@@ -68,7 +68,7 @@ export const seriesAnnoyingEnd = 6472;
 export const seriesPatternsStart = 6500;
 export const seriesPatternsEnd = 6500;
 export const seriesGhostsStart = 6550;
-export const seriesGhostsEnd = 6552;
+export const seriesGhostsEnd = 6553;
 
 export function addSolvedLevels(levelStr) {
   let level = -1;
