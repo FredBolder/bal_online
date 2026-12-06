@@ -704,8 +704,8 @@ export function checkSettings(data, settings) {
               }
               break;
             case "$gameticksxy":
-              if (validXY && ![")", "й", 167, 257].includes(data[y][x])) {
-                msg += `${settingNr(i)}No delay or flame thrower found at the coordinates ${x}, ${y}.\n`;
+              if (validXY && ![")", "й", "Ӿ", 167, 257, 263].includes(data[y][x])) {
+                msg += `${settingNr(i)}No delay, flame thrower or user object found at the coordinates ${x}, ${y}.\n`;
               }
               gameTicks = tryParseInt(values[2], -1);
               if (gameTicks < 0) {

@@ -64,6 +64,8 @@ export function checkUserObjects(backData, gameData, gameInfo, gameVars) {
 
   // Check game over
   for (let i = 0; i < gameInfo.userObjects.length; i++) {
+    let force = false;
+    let near = false;
     const userObject = gameInfo.userObjects[i];
     if (userObject.gameOverMode === "none") {
       continue;
@@ -96,34 +98,59 @@ export function checkUserObjects(backData, gameData, gameInfo, gameVars) {
       if (gd !== 2) {
         continue;
       }
+      near = true;
       switch (userObject.gameOverMode) {
         case "nearactiveside":
           return { gameOver: true, update: true };
-        case "forceonactiveside": {
-          let force = false;
+        case "toolongnearactiveside":
+          if (userObject.elapsed >= userObject.gameTicks) {
+            return { gameOver: true, update: true };
+          }
+          break;
+        case "forceonactiveside":
+        case "forcetoolongonactiveside": {
+          let hasForce = false;
           switch (side) {
             case "bottom":
-              force = hasWeightBelow(backData, gameData, gameInfo, gameVars, userObject.x, userObject.x, userObject.y, false);
+              hasForce = hasWeightBelow(backData, gameData, gameInfo, gameVars, userObject.x, userObject.x, userObject.y, false);
               break;
             case "left":
-              force = hasForceRight(gameData, gameInfo, userObject.x, userObject.y);
+              hasForce = hasForceRight(gameData, gameInfo, userObject.x, userObject.y);
               break;
             case "right":
-              force = hasForceLeft(gameData, gameInfo, userObject.x, userObject.y);
+              hasForce = hasForceLeft(gameData, gameInfo, userObject.x, userObject.y);
               break;
             case "top":
-              force = hasWeightAbove(backData, gameData, gameInfo, gameVars, userObject.x, userObject.x, userObject.y, false);
+              hasForce = hasWeightAbove(backData, gameData, gameInfo, gameVars, userObject.x, userObject.x, userObject.y, false);
               break;
             default:
               break;
           }
-          if (force) {
-            return { gameOver: true, update: true };
+          if (hasForce) {
+            force = true;
+            if (userObject.gameOverMode === "forceonactiveside" || userObject.elapsed >= userObject.gameTicks) {
+              return { gameOver: true, update: true };
+            }
+            break;
           }
           break;
         }
         default:
           break;
+      }
+    }
+    if (userObject.gameOverMode === "forcetoolongonactiveside") {
+      if (force) {
+        userObject.elapsed++;
+      } else {
+        userObject.elapsed = 0;
+      }
+    }
+    if (userObject.gameOverMode === "toolongnearactiveside") {
+      if (near) {
+        userObject.elapsed++;
+      } else {
+        userObject.elapsed = 0;
       }
     }
   }
@@ -1300,7 +1327,7 @@ export function drawUserObject(context, x, y, preset = null) {
 }
 
 export function gameOverModes() {
-  return ["forceonactiveside", "nearactiveside", "none"];
+  return ["forceonactiveside", "forcetoolongonactiveside", "nearactiveside", "none", "toolongnearactiveside"];
 }
 
 export function moveUserObject(gameData, gameInfo, gameVars) {

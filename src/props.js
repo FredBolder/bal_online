@@ -454,7 +454,7 @@ export function setProp(gameData, gameInfo, x, y, prop, value, message) {
         list = "tropicalFish";
     }
     if (isUserObject && ["activeSides", "canFall", "color1", "color2", "color3", "combustible", "delIfNearSameId", "direction",
-        "gameOverMode", "group", "id", "mode", "movable", "range"].includes(prop)) {
+        "gameOverMode", "gameTicks", "group", "id", "mode", "movable", "range"].includes(prop)) {
         list = "userObjects";
     }
 

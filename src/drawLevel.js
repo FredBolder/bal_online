@@ -308,7 +308,7 @@ function drawLevel(
       const fish = {};
       const userObject = {
         x: currentCol, y: currentRow, mode: "static", color1: "stone", color2: "stone", color3: "stone", shape: 1, parameters: [50, 50, 50, 50], direction: "up", movable: true, id: 0,
-        delIfNearSameId: false, delete: false, combustible: false, activeSides: [], gameOverMode: "none", canFall: false, range: 5, group: 1
+        delIfNearSameId: false, delete: false, combustible: false, activeSides: [], gameOverMode: "none", gameTicks: 0, elapsed: 0, canFall: false, range: 5, group: 1
       };
 
       if (backgroundColor !== "") {

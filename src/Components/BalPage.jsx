@@ -1373,7 +1373,7 @@ function BalPage() {
             // User objects
             switch (globalVars.createLevelUserObjectPageA) {
               case 2:
-                arr1 = [2303, 2304, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2222, 2101];
+                arr1 = [2303, 2145, 2304, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2222, 2101];
                 break;
               default:
                 // page 1
@@ -4745,7 +4745,7 @@ function BalPage() {
             case 2303:
               ok = false;
               if (row > 0) {
-                newValue = await showSelect("User objects", "Game over mode:", ["none", "force on active side", "near active side"], 0);
+                newValue = await showSelect("User objects", "Game over mode:", ["none", "force on active side", "force too long on active side", "near active side", "too long near active side"], 0);
                 if (newValue !== null) {
                   createLevelGameOverMode = removeChar(newValue, " ");
                   ok = true;
@@ -4988,7 +4988,7 @@ function BalPage() {
             break;
           case 2145:
             ok = false;
-            if ((row > 0) && (createLevelMenu === menuToNumber("misc"))) {
+            if (row > 0) {
               if (createLevelTicks < 0 || createLevelTicks > 100000) {
                 createLevelTicks = 3;
               }

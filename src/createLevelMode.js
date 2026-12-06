@@ -261,6 +261,7 @@ export function copyCell(backData, gameData, gameInfo, x1, y1, x2, y2) {
                 target.delIfNearSameId = source.delIfNearSameId;
                 target.direction = source.direction;
                 target.gameOverMode = source.gameOverMode;
+                target.gameTicks = source.gameTicks;
                 target.group = source.group;
                 target.id = source.id;                
                 target.mode = source.mode;

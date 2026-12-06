@@ -904,6 +904,10 @@ function buildLevelText(backData, gameData, gameInfo, gameVars) {
             line = `$gameovermode: ${coordinates}, ${userObject.gameOverMode}`;
             lines.push(line);
         }
+        if (userObject.gameTicks > 0) {
+            line = `$gameticksxy: ${coordinates}, ${userObject.gameTicks}`;
+            lines.push(line);
+        }
         if (userObject.group > 1) {
             line = `$group: ${coordinates}, ${userObject.group}`;
             lines.push(line);

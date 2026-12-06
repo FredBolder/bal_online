@@ -1,49 +1,103 @@
-$activesides: 2, 1, bottom, left, right, top
-$canfall: 2, 1, yes
-$color1: 2, 1, #78B86A
-$color2: 2, 1, #B7D98B
-$color3: 2, 1, #26352D
-$gameovermode: 2, 1, nearactiveside
-$userobjectmode: 2, 1, movetoplayer
-$parameters: 2, 1, 0,0,50,0
-$shape: 2, 1, 11
-$activesides: 4, 1, bottom, left, right, top
-$canfall: 4, 1, yes
-$color1: 4, 1, #438FC2
-$color2: 4, 1, #A9D9E8
-$color3: 4, 1, #173B5A
-$gameovermode: 4, 1, nearactiveside
-$userobjectmode: 4, 1, movetoplayer
-$parameters: 4, 1, 0,2,50,0
-$shape: 4, 1, 11
-$activesides: 6, 1, bottom, left, right, top
-$canfall: 6, 1, yes
-$color1: 6, 1, #A6B83F
-$color2: 6, 1, #DDE68B
-$color3: 6, 1, #39451C
-$gameovermode: 6, 1, nearactiveside
-$userobjectmode: 6, 1, movetoplayer
-$parameters: 6, 1, 2,3,40,0
-$shape: 6, 1, 11
-$activesides: 8, 1, bottom, left, right, top
-$canfall: 8, 1, yes
-$color1: 8, 1, #9363B5
-$color2: 8, 1, #D5B4E8
-$color3: 8, 1, #392047
-$userobjectmode: 8, 1, movetoplayer
-$parameters: 8, 1, 1,1,40,0
-$shape: 8, 1, 11
-$activesides: 2, 3, bottom, left, right, top
-$canfall: 2, 3, yes
-$color1: 2, 3, #8A929C
-$color2: 2, 3, #C9CDD2
-$color3: 2, 3, #303943
-$gameovermode: 2, 3, nearactiveside
-$userobjectmode: 2, 3, movetoplayer
-$parameters: 2, 3, 3,0,50,0
-$shape: 2, 3, 11
-0000000000
-0 Ӿ Ӿ Ӿ Ӿ0
-3        0
-2 Ӿ      0
-1000000000
+$activesides: 1, 1, bottom, left, right, top
+$canfall: 1, 1, yes
+$color1: 1, 1, #78B86A
+$color2: 1, 1, #B7D98B
+$color3: 1, 1, #26352D
+$gameovermode: 1, 1, nearactiveside
+$userobjectmode: 1, 1, movetoplayer
+$parameters: 1, 1, 0,0,50,0
+$shape: 1, 1, 11
+$activesides: 3, 1, bottom, left, right, top
+$canfall: 3, 1, yes
+$color1: 3, 1, #438FC2
+$color2: 3, 1, #A9D9E8
+$color3: 3, 1, #173B5A
+$gameovermode: 3, 1, nearactiveside
+$userobjectmode: 3, 1, movetoplayer
+$parameters: 3, 1, 0,2,50,24
+$shape: 3, 1, 11
+$activesides: 5, 1, bottom, left, right, top
+$canfall: 5, 1, yes
+$color1: 5, 1, #A6B83F
+$color2: 5, 1, #DDE68B
+$color3: 5, 1, #39451C
+$gameovermode: 5, 1, nearactiveside
+$userobjectmode: 5, 1, movetoplayer
+$parameters: 5, 1, 2,3,40,0
+$shape: 5, 1, 11
+$activesides: 7, 1, bottom, left, right, top
+$canfall: 7, 1, yes
+$color1: 7, 1, #9363B5
+$color2: 7, 1, #D5B4E8
+$color3: 7, 1, #392047
+$userobjectmode: 7, 1, movetoplayer
+$parameters: 7, 1, 1,1,40,16
+$shape: 7, 1, 11
+$activesides: 9, 1, bottom, left, right, top
+$canfall: 9, 1, yes
+$color1: 9, 1, #8A929C
+$color2: 9, 1, #C9CDD2
+$color3: 9, 1, #303943
+$gameovermode: 9, 1, nearactiveside
+$userobjectmode: 9, 1, movetoplayer
+$parameters: 9, 1, 3,0,50,0
+$shape: 9, 1, 11
+$activesides: 11, 1, bottom, left, right, top
+$canfall: 11, 1, yes
+$color1: 11, 1, #718F55
+$color2: 11, 1, #B6C994
+$color3: 11, 1, #293A25
+$gameovermode: 11, 1, nearactiveside
+$userobjectmode: 11, 1, movetoplayer
+$parameters: 11, 1, 4,4,50,2
+$shape: 11, 1, 11
+$activesides: 1, 3, bottom, left, right, top
+$canfall: 1, 3, yes
+$color1: 1, 3, #4B9D98
+$color2: 1, 3, #B5DDD2
+$color3: 1, 3, #1F4948
+$gameovermode: 1, 3, nearactiveside
+$userobjectmode: 1, 3, movetoplayer
+$parameters: 1, 3, 5,3,50,0
+$shape: 1, 3, 11
+$activesides: 3, 3, bottom, left, right, top
+$canfall: 3, 3, yes
+$color1: 3, 3, #D85B3F
+$color2: 3, 3, #F3B46B
+$color3: 3, 3, #57251F
+$gameovermode: 3, 3, nearactiveside
+$userobjectmode: 3, 3, movetoplayer
+$parameters: 3, 3, 6,0,50,0
+$shape: 3, 3, 11
+$activesides: 5, 3, bottom, left, right, top
+$canfall: 5, 3, yes
+$color1: 5, 3, #568C72
+$color2: 5, 3, #568C72
+$color3: 5, 3, #203D30
+$gameovermode: 5, 3, nearactiveside
+$userobjectmode: 5, 3, movetoplayer
+$parameters: 5, 3, 7,5,50,0
+$shape: 5, 3, 11
+$activesides: 7, 3, bottom, left, right, top
+$canfall: 7, 3, yes
+$color1: 7, 3, #4F9B55
+$color2: 7, 3, #A8D47A
+$color3: 7, 3, #183D2A
+$gameovermode: 7, 3, nearactiveside
+$userobjectmode: 7, 3, movetoplayer
+$parameters: 7, 3, 8,4,50,0
+$shape: 7, 3, 11
+$activesides: 9, 3, bottom, left, right, top
+$canfall: 9, 3, yes
+$color1: 9, 3, #6596B8
+$color2: 9, 3, #C3DFEA
+$color3: 9, 3, #29445A
+$gameovermode: 9, 3, nearactiveside
+$userobjectmode: 9, 3, movetoplayer
+$parameters: 9, 3, 9,6,50,28
+$shape: 9, 3, 11
+3000000000000
+0Ӿ Ӿ Ӿ Ӿ Ӿ Ӿ0
+0           0
+0Ӿ Ӿ Ӿ Ӿ Ӿ 20
+0000000000010

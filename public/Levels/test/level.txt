@@ -1,33 +1,23 @@
-$extra: 1
-$stonepattern: 8
-$pattern: 9, 3, 5, 6
-$pistonmode: 1, 2, repeatslow
-$activesides: 14, 2, top, bottom, left, right
-$canfall: 14, 2, yes
-$color1: 14, 2, #A6B83F
-$color2: 14, 2, #DDE68B
-$color3: 14, 2, #39451C
-$gameovermode: 14, 2, nearactiveside
-$userobjectmode: 14, 2, movetoplayer
-$parameters: 14, 2, 2,3,40,0
-$shape: 14, 2, 11
-$activesides: 13, 9, top, bottom, left, right
-$canfall: 13, 9, yes
-$color1: 13, 9, #8A929C
-$color2: 13, 9, #C9CDD2
-$color3: 13, 9, #303943
-$gameovermode: 13, 9, nearactiveside
-$userobjectmode: 13, 9, movetoplayer
-$parameters: 13, 9, 3,0,50,0
-$shape: 13, 9, 11
-1111111111111111
-11     k       1
-1Ë  4         Ӿ1
-11=111111Џ111111
-11=           31
-11=            1
-11= 2p 1       1
-11=111111 111111
-11=     l l    1
-11=     111  Ӿ 1
-1111111111111111
+$activesides: 19, 18, top, bottom, left, right
+$gameovermode: 19, 18, toolongnearactiveside
+$gameticksxy: 19, 18, 50
+11111111111111111111111111111111
+1                              1
+1                              1
+1                              1
+1                              1
+1                              1
+1                              1
+1                              1
+1                              1
+1                              1
+1                              1
+1                              1
+1                              1
+1                              1
+1                              1
+1                              1
+1                              1
+13                             1
+1             2    Ӿ           1
+11111111111111111111111111111111
