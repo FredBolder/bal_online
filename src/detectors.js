@@ -6,6 +6,7 @@ import { isSpike, isStone } from "./objects.js";
 import { rotateArea, rotateDirection } from "./rotateGame.js";
 import { setTimeBombsTime } from "./timeBombs.js";
 import { presetTropicalFish } from "./tropicalFish.js";
+import { presetUserObject } from "./userObjects.js";
 import { isOdd, randomInt, tryParseInt } from "./utils.js";
 
 export const detectorMaxRange = 50;
@@ -29,6 +30,7 @@ export function command(backData, gameData, gameInfo, gameVars, xRef, yRef, comm
     let stone = null;
     let ticks = 50;
     let yellowBall = null;
+    let userObject = null;
     let val_int = 0;
     let valid = false;
     let variable = "";
@@ -360,6 +362,14 @@ export function command(backData, gameData, gameInfo, gameVars, xRef, yRef, comm
                     }
                     flamethrower = gameInfo.flamethrowers[idx];
                     flamethrower.direction = objName.slice(12);
+                }
+                if (objectNumber === 263) {
+                    idx = findElementByCoordinates(absX, absY, gameInfo.userObjects);
+                    if (idx < 0) {
+                        continue;
+                    }
+                    userObject = gameInfo.userObjects[idx];
+                    presetUserObject(userObject, objName);
                 }
                 continue;
             }
@@ -973,6 +983,48 @@ function nameToObjectNumber(objName) {
         case "trianglestonetopright":
             return 18;
         case "userobject":
+        case "basketweave1":
+        case "basketweave2":
+        case "blockbond1":
+        case "blockbond2":
+        case "englishbond":
+        case "flemishbond1":
+        case "flemishbond2":
+        case "ghost1":
+        case "ghost2":
+        case "ghost3":
+        case "ghost4":
+        case "ghost5":
+        case "ghost6":
+        case "ghost7":
+        case "headerbond":
+        case "longbricks1":
+        case "longbricks2":
+        case "meander1":
+        case "meander2":
+        case "meander3":
+        case "meander4":
+        case "meander5":
+        case "meander6":
+        case "monkbond1":
+        case "monkbond2":
+        case "monster1":
+        case "monster2":
+        case "monster3":
+        case "monster4":
+        case "monster5":
+        case "monster6":
+        case "naturalstones1":
+        case "spanishbond":
+        case "spike1":
+        case "squaretile":
+        case "stackbond":
+        case "stretcherbond1":    
+        case "stretcherbond2":    
+        case "stretcherbond3":    
+        case "stretcherbond4":    
+        case "stretcherbondquarteroffset":
+        case "verticalstackbond":
             return 263;
         case "verticalrope":
             return 137;

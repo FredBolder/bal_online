@@ -1,6 +1,5 @@
-$activesides: 19, 18, top, bottom, left, right
-$gameovermode: 19, 18, toolongnearactiveside
-$gameticksxy: 19, 18, 50
+$target: 16, 19, command
+$value: 16, 19, create, monster6, rel, 10, -1
 11111111111111111111111111111111
 1                              1
 1                              1
@@ -19,5 +18,5 @@ $gameticksxy: 19, 18, 50
 1                              1
 1                              1
 13                             1
-1             2    Ӿ           1
-11111111111111111111111111111111
+1             2                1
+1111111111111111ђ111111111111111

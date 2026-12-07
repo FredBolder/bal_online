@@ -1688,7 +1688,8 @@ export function presetUserObject(userObject, preset) {
     case "ghost3":
     case "ghost4":
     case "ghost5":
-    case "ghost6": {
+    case "ghost6":
+    case "ghost7": {
       setArray(userObject.activeSides, ["bottom", "left", "right", "top"]);
       userObject.color1 = "#F8F8FF";
       userObject.color2 = "black";
@@ -1696,7 +1697,7 @@ export function presetUserObject(userObject, preset) {
       userObject.gameOverMode = (preset === "ghost6") ? "none" : "nearactiveside";
       userObject.mode = "movetoplayer";
       userObject.shape = 10;
-      const paramList = [[10, 1, 3, 3], [10, 0, 1, 1], [10, 4, 7, 7], [15, 1, 8, 8], [10, 5, 9, 9], [0, 0, 4, 4]];
+      const paramList = [[10, 1, 3, 3], [10, 0, 1, 1], [10, 4, 7, 7], [15, 1, 8, 8], [10, 5, 9, 9], [0, 0, 4, 4], [0, 5, 11, 12]];
       let idx = tryParseInt(preset.slice(5), 0) - 1;
       if (idx < 0 || idx >= paramList.length) {
         idx = 0;
@@ -1755,14 +1756,26 @@ export function presetUserObject(userObject, preset) {
     case "monster5":
       setArray(userObject.activeSides, ["bottom", "left", "right", "top"]);
       userObject.canFall = true;
-      userObject.color1 = "#8A929C";
-      userObject.color2 = "#C9CDD2";
-      userObject.color3 = "#303943";
+      userObject.color1 = "#718F55";
+      userObject.color2 = "#B6C994";
+      userObject.color3 = "#293A25";
       userObject.direction = "up";
       userObject.gameOverMode = "nearactiveside";
       userObject.mode = "movetoplayer";
       userObject.shape = 11;
-      setArray(userObject.parameters, [3, 0, 50, 0]);
+      setArray(userObject.parameters, [4, 4, 50, 2]);
+      break;
+    case "monster6":
+      setArray(userObject.activeSides, ["bottom", "left", "right", "top"]);
+      userObject.canFall = true;
+      userObject.color1 = "#68757A";
+      userObject.color2 = "#C0C9C8";
+      userObject.color3 = "#30393C";
+      userObject.direction = "up";
+      userObject.gameOverMode = "nearactiveside";
+      userObject.mode = "movetoplayer";
+      userObject.shape = 11;
+      setArray(userObject.parameters, [11, 3, 50, 0]);
       break;
     default:
       break;

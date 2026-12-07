@@ -13,12 +13,12 @@ $parameters: 14, 2, 2,3,40,0
 $shape: 14, 2, 11
 $activesides: 13, 9, top, bottom, left, right
 $canfall: 13, 9, yes
-$color1: 13, 9, #8A929C
-$color2: 13, 9, #C9CDD2
-$color3: 13, 9, #303943
+$color1: 13, 9, #718F55
+$color2: 13, 9, #B6C994
+$color3: 13, 9, #293A25
 $gameovermode: 13, 9, nearactiveside
 $userobjectmode: 13, 9, movetoplayer
-$parameters: 13, 9, 3,0,50,0
+$parameters: 13, 9, 4,4,50,2
 $shape: 13, 9, 11
 1111111111111111
 11     k       1
