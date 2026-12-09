@@ -1,12 +1,13 @@
 import { addObject, removeObject } from "./addRemoveObject.js";
 import { findElementByCoordinates, getGameDataValue, moveObjectInDirection } from "./balUtils.js";
 import { flipArea } from "./flip.js";
+import { globalVars } from "./glob.js";
 import { checkSettings, loadLevelSettings } from "./levels.js";
 import { isSpike, isStone } from "./objects.js";
 import { rotateArea, rotateDirection } from "./rotateGame.js";
 import { setTimeBombsTime } from "./timeBombs.js";
 import { presetTropicalFish } from "./tropicalFish.js";
-import { presetUserObject } from "./userObjects.js";
+import { presetUserObject, userObjectModes } from "./userObjects.js";
 import { isOdd, randomInt, tryParseInt } from "./utils.js";
 
 export const detectorMaxRange = 50;
@@ -50,9 +51,10 @@ export function command(backData, gameData, gameInfo, gameVars, xRef, yRef, comm
     }
 
     if (value.startsWith("$")) {
-        checkSettingsResult = checkSettings(gameData, [value]);
+        const setting = convertVariables(gameInfo, gameVars, value) 
+        checkSettingsResult = checkSettings(gameData, [setting]);
         if (checkSettingsResult === "") {
-            loadLevelSettings(backData, gameData, gameInfo, gameVars, [value], false);
+            loadLevelSettings(backData, gameData, gameInfo, gameVars, [setting], false);
             setTimeBombsTime(gameVars.timeBombsTime);
         } else {
             console.log(checkSettingsResult);
@@ -154,6 +156,11 @@ export function command(backData, gameData, gameInfo, gameVars, xRef, yRef, comm
     }
     if (cmd === "rotateright" && values.length === 2) {
         commandRotate(backData, gameData, gameInfo, valuesLowerCase[1], -1, -1, false);
+        return;
+    }
+
+    if (cmd === "setmode" && values.length === 4) {
+        commandSetMode(gameData, gameInfo, valuesLowerCase[1], -1, -1, intValues[2], valuesLowerCase[3]);
         return;
     }
 
@@ -600,6 +607,18 @@ function commandChangeDirection(gameData, gameInfo, target, x, y) {
             pusher.direction = flipDirection(pusher.direction);
         }
     }
+}
+
+export function convertVariables(gameInfo, gameVars, s) {
+    s = s.replaceAll("{elapsedMinutes}", globalVars.elapsedMinutes.toString());
+    s = s.replaceAll("{elapsedSeconds}", globalVars.elapsedSeconds.toString());
+    s = s.replaceAll("{playerX}", gameInfo.blueBall.x.toString());
+    s = s.replaceAll("{playerY}", gameInfo.blueBall.y.toString());
+    s = s.replaceAll("{userInt1}", gameVars.userInt1.toString());
+    s = s.replaceAll("{userInt2}", gameVars.userInt2.toString());
+    s = s.replaceAll("{userInt3}", gameVars.userInt3.toString());
+    s = s.replaceAll("{userInt4}", gameVars.userInt4.toString());
+    return s;
 }
 
 function getVariable(source, name) {
@@ -1305,15 +1324,55 @@ function commandRotate(backData, gameData, gameInfo, target, x, y, rotateLeft) {
     if (target === "flamethrower") {
         for (let i = 0; i < gameInfo.flamethrowers.length; i++) {
             const flamethrower = gameInfo.flamethrowers[i];
-            rotateDirection(flamethrower);
+            rotateDirection(flamethrower, rotateLeft);
         }
         return;
     }
     if (target === "pusher") {
         for (let i = 0; i < gameInfo.pushers.length; i++) {
             const pusher = gameInfo.pushers[i];
-            rotateDirection(pusher);
+            rotateDirection(pusher, rotateLeft);
         }
+    }
+}
+
+function commandSetMode(gameData, gameInfo, target, x, y, group, mode) {
+    let gd = -1;
+    let idx = -1;
+
+    if (target === "userobject" && !userObjectModes().includes(mode)) {
+        return;
+    }
+
+    if (x >= 0 && y >= 0) {
+        gd = getGameDataValue(gameData, x, y);
+
+        if (target === "userobject") {
+            if (gd !== 263) {
+                return;
+            }
+            idx = findElementByCoordinates(x, y, gameInfo.userObjects);
+            if (idx < 0) {
+                return;
+            }
+            const userObject = gameInfo.userObjects[idx];
+            if (userObject.group === group) {
+                userObject.mode = mode;
+            }
+            return;
+        }
+
+        return;
+    }
+
+    if (target === "userobject") {
+        for (let i = 0; i < gameInfo.userObjects.length; i++) {
+            const userObject = gameInfo.userObjects[i];
+            if (userObject.group === group) {
+                userObject.mode = mode;
+            }
+        }
+        return;
     }
 }
 

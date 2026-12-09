@@ -359,6 +359,16 @@ export function setProp(gameData, gameInfo, x, y, prop, value, message) {
                 error = true;
             }
             break;
+        case "targetX":
+        case "targetY":
+            if (typeof value !== "number") {
+                error = true;
+                break;
+            }
+            if (isUserObject && (value < 0)) {
+                error = true;
+            }
+            break;
         default:
             break;
     }
@@ -454,7 +464,7 @@ export function setProp(gameData, gameInfo, x, y, prop, value, message) {
         list = "tropicalFish";
     }
     if (isUserObject && ["activeSides", "canFall", "color1", "color2", "color3", "combustible", "delIfNearSameId", "direction",
-        "gameOverMode", "gameTicks", "group", "id", "mode", "movable", "range"].includes(prop)) {
+        "gameOverMode", "gameTicks", "group", "id", "mode", "movable", "range", "targetX", "targetY"].includes(prop)) {
         list = "userObjects";
     }
 

@@ -68,7 +68,7 @@ export const seriesAnnoyingEnd = 6472;
 export const seriesPatternsStart = 6500;
 export const seriesPatternsEnd = 6500;
 export const seriesGhostsStart = 6550;
-export const seriesGhostsEnd = 6553;
+export const seriesGhostsEnd = 6554;
 
 export function addSolvedLevels(levelStr) {
   let level = -1;
@@ -396,6 +396,8 @@ export function checkSettings(data, settings) {
     { name: "$tail", params: 3, xy: true, yesno: -1 },
     { name: "$tailstripes", params: 3, xy: true, yesno: -1 },
     { name: "$target", params: 3, xy: true, yesno: -1 },
+    { name: "$targetx", params: 3, xy: true, yesno: -1 },
+    { name: "$targety", params: 3, xy: true, yesno: -1 },
     { name: "$text", params: 0, xy: true, yesno: -1 },
     { name: "$twoblueconnected", params: 1, xy: false, yesno: 0 },
     { name: "$userint1", params: 1, xy: false, yesno: -1 },
@@ -1076,6 +1078,16 @@ export function checkSettings(data, settings) {
               }
               if (validXY && !["ђ", 255].includes(data[y][x])) {
                 msg += `${settingNr(i)}No detector found at the coordinates ${x}, ${y}.\n`;
+              }
+              break;
+            case "$targetx":
+            case "$targety":
+              val_int = tryParseInt(values[2], -1);
+              if (val_int < 0) {
+                msg += `${settingNr(i)}Invalid value ${values[2]} for ${name}.\n`;
+              }
+              if (validXY && !["Ӿ", 263].includes(data[y][x])) {
+                msg += `${settingNr(i)}No user object found at the coordinates ${x}, ${y}.\n`;
               }
               break;
             case "$text":
@@ -1827,12 +1839,6 @@ export function loadLevelSettings(backData, gameData, gameInfo, gameVars, levelS
               gameInfo.musicBoxes[idx].notes.push(values[note]);
             }
           }
-          break;
-        case "$target":
-          if (values.length !== 3 || !validXY) {
-            break;
-          }
-          setProp(gameData, gameInfo, x, y, propName, valuesLowerCase[2], false);
           break;
         case "$answer":
         case "$color1":
@@ -2656,6 +2662,26 @@ export function loadLevelSettings(backData, gameData, gameInfo, gameVars, levelS
           }
           val_int = tryParseInt(values[2], -1);
           setProp(gameData, gameInfo, x, y, "tailStripes", val_int, false);
+          break;
+        case "$target":
+          if (values.length !== 3 || !validXY) {
+            break;
+          }
+          setProp(gameData, gameInfo, x, y, propName, valuesLowerCase[2], false);
+          break;
+        case "$targetx":
+          if (values.length !== 3 || !validXY) {
+            break;
+          }
+          val_int = tryParseInt(values[2], -1);
+          setProp(gameData, gameInfo, x, y, "targetX", val_int, false);
+          break;
+        case "$targety":
+          if (values.length !== 3 || !validXY) {
+            break;
+          }
+          val_int = tryParseInt(values[2], -1);
+          setProp(gameData, gameInfo, x, y, "targetY", val_int, false);
           break;
         case "$twoblueconnected":
           if (values.length !== 1) {

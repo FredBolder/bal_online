@@ -1,6 +1,6 @@
 import { findElementByCoordinates, hasWeightAbove, getGameDataValue, getListByObjectNumber, moveObject } from "./balUtils.js";
 import { nextConveyorBeltDirection } from "./conveyorBelts.js";
-import { commands, rotateGroup } from "./detectors.js";
+import { commands, convertVariables, rotateGroup } from "./detectors.js";
 import { activateAllBombs } from "./detonator.js";
 import { setFlamethrowers } from "./flamethrowers.js";
 import { globalVars } from "./glob.js";
@@ -111,7 +111,7 @@ export function checkCondition(gameData, gameInfo, gameVars, x, y, condition) {
         }
     }
     sComp = sComp.trim();
-    value2 = value2.trim();
+    value2 = convertVariables(gameInfo, gameVars, value2.trim());
     if ((sVar === "") || (sComp === "")) {
         return -1;
     }
@@ -203,6 +203,7 @@ export function checkCondition(gameData, gameInfo, gameVars, x, y, condition) {
 
     switch (sComp) {
         case "=":
+            console.log(sVar, value1, value2, value1 === value2);
             return value1 === value2 ? 1 : 0;
         case "~=":
             if (typeof value1 === "string") {

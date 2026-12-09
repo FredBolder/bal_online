@@ -1,0 +1,63 @@
+$movable: 8, 3, no
+$target: 8, 3, command
+$value: 8, 3, setmode, UserObject, movetoplayer
+$movable: 10, 3, no
+$target: 10, 3, command
+$value: 10, 3, setmode, UserObject, movetotarget
+$activesides: 15, 8, bottom, left, right, top
+$color1: 15, 8, #F8F8FF
+$color2: 15, 8, black
+$gameovermode: 15, 8, nearactiveside
+$userobjectmode: 15, 8, movetoplayer
+$parameters: 15, 8, 15,1,8,8
+$range: 15, 8, 50
+$shape: 15, 8, 10
+$targetx: 15, 8, 15
+$targety: 15, 8, 8
+$activesides: 3, 6, bottom, left, right, top
+$color1: 3, 6, #F8F8FF
+$color2: 3, 6, black
+$gameovermode: 3, 6, nearactiveside
+$userobjectmode: 3, 6, movetoplayer
+$parameters: 3, 6, 10,5,9,9
+$range: 3, 6, 50
+$shape: 3, 6, 10
+$targetx: 3, 6, 3
+$targety: 3, 6, 6
+$activesides: 9, 13, bottom, left, right, top
+$color1: 9, 13, #F8F8FF
+$color2: 9, 13, black
+$gameovermode: 9, 13, nearactiveside
+$userobjectmode: 9, 13, movetoplayer
+$parameters: 9, 13, 0,5,11,12
+$range: 9, 13, 50
+$shape: 9, 13, 10
+$targetx: 9, 13, 9
+$targety: 9, 13, 13
+$activesides: 17, 13, bottom, left, right, top
+$canfall: 17, 13, yes
+$color1: 17, 13, #68757A
+$color2: 17, 13, #C0C9C8
+$color3: 17, 13, #30393C
+$gameovermode: 17, 13, nearactiveside
+$userobjectmode: 17, 13, movetoplayer
+$parameters: 17, 13, 11,3,50,0
+$range: 17, 13, 50
+$shape: 17, 13, 11
+$targetx: 17, 13, 17
+$targety: 17, 13, 13
+11111111111111111111
+1      1    1      1
+1      1 2  1      1
+1      1ђ1ђ11      1
+1                  1
+1                  1
+1  Ӿ               1
+1                  1
+1              Ӿ   1
+1                  1
+1                  1
+1                  1
+13                 1
+1        Ӿ       Ӿ 1
+11111111111111111111

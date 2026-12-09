@@ -43,7 +43,7 @@ function rotateActiveSides(obj, rotateLeft, xmin, ymin, xmax, ymax) {
 export function rotateDirection(obj, rotateLeft, xmin, ymin, xmax, ymax) {
   let direction = "";
 
-  if (xmin !== null && ymin !== null && xmax !== null && xmax !== null) {
+  if (xmin !== null && ymin !== null && xmax !== null && ymax !== null) {
     if (obj.x < xmin || obj.y < ymin || obj.x > xmax || obj.y > ymax) {
       return;
     }

@@ -936,6 +936,14 @@ function buildLevelText(backData, gameData, gameInfo, gameVars) {
             line = `$shape: ${coordinates}, ${userObject.shape}`;
             lines.push(line);
         }
+        if (userObject.targetX !== 0) {
+            line = `$targetx: ${coordinates}, ${userObject.targetX}`;
+            lines.push(line);
+        }
+        if (userObject.targetY !== 0) {
+            line = `$targety: ${coordinates}, ${userObject.targetY}`;
+            lines.push(line);
+        }
     }
 
     first = true;

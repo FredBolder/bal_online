@@ -306,8 +306,9 @@ function drawLevel(
       const backgroundColor = getBgcolor(context, currentCol, currentRow, "");
 
       const fish = {};
+
       const userObject = {
-        x: currentCol, y: currentRow, mode: "static", color1: "stone", color2: "stone", color3: "stone", shape: 1, parameters: [50, 50, 50, 50], direction: "up", movable: true, id: 0,
+        x: currentCol, y: currentRow, targetX: 0, targetY: 0, mode: "static", color1: "stone", color2: "stone", color3: "stone", shape: 1, parameters: [50, 50, 50, 50], direction: "up", movable: true, id: 0,
         delIfNearSameId: false, delete: false, combustible: false, activeSides: [], gameOverMode: "none", gameTicks: 0, elapsed: 0, canFall: false, range: 5, group: 1
       };
 
@@ -1575,6 +1576,9 @@ function drawLevel(
           break;
         case 2305:
           drawAbbreviation(context, "col 3", "black", "green");
+          break;
+        case 2306:
+          drawAbbreviation(context, "tp=cp");
           break;
         default:
           drawFilledBox(ctx, xmin, ymin, w1, w2, "#464646");

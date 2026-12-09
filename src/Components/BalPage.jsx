@@ -1373,7 +1373,7 @@ function BalPage() {
             // User objects
             switch (globalVars.createLevelUserObjectPageA) {
               case 2:
-                arr1 = [2303, 2145, 2304, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2222, 2101];
+                arr1 = [2303, 2145, 2304, 2306, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2222, 2101];
                 break;
               default:
                 // page 1
@@ -2544,7 +2544,7 @@ function BalPage() {
             variables += `conveyorBeltCountTo: ${gameVars.conveyorBeltCountTo}, darkPercentage: ${gameVars.darkPercentage}, `;
             variables += `disappearingStonesCountTo: ${gameVars.disappearingStonesCountTo}, elevatorCountTo: ${gameVars.elevatorCountTo}, `;
             variables += `fishCountTo: ${gameVars.fishCountTo}, moverCountTo: ${gameVars.moverCountTo}, `;
-            variables += `pinkCountTo: ${gameVars.pinkCountTo}, pushersCountTo: ${gameVars.pushersCountTo}, `;
+            variables += `pinkCountTo: ${gameVars.pinkCountTo}, pistonsRepeatFastModeCountTo: ${gameVars.pistonsRepeatFastModeCountTo}, pushersCountTo: ${gameVars.pushersCountTo}, `;
             variables += `stonePattern: ${gameVars.stonePattern}, tropicalFishCountToOverride: ${gameVars.tropicalFishCountToOverride}, `;
             variables += `userInt1: ${gameVars.userInt1}, userInt2: ${gameVars.userInt2}, `;
             variables += `userInt3: ${gameVars.userInt3}, userInt4: ${gameVars.userInt4}`;
@@ -3253,6 +3253,22 @@ function BalPage() {
               }
               if (createLevelObject === 2212) {
                 msg = setProp(gameData, gameInfo, column, row, "repeat", createLevelRepeat, oneSelected);
+              }
+              if (createLevelObject === 2306) {
+                let targetX = -1;
+                let targetY = -1;
+                idx = findElementByCoordinates(column, row, gameInfo.userObjects);
+                if (idx >= 0) {
+                  targetX = column;
+                  targetY = row;
+                }
+                if ((targetX >= 0) && (targetY >= 0)) {
+                  msg = setProp(gameData, gameInfo, column, row, "targetX", targetX, oneSelected);
+                  if (msg !== "") {
+                    msg += " ";
+                  }
+                  msg += setProp(gameData, gameInfo, column, row, "targetY", targetY, oneSelected);
+                }
               }
 
               if (createLevelObject === 2202) {
@@ -4670,7 +4686,7 @@ function BalPage() {
             case 2092:
               ok = false;
               if (row > 0) {
-                newValue = await showSelect("User objects", "Mode:", ["static", "move to player"], 0);
+                newValue = await showSelect("User objects", "Mode:", ["static", "move to player", "move to target"], 0);
                 if (newValue !== null) {
                   createLevelMode = removeChar(newValue, " ");
                   ok = true;

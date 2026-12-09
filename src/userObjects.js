@@ -1347,6 +1347,7 @@ export function moveUserObject(gameData, gameInfo, gameVars) {
     let emptyRight = false;
     const userObject = gameInfo.userObjects[i];
     const canFall = userObject.canFall;
+    const mode = userObject.mode;
     const range = userObject.range;
     const x = userObject.x;
     const y = userObject.y;
@@ -1354,71 +1355,82 @@ export function moveUserObject(gameData, gameInfo, gameVars) {
     const yb1 = gameInfo.blueBall1.y;
     const xb2 = gameInfo.blueBall2.x;
     const yb2 = gameInfo.blueBall2.y;
-    let xb = -1;
-    let yb = -1;
+    let targetX = -1;
+    let targetY = -1;
     let newX = x;
     let newY = y;
-    if (userObject.mode !== "movetoplayer") {
+    if (mode !== "movetoplayer" && mode !== "movetotarget") {
       continue;
     }
     let dist1 = 10000;
     let dist2 = 10000;
-    if (xb1 >= 0 && yb1 >= 0) {
-      dist1 = dist(x, y, xb1, yb1);
+    if (mode === "movetoplayer") {
+      if (xb1 >= 0 && yb1 >= 0) {
+        dist1 = dist(x, y, xb1, yb1);
+      }
+      if (gameInfo.twoBlue && xb2 >= 0 && yb2 >= 0) {
+        dist2 = dist(x, y, xb2, yb2);
+      }
+      if (dist1 > range && dist2 > range) {
+        continue;
+      }
     }
-    if (gameInfo.twoBlue && xb2 >= 0 && yb2 >= 0) {
-      dist2 = dist(x, y, xb2, yb2);
+    targetX = -1;
+    targetY = -1;
+    if (mode === "movetoplayer") {
+      if (dist1 <= range && dist1 < dist2) {
+        targetX = xb1;
+        targetY = yb1;
+      } else if (dist2 <= range) {
+        targetX = xb2;
+        targetY = yb2;
+      }
     }
-    if (dist1 > range && dist2 > range) {
+    if (mode === "movetotarget") {
+      targetX = userObject.targetX;
+      targetY = userObject.targetY;
+    }
+    if (targetX < 0 || targetY < 0) {
       continue;
     }
-    xb = -1;
-    yb = -1;
-    if (dist1 <= range && dist1 < dist2) {
-      xb = xb1;
-      yb = yb1;
-    } else if (dist2 <= range) {
-      xb = xb2;
-      yb = yb2;
-    }
-    if (xb < 0 || yb < 0) {
+    if ((mode === "movetoplayer") && (dist(x, y, targetX, targetY) <= 1)) {
       continue;
     }
-    if (dist(x, y, xb, yb) <= 1) {
+    if ((mode === "movetotarget") && (x === targetX) && (y === targetY)) {
       continue;
     }
 
     emptyLeft = getGameDataValue(gameData, newX - 1, newY) === 0;
     emptyRight = getGameDataValue(gameData, newX + 1, newY) === 0;
-    if (x === xb) {
+    if (x === targetX) {
       emptyAbove = getGameDataValue(gameData, newX, newY - 1) === 0;
       emptyBelow = getGameDataValue(gameData, newX, newY + 1) === 0;
       emptyBelowRight = getGameDataValue(gameData, newX + 1, newY + 1) === 0;
       emptyAboveRight = getGameDataValue(gameData, newX + 1, newY - 1) === 0;
-      if (yb > y && !emptyBelow && emptyBelowRight && emptyRight) {
+      if (targetY > y && !emptyBelow && emptyBelowRight && emptyRight) {
         newX++;
       }
-      if (yb < y && !emptyAbove && emptyAboveRight && emptyRight) {
+      if (targetY < y && !emptyAbove && emptyAboveRight && emptyRight) {
         newX++;
       }
       if (newX === x && emptyLeft) {
         newX--;
       }
     } else {
-      if (x < xb && emptyRight) {
+      if (x < targetX && emptyRight) {
         newX++;
       }
-      if (x > xb && emptyLeft) {
+      if (x > targetX && emptyLeft) {
         newX--;
       }
     }
     if (!canFall) {
       emptyAbove = getGameDataValue(gameData, newX, newY - 1) === 0;
       emptyBelow = getGameDataValue(gameData, newX, newY + 1) === 0;
-      if (y < yb && emptyBelow) {
+      if (y < targetY && emptyBelow) {
         newY++;
       }
-      if (y > yb && emptyAbove) {
+      if (y > targetY && emptyAbove) {
         newY--;
       }
     }
@@ -1427,10 +1439,10 @@ export function moveUserObject(gameData, gameInfo, gameVars) {
       emptyAbove = getGameDataValue(gameData, newX, newY - 1) === 0;
       emptyAboveLeft = getGameDataValue(gameData, newX - 1, newY - 1) === 0;
       emptyAboveRight = getGameDataValue(gameData, newX + 1, newY - 1) === 0;
-      if (x < xb && emptyAbove && emptyAboveRight) {
+      if (x < targetX && emptyAbove && emptyAboveRight) {
         newX++;
         newY--;
-      } else if (x > xb && emptyAbove && emptyAboveLeft) {
+      } else if (x > targetX && emptyAbove && emptyAboveLeft) {
         newX--;
         newY--;
       }
@@ -1439,10 +1451,10 @@ export function moveUserObject(gameData, gameInfo, gameVars) {
       emptyBelow = getGameDataValue(gameData, newX, newY + 1) === 0;
       emptyBelowLeft = getGameDataValue(gameData, newX - 1, newY + 1) === 0;
       emptyBelowRight = getGameDataValue(gameData, newX + 1, newY + 1) === 0;
-      if (x < xb && emptyBelow && emptyBelowRight) {
+      if (x < targetX && emptyBelow && emptyBelowRight) {
         newX++;
         newY++;
-      } else if (x > xb && emptyBelow && emptyBelowLeft) {
+      } else if (x > targetX && emptyBelow && emptyBelowLeft) {
         newX--;
         newY++;
       }
@@ -1789,7 +1801,7 @@ export function userObjectDirections() {
 export const userObjectMaxRange = 50;
 
 export function userObjectModes() {
-  return ["static", "movetoplayer"];
+  return ["static", "movetoplayer", "movetotarget"];
 }
 
 export const userObjectShapes = 11;
