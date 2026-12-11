@@ -14,6 +14,7 @@ import { ignorePatternForCell } from "./stonePatterns.js";
 import { getObjectCoordinates } from "./telekinesis.js";
 import { drawFish } from "./tropicalFish.js";
 import { booleanToInt, polar, randomInt, rotatePoints } from "./utils.js";
+import { drawBigBall, drawDivingGoggles } from "./drawBalls.js";
 
 let bitmapLava = null;
 let bitmapWeakStone = null;
@@ -429,45 +430,62 @@ export function drawBarTop(context, color) {
 }
 
 export function drawBlueBall(context) {
-  const { ctx, elements, gameInfo, gameVars, status, w1, w2, xc, xmin, yc, ymin } = context;
+  const { ctx, gameInfo, gameVars, status, w1, w2, xc, xmax, xmin, yc, ymax, ymin } = context;
+
   const scaleFactor = gameInfo.hasPropeller ? 0.9 : 1;
-  const offsetX = (1 - scaleFactor) * w1 * 0.5;
-  const offsetY = (1 - scaleFactor) * w2;
+
   if (gameVars.gravity === "up") {
     ctx.save();
-    // The rotation center point is always the canvas origin. 
-    // To change the center point, the canvas has to be moved by using the translate() method.
     ctx.translate(Math.round(xc), Math.round(yc));
     ctx.rotate(Math.PI);
     ctx.translate(-Math.round(xc), -Math.round(yc));
   }
 
+  // Draw ball, scaled around its bottom center.
+  ctx.save();
+  ctx.translate(xc, ymax);
+  ctx.scale(scaleFactor, scaleFactor);
+  ctx.translate(-xc, -ymax);
+
+  drawBigBall(
+    ctx, xmin, ymin, xmax, ymax,
+    displayColor("blue"),
+    status.gameOver ? "sad" : "happy"
+  );
+
   if (gameInfo.hasDivingGlasses) {
-    ctx.drawImage(elements.elementDiving, xmin + offsetX, ymin + offsetY, w1 * scaleFactor, w2 * scaleFactor);
-  } else {
-    if (status.gameOver) {
-      ctx.drawImage(elements.elementSad, xmin + offsetX, ymin + offsetY, w1 * scaleFactor, w2 * scaleFactor);
-    } else {
-      ctx.drawImage(elements.elementHappy, xmin + offsetX, ymin + offsetY, w1 * scaleFactor, w2 * scaleFactor);
-    }
+    drawDivingGoggles(ctx, xc, yc, Math.min(w1, w2) / 2);
   }
+
+  ctx.restore();
+
+  // Propeller remains at its original size.
   if (gameInfo.hasPropeller) {
     drawPropeller(context, -w2 * 0.17);
   }
+
+  // Phase effect.
   if (gameVars.remainingPhaseTicks > 0) {
     ctx.save();
-    // Clip to the circular area of the ball
-    const radius = (w1 * scaleFactor) / 2;
+
+    // Apply the same scaling as the ball.
+    ctx.translate(xc, ymax);
+    ctx.scale(scaleFactor, scaleFactor);
+    ctx.translate(-xc, -ymax);
+
+    // Clip to the original ball circle.
     ctx.beginPath();
-    ctx.arc(xc, (ymin + offsetY) + (w2 * scaleFactor * 0.5), radius, 0, Math.PI * 2);
+    ctx.arc(xc, yc, w1 / 2, 0, Math.PI * 2);
     ctx.clip();
 
-    const stripeWidth = Math.max(1, Math.round((w1 * scaleFactor) / 15));
-    const phase = (performance.now() / 50) % (stripeWidth * 2);
-    for (let x = xmin - phase; x < xmin + w1; x += stripeWidth * 2) {
+    const stripeWidth = Math.max(1, Math.round(w1 * scaleFactor / 15)) / scaleFactor;
+    const phase = ((performance.now() / 50) / scaleFactor) % (stripeWidth * 2);
+
+    for (let x = xmin - phase; x < xmax; x += stripeWidth * 2) {
       ctx.fillStyle = "black";
       ctx.fillRect(x, ymin, stripeWidth, w2);
     }
+
     ctx.restore();
   }
 
@@ -493,8 +511,8 @@ export function drawBomb(context, x, y) {
 }
 
 export function drawBrownBall(context) {
-  const { ctx, elements, w1, w2, xmin, ymin } = context;
-  ctx.drawImage(elements.elementBrown, xmin, ymin, w1, w2);
+  const { ctx, xmax, xmin, ymax, ymin } = context;
+  drawBigBall(ctx, xmin, ymin, xmax, ymax, displayColor("brown"), "none");
 }
 
 export function drawChanger(context, x, y) {
@@ -1353,8 +1371,8 @@ export function drawGravityChangerUp(context, x, y) {
 }
 
 export function drawGrayBall(context, moves) {
-  const { ctx, elements, w1, w2, xc, xmin, yc, ymin } = context;
-  ctx.drawImage(elements.elementGray, xmin, ymin, w1, w2);
+  const { ctx, w1, w2, xc, xmax, xmin, yc, ymax, ymin } = context;
+  drawBigBall(ctx, xmin, ymin, xmax, ymax, displayColor("gray"), "none");
   if (moves > 0) {
     drawText(ctx, xc, yc, moves.toString(), "middle", "black", w2 * 0.7, w1 * 0.8);
   }
@@ -1671,8 +1689,8 @@ export function drawLava(context) {
 }
 
 export function drawLightBlueBall(context) {
-  const { ctx, elements, w1, w2, xmin, ymin } = context;
-  ctx.drawImage(elements.elementLightBlue, xmin, ymin, w1, w2);
+  const { ctx, xmax, xmin, ymax, ymin } = context;
+  drawBigBall(ctx, xmin, ymin, xmax, ymax, displayColor("lightblue"), "none");
 }
 
 export function drawLightBulb(context) {
@@ -2258,8 +2276,8 @@ export function drawOneDirectionUp(context, x, y) {
 }
 
 export function drawOrangeBall(context) {
-  const { ctx, elements, w1, w2, xmin, ymin } = context;
-  ctx.drawImage(elements.elementOrange, xmin, ymin, w1, w2);
+  const { ctx, xmax, xmin, ymax, ymin } = context;
+  drawBigBall(ctx, xmin, ymin, xmax, ymax, displayColor("orange"), "none");
 }
 
 export function drawOtherObject(context, x, y, display) {
@@ -2456,8 +2474,8 @@ export function drawPickaxe(context, x, y) {
 }
 
 export function drawPinkBall(context) {
-  const { ctx, elements, w1, w2, xmin, ymin } = context;
-  ctx.drawImage(elements.elementPink, xmin, ymin, w1, w2);
+  const { ctx, xmax, xmin, ymax, ymin } = context;
+  drawBigBall(ctx, xmin, ymin, xmax, ymax, displayColor("pink"), "none");
 }
 
 export function drawPiston(context, x, y, direction) {
@@ -2646,8 +2664,8 @@ export function drawPropeller(context, offsetY = 0) {
 }
 
 export function drawPurpleBall(context) {
-  const { ctx, elements, w1, w2, xmin, ymin } = context;
-  ctx.drawImage(elements.elementPurple, xmin, ymin, w1, w2);
+  const { ctx, xmax, xmin, ymax, ymin } = context;
+  drawBigBall(ctx, xmin, ymin, xmax, ymax, displayColor("purple"), "none");
 }
 
 export function drawPusher(context, x, y) {
@@ -3009,7 +3027,7 @@ export function drawRaster(context) {
 }
 
 export function drawRedBall(context, x, y, override) {
-  const { ctx, elements, gameVars, w1, w2, xc, xmin, yc, ymin } = context;
+  const { ctx, gameVars, xc, xmax, xmin, yc, ymax, ymin } = context;
   let displayOverride = "none";
   if (override) {
     displayOverride = gameVars.redBallDisplayOverride.trim().toLowerCase();
@@ -3029,7 +3047,7 @@ export function drawRedBall(context, x, y, override) {
         ctx.rotate(Math.PI);
         ctx.translate(-Math.round(xc), -Math.round(yc));
       }
-      ctx.drawImage(elements.elementRed, xmin, ymin, w1, w2);
+      drawBigBall(ctx, xmin, ymin, xmax, ymax, displayColor("red"), "angry");
       if (gameVars.gravity === "up") {
         ctx.restore();
       }
@@ -3078,23 +3096,9 @@ export function drawSides(context) {
 }
 
 export function drawSmallBall(context, color) {
-  const { ctx, w1, xc, xmin, ymin } = context;
-  drawFilledCircle(ctx, w1 * 0.5 + xmin, w1 * 0.25 + ymin, w1 * 0.25, color, true);
-  if (color === "red") {
-    const d1 = w1 * 0.09;
-    const d2 = w1 * 0.22;
-    const d3 = w1 * 0.05;
-    const d4 = w1 * 0.12;
-    const d5 = w1 * 0.35;
-    drawFilledCircle(ctx, xc - d1, ymin + d2, d3, "white");
-    drawFilledCircle(ctx, xc + d1, ymin + d2, d3, "white");
-    drawLine(ctx, xc - d4, ymin + d5, xc + d4, ymin + d5, "white");
-  }
-}
-
-export function drawSmallGreenBall(context) {
-  const { ctx, elements, w1, w2, xmin, ymin } = context;
-  ctx.drawImage(elements.elementGreen, xmin + w1 * 0.25, ymin, w1 * 0.5, w2 * 0.5);
+  const { ctx, w1, xmax, xmin, ymax, ymin } = context;
+  const d1 = w1 * 0.25;
+  drawBigBall(ctx, xmin + d1, ymin, xmax - d1, ymax - (2 * d1), color, "none")
 }
 
 export function drawSmallLadder(context) {
@@ -3609,7 +3613,7 @@ export function drawWeakStone(context) {
 }
 
 export function drawWhiteBall(context, x, y, override) {
-  const { ctx, elements, gameVars, w1, w2, xmin, ymin } = context;
+  const { ctx, gameVars, xmax, xmin, ymax, ymin } = context;
   let displayOverride = "none";
   if (override) {
     displayOverride = gameVars.whiteBallDisplayOverride.trim().toLowerCase();
@@ -3623,14 +3627,14 @@ export function drawWhiteBall(context, x, y, override) {
       drawRedBall(context, x, y, false);
       break;
     default:
-      ctx.drawImage(elements.elementWhite, xmin, ymin, w1, w2);
+      drawBigBall(ctx, xmin, ymin, xmax, ymax, displayColor("white"), "none");
       break;
   }
 }
 
 export function drawYellowBall(context) {
-  const { ctx, elements, w1, w2, xmin, ymin } = context;
-  ctx.drawImage(elements.elementYellow, xmin, ymin, w1, w2);
+  const { ctx, xmax, xmin, ymax, ymin } = context;
+  drawBigBall(ctx, xmin, ymin, xmax, ymax, displayColor("yellow"), "none");
 }
 
 export function drawYellowPauser(context, x, y) {

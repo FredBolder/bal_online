@@ -73,25 +73,12 @@ import { setTimeBombsTime } from "../timeBombs.js";
 import { changeFins, changeStripes, changeTail, changeTailStripes, presetTropicalFish } from "../tropicalFish.js";
 import { onlyOneIsTrue, removeChar, reverseString, setArray, tryParseInt } from "../utils.js";
 
-import imgBlueDiving from "../Images/blue_ball_with_diving_glasses.svg";
-import imgBlueHappy from "../Images/blue_ball_happy.svg";
-import imgBlueSad from "../Images/blue_ball_sad.svg";
-import imgBrown from "../Images/brown_ball.svg";
 import imgFreezeGun from "../Images/freeze_gun.svg";
-import imgGray from "../Images/gray_ball.svg";
-import imgGreen from "../Images/green_ball.svg";
-import imgLightBlue from "../Images/light_blue_ball.svg";
 import imgMusicNote from "../Images/music_note.svg";
-import imgOrange from "../Images/orange_ball.svg";
 import imgPattern from "../Images/pattern.png";
-import imgPink from "../Images/pink_ball.svg";
-import imgPurple from "../Images/purple_ball.svg";
-import imgRed from "../Images/red_ball.svg";
 import imgRedFishLeft from "../Images/red_fish_left.png";
 import imgRedFishRight from "../Images/red_fish_right.png";
 import imgSlowDownYellow from "../Images/slow_down_yellow.png";
-import imgWhite from "../Images/white_ball.svg";
-import imgYellow from "../Images/yellow_ball.svg";
 import actionButton from "../Images/action_button.png";
 import arrowDown from "../Images/arrow_down.svg";
 import arrowDownLeft from "../Images/arrow_down_left.svg";
@@ -201,26 +188,14 @@ function BalPage() {
   const createLevelCanvas = useRef(null);
   const deleteColumn = useRef(null);
   const deleteRow = useRef(null);
-  const elementBrown = useRef(null);
-  const elementDiving = useRef(null);
   const elementFreezeGun = useRef(null);
-  const elementGray = useRef(null);
-  const elementGreen = useRef(null);
-  const elementHappy = useRef(null);
-  const elementLightBlue = useRef(null);
   const elementGameButtons = useRef(null);
   const elementMusicNote = useRef(null);
-  const elementOrange = useRef(null);
   const elementPattern = useRef(null);
-  const elementPink = useRef(null);
-  const elementPurple = useRef(null);
-  const elementRed = useRef(null);
+
   const elementRedFishLeft = useRef(null);
   const elementRedFishRight = useRef(null);
-  const elementSad = useRef(null);
   const elementSlowDownYellow = useRef(null);
-  const elementWhite = useRef(null);
-  const elementYellow = useRef(null);
   const exportProgressRef = useRef(null);
   const gameCanvas = useRef(null);
   const importProgressRef = useRef(null);
@@ -2869,25 +2844,12 @@ function BalPage() {
 
     ctx = createLevelCanvas.current.getContext("2d");
     const elements = {
-      elementBrown: elementBrown.current,
-      elementDiving: elementDiving.current,
       elementFreezeGun: elementFreezeGun.current,
-      elementGray: elementGray.current,
-      elementGreen: elementGreen.current,
-      elementHappy: elementHappy.current,
-      elementLightBlue: elementLightBlue.current,
       elementMusicNote: elementMusicNote.current,
-      elementOrange: elementOrange.current,
       elementPattern: elementPattern.current,
-      elementPink: elementPink.current,
-      elementPurple: elementPurple.current,
-      elementRed: elementRed.current,
       elementRedFishLeft: elementRedFishLeft.current,
       elementRedFishRight: elementRedFishRight.current,
-      elementSad: elementSad.current,
       elementSlowDownYellow: elementSlowDownYellow.current,
-      elementWhite: elementWhite.current,
-      elementYellow: elementYellow.current,
     };
     const status = {
       gameOver: false,
@@ -2924,25 +2886,12 @@ function BalPage() {
 
     ctx = gameCanvas.current.getContext("2d");
     const elements = {
-      elementBrown: elementBrown.current,
-      elementDiving: elementDiving.current,
       elementFreezeGun: elementFreezeGun.current,
-      elementGray: elementGray.current,
-      elementGreen: elementGreen.current,
-      elementHappy: elementHappy.current,
-      elementLightBlue: elementLightBlue.current,
       elementMusicNote: elementMusicNote.current,
-      elementOrange: elementOrange.current,
       elementPattern: elementPattern.current,
-      elementPink: elementPink.current,
-      elementPurple: elementPurple.current,
-      elementRed: elementRed.current,
       elementRedFishLeft: elementRedFishLeft.current,
       elementRedFishRight: elementRedFishRight.current,
-      elementSad: elementSad.current,
       elementSlowDownYellow: elementSlowDownYellow.current,
-      elementWhite: elementWhite.current,
-      elementYellow: elementYellow.current,
     };
     const status = {
       gameOver: gameVars.gameOver,
@@ -5395,25 +5344,12 @@ function BalPage() {
             </div>
           </div>
           <div style={{ display: "none" }}>
-            <img ref={elementBrown} src={imgBrown} />
-            <img ref={elementDiving} src={imgBlueDiving} />
-            <img ref={elementHappy} src={imgBlueHappy} />
-            <img ref={elementSad} src={imgBlueSad} />
-            <img ref={elementLightBlue} src={imgLightBlue} />
             <img ref={elementMusicNote} src={imgMusicNote} />
-            <img ref={elementRed} src={imgRed} />
             <img ref={elementRedFishLeft} src={imgRedFishLeft} />
             <img ref={elementRedFishRight} src={imgRedFishRight} />
             <img ref={elementFreezeGun} src={imgFreezeGun} />
-            <img ref={elementGray} src={imgGray} />
-            <img ref={elementGreen} src={imgGreen} />
-            <img ref={elementOrange} src={imgOrange} />
             <img ref={elementPattern} src={imgPattern} />
-            <img ref={elementPink} src={imgPink} />
-            <img ref={elementPurple} src={imgPurple} />
             <img ref={elementSlowDownYellow} src={imgSlowDownYellow} />
-            <img ref={elementWhite} src={imgWhite} />
-            <img ref={elementYellow} src={imgYellow} />
           </div>
         </main>
       </div>

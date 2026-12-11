@@ -1049,11 +1049,13 @@ export function displayColor(color) {
   let result = "";
 
   switch (color.toLowerCase()) {
+    case "blue":
+      result = "#0000FF";
+      break;
     case "brown":
       result = "#5C3920";
       break;
     case "lightblue":
-      // was #90D5FF"
       result = "#00BFFF";
       break;
     case "orange":

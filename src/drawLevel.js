@@ -118,7 +118,6 @@ import {
   drawShrinker,
   drawSides,
   drawSmallBall,
-  drawSmallGreenBall,
   drawSmallLadder,
   drawSmallWeakStone,
   drawSpike,
@@ -385,7 +384,7 @@ function drawLevel(
           drawBlueBall(context);
           break;
         case 3:
-          drawSmallGreenBall(context);
+          drawSmallBall(context, "green");
           break;
         case 4:
           drawWhiteBall(context, currentCol, currentRow, true);
