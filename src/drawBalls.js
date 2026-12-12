@@ -1,4 +1,3 @@
-
 export function drawDivingGoggles(ctx, cx, cy, r) {
     ctx.save();
 
@@ -37,13 +36,13 @@ export function drawDivingGoggles(ctx, cx, cy, r) {
 
     // Dark rubber strap
     ctx.strokeStyle = frameDark;
-    ctx.lineWidth = 0.085;
+    ctx.lineWidth = 0.11;
     ctx.lineCap = 'butt';
     ctx.stroke(strapPath);
 
     // Lighter center
     ctx.strokeStyle = 'rgba(185,201,207,0.55)';
-    ctx.lineWidth = 0.027;
+    ctx.lineWidth = 0.025;
     ctx.stroke(strapPath);
 
     ctx.restore();
@@ -87,21 +86,21 @@ export function drawDivingGoggles(ctx, cx, cy, r) {
         0.17, 0.12
     );
 
-    // Nose section
+    // --------------------------------------------------
+    // Nose section of the mask
+    // --------------------------------------------------
+
+    // Right side of nose
     maskPath.bezierCurveTo(
-        0.12, 0.10,
-        0.11, 0.17,
-        0.075, 0.19
+        0.12, 0.12,
+        0.11, 0.21,
+        0, 0.23
     );
 
-    maskPath.quadraticCurveTo(
-        0, 0.24,
-        -0.075, 0.19
-    );
-
+    // Left side of nose
     maskPath.bezierCurveTo(
-        -0.11, 0.17,
-        -0.12, 0.10,
+        -0.11, 0.21,
+        -0.12, 0.12,
         -0.17, 0.12
     );
 
@@ -120,102 +119,25 @@ export function drawDivingGoggles(ctx, cx, cy, r) {
     maskPath.closePath();
 
     // --------------------------------------------------
-    // One continuous panoramic glass
+    // Transparent panoramic glass
     // --------------------------------------------------
 
-    const lensPath = new Path2D();
-
-    lensPath.moveTo(-0.455, -0.27);
-
-    // Upper left rounded corner
-    lensPath.bezierCurveTo(
-        -0.455, -0.365,
-        -0.37, -0.405,
-        -0.265, -0.405
-    );
-
-    // Straight upper edge
-    lensPath.lineTo(0.265, -0.405);
-
-    // Upper right rounded corner
-    lensPath.bezierCurveTo(
-        0.37, -0.405,
-        0.455, -0.365,
-        0.455, -0.27
-    );
-
-    lensPath.bezierCurveTo(
-        0.48, -0.17,
-        0.455, -0.065,
-        0.385, 0.005
-    );
-
-    lensPath.bezierCurveTo(
-        0.31, 0.065,
-        0.20, 0.065,
-        0.11, 0.045
-    );
-
-    lensPath.bezierCurveTo(
-        0.065, 0.035,
-        0.03, 0.035,
-        0, 0.035
-    );
-
-    lensPath.bezierCurveTo(
-        -0.03, 0.035,
-        -0.065, 0.035,
-        -0.11, 0.045
-    );
-
-    lensPath.bezierCurveTo(
-        -0.20, 0.065,
-        -0.31, 0.065,
-        -0.385, 0.005
-    );
-
-    lensPath.bezierCurveTo(
-        -0.455, -0.065,
-        -0.48, -0.17,
-        -0.455, -0.27
-    );
-
-    lensPath.closePath();
+    ctx.fillStyle = 'rgba(155,215,235,0.17)';
+    ctx.fill(maskPath);
 
     // --------------------------------------------------
     // Rubber frame surrounding the glass
     // --------------------------------------------------
 
-    const framePath = new Path2D();
-    framePath.addPath(maskPath);
-    framePath.addPath(lensPath);
-
-    ctx.fillStyle = frameColor;
-    ctx.fill(framePath, 'evenodd');
-
-    // --------------------------------------------------
-    // Transparent panoramic glass
-    // --------------------------------------------------
-
-    ctx.fillStyle = 'rgba(155,215,235,0.17)';
-    ctx.fill(lensPath);
-
-    // --------------------------------------------------
-    // Outer mask contour
-    // --------------------------------------------------
-
-    ctx.strokeStyle = frameDark;
-    ctx.lineWidth = 0.025;
+    // Main rubber frame
+    ctx.strokeStyle = frameColor;
+    ctx.lineWidth = 0.1;
     ctx.stroke(maskPath);
 
-    // Inner glass contour
-    ctx.strokeStyle = frameDark;
-    ctx.lineWidth = 0.022;
-    ctx.stroke(lensPath);
-
-    ctx.strokeStyle = 'rgba(205,235,245,0.55)';
-    ctx.lineWidth = 0.009;
-    ctx.stroke(lensPath);
+    // Subtle raised rubber highlight
+    ctx.strokeStyle = 'rgba(135,160,170,0.55)';
+    ctx.lineWidth = 0.025;
+    ctx.stroke(maskPath);
 
     // --------------------------------------------------
     // Nose pocket
@@ -223,35 +145,43 @@ export function drawDivingGoggles(ctx, cx, cy, r) {
 
     const nosePath = new Path2D();
 
-    // Start high between the eyes
     nosePath.moveTo(-0.065, -0.15);
 
-    nosePath.bezierCurveTo(
-        -0.055, -0.19,
-        -0.065, -0.08,
-        -0.105, 0.085
-    );
-
-    // Rounded bottom
-    nosePath.bezierCurveTo(
-        -0.13, 0.15,
-        -0.075, 0.195,
-        0, 0.20
-    );
-
-    nosePath.bezierCurveTo(
-        0.075, 0.195,
-        0.13, 0.15,
-        0.105, 0.085
-    );
-
-    nosePath.bezierCurveTo(
-        0.065, -0.08,
-        0.055, -0.19,
+    // Upper arch
+    nosePath.quadraticCurveTo(
+        0, -0.27,
         0.065, -0.15
     );
 
-    nosePath.quadraticCurveTo(0, -0.30, -0.065, -0.15);
+    // Right side
+    nosePath.bezierCurveTo(
+        0.086, -0.111,
+        0.13, 0.03,
+        0.105, 0.085
+    );
+
+    // Rounded bottom - right half
+    nosePath.bezierCurveTo(
+        0.08, 0.14,
+        0.035, 0.20,
+        0, 0.20
+    );
+
+    // Rounded bottom - left half
+    nosePath.bezierCurveTo(
+        -0.035, 0.20,
+        -0.08, 0.14,
+        -0.105, 0.085
+    );
+
+    // Left side
+    nosePath.bezierCurveTo(
+        -0.13, 0.03,
+        -0.086, -0.111,
+        -0.065, -0.15
+    );
+
+    nosePath.closePath();
 
     ctx.fillStyle = frameColor;
     ctx.fill(nosePath);
@@ -260,17 +190,21 @@ export function drawDivingGoggles(ctx, cx, cy, r) {
     ctx.lineWidth = 0.022;
     ctx.stroke(nosePath);
 
+    // --------------------------------------------------
     // Nose pocket highlight
+    // --------------------------------------------------
+
     ctx.beginPath();
-    ctx.moveTo(-0.045, -0.12);
+    ctx.moveTo(-0.045, -0.105);
+
     ctx.bezierCurveTo(
-        -0.045, -0.12,
-        -0.055, 0.06,
-        -0.075, 0.11
+        -0.047, -0.055,
+        -0.058, 0.005,
+        -0.073, 0.055
     );
 
-    ctx.strokeStyle = 'rgba(220,245,250,0.35)';
-    ctx.lineWidth = 0.009;
+    ctx.strokeStyle = 'rgba(220,245,250,0.30)';
+    ctx.lineWidth = 0.008;
     ctx.stroke();
 
     ctx.restore(); // Mask scaling
