@@ -298,6 +298,11 @@ function drawLevel(
       xc = Math.round((xmax + xmin) / 2);
       yc = Math.round((ymax + ymin) / 2);
 
+      // Reset canvas settings
+      ctx.lineCap = "butt"; 
+      ctx.lineJoin = "miter";
+      ctx.lineWidth = 1;
+
       const currentCol = col + gameVars.scroll.x;
       const currentRow = row + gameVars.scroll.y;
       const bd = backData[currentRow][currentCol];

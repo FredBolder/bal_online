@@ -27,7 +27,7 @@ export function drawCoralReefPlant(ctx, xc, yc, size, swayAmountPercentage, sway
     const tipSway =
         Math.sin(time * swaySpeed + swayPhase + 0.6) *
         swayAmount * size * 1.25;
-        const p3 = {
+    const p3 = {
         x: tipSway,
         y: plantTop
     };
@@ -136,66 +136,67 @@ export function drawCoralReefPlant(ctx, xc, yc, size, swayAmountPercentage, sway
     const translateX = xc;
     const translateY = (yc + size / 2) - maxY * finalScale;
     ctx.save();
-    ctx.translate(translateX, translateY);
-    ctx.scale(finalScale, finalScale);
+    try {
+        ctx.translate(translateX, translateY);
+        ctx.scale(finalScale, finalScale);
 
-    // draw stem
-    ctx.beginPath();
-    ctx.moveTo(p0.x, p0.y);
-    ctx.bezierCurveTo(sp1.x, sp1.y, sp2.x, sp2.y, p3.x, p3.y);
-    ctx.lineCap = "round"; 
-    ctx.lineJoin = "round";
-    ctx.strokeStyle = "rgba(60,140,110,0.95)";
-    ctx.lineWidth = stemThickness;
-    ctx.stroke();
-
-    // highlight
-    ctx.beginPath();
-    ctx.moveTo(p0.x, p0.y);
-    ctx.bezierCurveTo(sp1.x, sp1.y, sp2.x, sp2.y, p3.x, p3.y);
-    ctx.strokeStyle = "rgba(255,255,255,0.35)";
-    ctx.lineWidth = stemThickness * 0.35;
-    ctx.stroke();
-
-    // branches
-    ctx.lineWidth = branchThickness;
-    ctx.strokeStyle = "rgba(90,200,160,0.95)";
-    ctx.fillStyle = "rgba(110,230,180,0.95)";
-
-    for (let i = 0; i < branchSpecs.length; i++) {
-        const spec = branchSpecs[i];
-        const t = Math.max(0, Math.min(1, spec.t));
-        const attach = cubicPoint(p0, sp1, sp2, p3, t);
-        const tang = cubicTangent(p0, sp1, sp2, p3, t);
-        const mag = Math.hypot(tang.x, tang.y) || 1;
-        const tx = tang.x / mag, ty = tang.y / mag;
-        const nx = -ty * spec.dir, ny = tx * spec.dir;
-        const branchLen = spec.len;
-        const end = {
-            x: attach.x + nx * branchLen + tx * (branchLen * 0.12),
-            y: attach.y + ny * branchLen + ty * (branchLen * 0.12)
-        };
-        const cp1 = {
-            x: attach.x + tx * (branchLen * 0.18) + nx * (branchLen * 0.08),
-            y: attach.y + ty * (branchLen * 0.18) + ny * (branchLen * 0.08)
-        };
-        const cp2 = {
-            x: attach.x + tx * (branchLen * 0.6) + nx * (branchLen * 0.32),
-            y: attach.y + ty * (branchLen * 0.6) + ny * (branchLen * 0.32)
-        };
-
+        // draw stem
         ctx.beginPath();
-        ctx.moveTo(attach.x, attach.y);
-        ctx.bezierCurveTo(cp1.x, cp1.y, cp2.x, cp2.y, end.x, end.y);
+        ctx.moveTo(p0.x, p0.y);
+        ctx.bezierCurveTo(sp1.x, sp1.y, sp2.x, sp2.y, p3.x, p3.y);
+        ctx.lineCap = "round";
+        ctx.lineJoin = "round";
+        ctx.strokeStyle = "rgba(60,140,110,0.95)";
+        ctx.lineWidth = stemThickness;
         ctx.stroke();
 
-        // tip
+        // highlight
         ctx.beginPath();
-        ctx.arc(end.x, end.y, tipRadius, 0, Math.PI * 2);
-        ctx.fill();
-    }
+        ctx.moveTo(p0.x, p0.y);
+        ctx.bezierCurveTo(sp1.x, sp1.y, sp2.x, sp2.y, p3.x, p3.y);
+        ctx.strokeStyle = "rgba(255,255,255,0.35)";
+        ctx.lineWidth = stemThickness * 0.35;
+        ctx.stroke();
 
-    ctx.restore();
-    ctx.lineCap = "butt"; 
-    ctx.lineJoin = "miter";
+        // branches
+        ctx.lineWidth = branchThickness;
+        ctx.strokeStyle = "rgba(90,200,160,0.95)";
+        ctx.fillStyle = "rgba(110,230,180,0.95)";
+
+        for (let i = 0; i < branchSpecs.length; i++) {
+            const spec = branchSpecs[i];
+            const t = Math.max(0, Math.min(1, spec.t));
+            const attach = cubicPoint(p0, sp1, sp2, p3, t);
+            const tang = cubicTangent(p0, sp1, sp2, p3, t);
+            const mag = Math.hypot(tang.x, tang.y) || 1;
+            const tx = tang.x / mag, ty = tang.y / mag;
+            const nx = -ty * spec.dir, ny = tx * spec.dir;
+            const branchLen = spec.len;
+            const end = {
+                x: attach.x + nx * branchLen + tx * (branchLen * 0.12),
+                y: attach.y + ny * branchLen + ty * (branchLen * 0.12)
+            };
+            const cp1 = {
+                x: attach.x + tx * (branchLen * 0.18) + nx * (branchLen * 0.08),
+                y: attach.y + ty * (branchLen * 0.18) + ny * (branchLen * 0.08)
+            };
+            const cp2 = {
+                x: attach.x + tx * (branchLen * 0.6) + nx * (branchLen * 0.32),
+                y: attach.y + ty * (branchLen * 0.6) + ny * (branchLen * 0.32)
+            };
+
+            ctx.beginPath();
+            ctx.moveTo(attach.x, attach.y);
+            ctx.bezierCurveTo(cp1.x, cp1.y, cp2.x, cp2.y, end.x, end.y);
+            ctx.stroke();
+
+            // tip
+            ctx.beginPath();
+            ctx.arc(end.x, end.y, tipRadius, 0, Math.PI * 2);
+            ctx.fill();
+        }
+
+    } finally {
+        ctx.restore();
+    }
 }

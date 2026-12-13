@@ -1817,6 +1817,7 @@ export function drawMover(context, x, y) {
     inverted = gameInfo.movers[idx].inverted;
     mode = gameInfo.movers[idx].mode.toLowerCase();
   }
+
   drawFilledBox(ctx, xmin, ymin, w1, w2, "#464646", true);
   drawActiveSides(context, activeSides);
   drawArrow(context, direction, "white", "#464646", { box: false });

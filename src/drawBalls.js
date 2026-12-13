@@ -597,50 +597,53 @@ function drawPlayerFace(ctx, cx, cy, r, outlineColor, sad) {
     const mouthCenterY = cy + r * 0.38;
 
     ctx.save();
-    ctx.translate(cx, mouthCenterY);
-    ctx.scale(mouthScale, mouthScale);
-    ctx.translate(-cx, -mouthCenterY);
+    try {
+        ctx.translate(cx, mouthCenterY);
+        ctx.scale(mouthScale, mouthScale);
+        ctx.translate(-cx, -mouthCenterY);
 
-    // Mouth curves
-    const upperY = sad ? 0.34 : 0.27;
-    const upperControlY = sad ? 0.12 : 0.39;
+        // Mouth curves
+        const upperY = sad ? 0.34 : 0.27;
+        const upperControlY = sad ? 0.12 : 0.39;
 
-    const lowerY = sad ? 0.42 : 0.35;
-    const lowerControlY = sad ? 0.30 : 0.56;
+        const lowerY = sad ? 0.42 : 0.35;
+        const lowerControlY = sad ? 0.30 : 0.56;
 
-    const mouthPath = new Path2D();
+        const mouthPath = new Path2D();
 
-    // Upper curve
-    mouthPath.moveTo(
-        cx - mouthWidth, cy + r * upperY
-    );
-    mouthPath.quadraticCurveTo(
-        cx, cy + r * upperControlY,
-        cx + mouthWidth, cy + r * upperY
-    );
+        // Upper curve
+        mouthPath.moveTo(
+            cx - mouthWidth, cy + r * upperY
+        );
+        mouthPath.quadraticCurveTo(
+            cx, cy + r * upperControlY,
+            cx + mouthWidth, cy + r * upperY
+        );
 
-    // Lower curve
-    mouthPath.lineTo(
-        cx + mouthWidth, cy + r * lowerY
-    );
-    mouthPath.quadraticCurveTo(
-        cx, cy + r * lowerControlY,
-        cx - mouthWidth, cy + r * lowerY
-    );
+        // Lower curve
+        mouthPath.lineTo(
+            cx + mouthWidth, cy + r * lowerY
+        );
+        mouthPath.quadraticCurveTo(
+            cx, cy + r * lowerControlY,
+            cx - mouthWidth, cy + r * lowerY
+        );
 
-    mouthPath.closePath();
+        mouthPath.closePath();
 
-    // Teeth
-    ctx.fillStyle = '#E8E0D2';
-    ctx.fill(mouthPath);
+        // Teeth
+        ctx.fillStyle = '#E8E0D2';
+        ctx.fill(mouthPath);
 
-    // Outline
-    ctx.strokeStyle = '#171717';
-    ctx.lineWidth = r * 0.04;
-    ctx.lineJoin = 'round';
-    ctx.stroke(mouthPath);
+        // Outline
+        ctx.strokeStyle = '#171717';
+        ctx.lineWidth = r * 0.04;
+        ctx.lineJoin = 'round';
+        ctx.stroke(mouthPath);
 
-    ctx.restore();
+    } finally {
+        ctx.restore();
+    }
 }
 
 export function drawBigBall(ctx, xmin, ymin, xmax, ymax, color, face) {
@@ -657,73 +660,76 @@ export function drawBigBall(ctx, xmin, ymin, xmax, ymax, color, face) {
     const outline = 'rgba(0,0,0,0.65)';
 
     ctx.save();
-    ctx.lineJoin = 'round';
+    try {
+        ctx.lineJoin = 'round';
 
-    // ==================================================
-    // Ball
-    // ==================================================
+        // ==================================================
+        // Ball
+        // ==================================================
 
-    const ballPath = new Path2D();
-    ballPath.arc(cx, cy, r, 0, Math.PI * 2);
+        const ballPath = new Path2D();
+        ballPath.arc(cx, cy, r, 0, Math.PI * 2);
 
-    ctx.fillStyle = color;
-    ctx.fill(ballPath);
+        ctx.fillStyle = color;
+        ctx.fill(ballPath);
 
-    // Spherical gradient
+        // Spherical gradient
 
-    const lightX = cx - r * 0.34;
-    const lightY = cy - r * 0.38;
+        const lightX = cx - r * 0.34;
+        const lightY = cy - r * 0.38;
 
-    const gradient = ctx.createRadialGradient(
-        lightX, lightY, r * 0.02,
-        lightX, lightY, r * 1.55
-    );
+        const gradient = ctx.createRadialGradient(
+            lightX, lightY, r * 0.02,
+            lightX, lightY, r * 1.55
+        );
 
-    if (face === "none") {
-        gradient.addColorStop(0, 'rgba(255,255,255,0.35)');
-        gradient.addColorStop(0.18, 'rgba(255,255,255,0.27)');
-        gradient.addColorStop(0.36, 'rgba(255,255,255,0.14)');
-        gradient.addColorStop(0.50, 'rgba(255,255,255,0.02)');
-        gradient.addColorStop(0.58, 'rgba(0,0,0,0.015)');
-        gradient.addColorStop(0.72, 'rgba(0,0,0,0.08)');
-        gradient.addColorStop(0.86, 'rgba(0,0,0,0.22)');
-        gradient.addColorStop(1, 'rgba(0,0,0,0.40)');
-    } else {
-        gradient.addColorStop(0, 'rgba(255,255,255,0.24)');
-        gradient.addColorStop(0.18, 'rgba(255,255,255,0.18)');
-        gradient.addColorStop(0.36, 'rgba(255,255,255,0.075)');
-        gradient.addColorStop(0.48, 'rgba(255,255,255,0)');
-        gradient.addColorStop(0.62, 'rgba(0,0,0,0.09)');
-        gradient.addColorStop(0.78, 'rgba(0,0,0,0.23)');
-        gradient.addColorStop(0.90, 'rgba(0,0,0,0.40)');
-        gradient.addColorStop(1, 'rgba(0,0,0,0.55)');
+        if (face === "none") {
+            gradient.addColorStop(0, 'rgba(255,255,255,0.35)');
+            gradient.addColorStop(0.18, 'rgba(255,255,255,0.27)');
+            gradient.addColorStop(0.36, 'rgba(255,255,255,0.14)');
+            gradient.addColorStop(0.50, 'rgba(255,255,255,0.02)');
+            gradient.addColorStop(0.58, 'rgba(0,0,0,0.015)');
+            gradient.addColorStop(0.72, 'rgba(0,0,0,0.08)');
+            gradient.addColorStop(0.86, 'rgba(0,0,0,0.22)');
+            gradient.addColorStop(1, 'rgba(0,0,0,0.40)');
+        } else {
+            gradient.addColorStop(0, 'rgba(255,255,255,0.24)');
+            gradient.addColorStop(0.18, 'rgba(255,255,255,0.18)');
+            gradient.addColorStop(0.36, 'rgba(255,255,255,0.075)');
+            gradient.addColorStop(0.48, 'rgba(255,255,255,0)');
+            gradient.addColorStop(0.62, 'rgba(0,0,0,0.09)');
+            gradient.addColorStop(0.78, 'rgba(0,0,0,0.23)');
+            gradient.addColorStop(0.90, 'rgba(0,0,0,0.40)');
+            gradient.addColorStop(1, 'rgba(0,0,0,0.55)');
+        }
+
+        ctx.fillStyle = gradient;
+        ctx.fill(ballPath);
+
+        // Ball outline
+        ctx.strokeStyle = outline;
+        ctx.lineWidth = outlineWidth;
+        ctx.stroke(ballPath);
+
+        if (face === "none") {
+            return;
+        }
+
+        switch (face) {
+            case "angry":
+                drawAngryFace(ctx, cx, cy, r, outline);
+                break;
+            case "happy":
+                drawPlayerFace(ctx, cx, cy, r, outline, false);
+                break;
+            case "sad":
+                drawPlayerFace(ctx, cx, cy, r, outline, true);
+                break;
+            default:
+                break;
+        }
+
+    } finally {
+        ctx.restore();
     }
-
-    ctx.fillStyle = gradient;
-    ctx.fill(ballPath);
-
-    // Ball outline
-    ctx.strokeStyle = outline;
-    ctx.lineWidth = outlineWidth;
-    ctx.stroke(ballPath);
-
-    if (face === "none") {
-        return;
-    }
-
-    switch (face) {
-        case "angry":
-            drawAngryFace(ctx, cx, cy, r, outline);
-            break;
-        case "happy":
-            drawPlayerFace(ctx, cx, cy, r, outline, false);
-            break;
-        case "sad":
-            drawPlayerFace(ctx, cx, cy, r, outline, true);
-            break;
-        default:
-            break;
-    }
-
-    ctx.restore(); // Entire drawing
 }

@@ -121,16 +121,19 @@ export function drawHeart(ctx, xc, yc, size) {
     tipY += verticalShift;
 
     ctx.save();
-    ctx.beginPath();
-    ctx.moveTo(xc, cy - r);
-    ctx.arc(leftCx, cy, r, 0, endAngle, true);
-    ctx.lineTo(tipX, tipY);
-    ctx.lineTo(rightEndX, rightEndY);
-    ctx.arc(rightCx, cy, r, Math.PI - endAngle, Math.PI, true);
-    ctx.closePath();
-    ctx.fillStyle = "red";
-    ctx.fill();
-    ctx.restore();
+    try {
+        ctx.beginPath();
+        ctx.moveTo(xc, cy - r);
+        ctx.arc(leftCx, cy, r, 0, endAngle, true);
+        ctx.lineTo(tipX, tipY);
+        ctx.lineTo(rightEndX, rightEndY);
+        ctx.arc(rightCx, cy, r, Math.PI - endAngle, Math.PI, true);
+        ctx.closePath();
+        ctx.fillStyle = "red";
+        ctx.fill();
+    } finally {
+        ctx.restore();
+    }
 }
 
 export function drawHouse(ctx, xc, yc, size) {

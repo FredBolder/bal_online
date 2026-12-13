@@ -18,9 +18,9 @@ function AboutPage() {
           </div>
           <div className="textBox">
             The name of the game, Bal, is the Dutch word for “ball”, and as you might expect, the game contains many different 
-            kinds of balls.
+            kinds of balls.<br />
             Bal has been programmed by Fred Bolder throughout its development, first in Turbo Pascal, then in C#, and now in JavaScript. 
-            Over the years, many new features and levels have been added.
+            Over the years, many new features and levels have been added.<br />
             This game is best played on a PC, but it also includes many smaller levels designed specifically for playing on a phone. 
             Google Chrome is the recommended browser for playing the game, although many other browsers are also supported.
           </div>

@@ -1212,9 +1212,8 @@ export function drawMonster(ctx, xmin, ymin, xmax, ymax, parameters, color1, col
             ctx.lineWidth = size * 0.045;
             ctx.stroke(path);
         }
+        ctx.restore();
     }
-
-    ctx.restore();
 
     // Body
     if (eyeStalks) {
