@@ -5,7 +5,7 @@ import { activateAllBombs } from "./detonator.js";
 import { setFlamethrowers } from "./flamethrowers.js";
 import { globalVars } from "./glob.js";
 import { checkSettings, loadLevelSettings } from "./levels.js";
-import { coordinatesToFishName, objectNumberToObjectGeneralName, objectNumberToObjectName } from "./objects.js";
+import { coordinatesToFishName, objectNumberToObjectGeneralName, objectNumberToObjectName, objectNumberToObjectAbbreviation } from "./objects.js";
 import { movePusher } from "./pushers.js";
 import { setTimeBombsTime } from "./timeBombs.js";
 import { randomInt, tryParseInt } from "./utils.js";
@@ -122,8 +122,12 @@ export function checkCondition(gameData, gameInfo, gameVars, x, y, condition) {
     const objectNumber = getGameDataValue(gameData, xp, yp);
     const objectGeneralName = objectNumberToObjectGeneralName(objectNumber);
     const objectName = objectNumberToObjectName(objectNumber);
+    const objectAbbreviation = objectNumberToObjectAbbreviation(objectNumber);
 
     switch (sVar) {
+        case "abbr":
+            value1 = objectAbbreviation;
+            break;
         case "elapsedMinutes":
             value1 = globalVars.elapsedMinutes;
             break;

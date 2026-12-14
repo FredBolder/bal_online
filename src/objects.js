@@ -414,6 +414,33 @@ export function objectNumberToObjectGeneralName(objectNumber) {
     }
 }
 
+export function objectNumberToObjectAbbreviation(objectNumber) {
+    switch (objectNumber) {
+        case 2: return "bb";
+        case 4: return "wb";
+        case 5: return "lb";
+
+        case 8:
+        case 93:
+        case 94: return "rb";
+
+        case 9: return "yb";
+        case 28: return "pb";
+        case 40: return "ob";
+
+        case 174: return "su";
+        case 175: return "sd";
+        case 176: return "sr";
+        case 177: return "sl";
+
+        case 263: return "uo";
+
+        default:
+            return objectNumberToObjectName(objectNumber);
+    }
+}
+
+
 export function objectNumberToObjectName(objectNumber) {
     switch (objectNumber) {
         case 0: return "Empty";

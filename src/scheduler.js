@@ -289,9 +289,9 @@ export async function gameScheduler(backData, gameData, gameInfo, gameVars, chec
                     gameVars.yellowCounter--;
                 } else {
                     if (gameVars.yellowSlowCounter > 0) {
-                        gameVars.yellowCounter = 5;
+                        gameVars.yellowCounter = gameVars.yellowCountTo * 5;
                     } else {
-                        gameVars.yellowCounter = 1;
+                        gameVars.yellowCounter = gameVars.yellowCountTo;
                     }
                     if (moveYellowBalls(gameData, gameInfo.yellowBalls)) {
                         updateCanvas = true;

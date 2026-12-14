@@ -299,6 +299,11 @@ function buildLevelText(backData, gameData, gameInfo, gameVars) {
         lines.push(line);
     }
 
+    if (gameVars.yellowCountTo !== 1) {
+        line = `$gameticks: yellowball, ${gameVars.yellowCountTo}`;
+        lines.push(line);
+    }
+
     if (gameVars.yellowSlowdownerDurationTicks !== 250) {
         line = `$gameticks: yellowslowdowner, ${gameVars.yellowSlowdownerDurationTicks}`;
         lines.push(line);

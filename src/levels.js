@@ -66,7 +66,7 @@ export const seriesProgrammingEnd = 6402;
 export const seriesAnnoyingStart = 6450;
 export const seriesAnnoyingEnd = 6472;
 export const seriesPatternsStart = 6500;
-export const seriesPatternsEnd = 6500;
+export const seriesPatternsEnd = 6501;
 export const seriesGhostsStart = 6550;
 export const seriesGhostsEnd = 6554;
 
@@ -697,7 +697,7 @@ export function checkSettings(data, settings) {
               break;
             case "$gameticks":
               if (!["brownball", "conveyorbelt", "disappearingstone", "fish", "elevator", "ice", "lava", "message",
-                "mover", "phaseability", "pinkball", "piston", "pusher", "timebomb", "tropicalfish", "userobject", "yellowslowdowner"].includes(valuesLowerCase[0])) {
+                "mover", "phaseability", "pinkball", "piston", "pusher", "timebomb", "tropicalfish", "userobject", "yellowball", "yellowslowdowner"].includes(valuesLowerCase[0])) {
                 msg += `${settingNr(i)}Invalid value ${values[0]} for object name.\n`;
               }
               gameTicks = tryParseInt(values[1], -1);
@@ -2083,6 +2083,9 @@ export function loadLevelSettings(backData, gameData, gameInfo, gameVars, levelS
                 break;
               case "userobject":
                 gameVars.userObjectCountTo = gameTicks;
+                break;
+              case "yellowball":
+                gameVars.yellowCountTo = gameTicks;
                 break;
               case "yellowslowdowner":
                 gameVars.yellowSlowdownerDurationTicks = gameTicks;

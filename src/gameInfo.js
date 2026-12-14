@@ -1495,6 +1495,7 @@ export function initGameVars(vars) {
     vars.wave2 = 0;
     vars.whiteBallDisplayOverride = "none";
     vars.yellowCounter = 0;
+    vars.yellowCountTo = 1;
     vars.yellowPaused = false;
     vars.yellowSlowCounter = 0;
     vars.yellowSlowdownerDurationTicks = 250;
