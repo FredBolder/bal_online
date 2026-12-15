@@ -528,21 +528,66 @@ function drawEyes06(ctx, size, cx, top, outlineColor, variation, eyebrows) {
     }
 }
 
-function drawEyes07(ctx, size, cx, top, outlineColor, variation) {
+function drawEyes07(ctx, size, cx, top, bodyColor, outlineColor, variation) {
     // Eyes on stalks
     let eyeRX, eyeRY, eyeRotation;
     let pupilSize, pupilOffsetX, pupilOffsetY;
 
+    // Stalks
+    ctx.save();
+    ctx.lineCap = 'round';
+
+    for (const side of [-1, 1]) {
+        const path = new Path2D();
+
+        path.moveTo(
+            cx + side * size * 0.09, top + size * 0.39
+        );
+        path.bezierCurveTo(
+            cx + side * size * 0.11, top + size * 0.30,
+            cx + side * size * 0.18, top + size * 0.25,
+            cx + side * size * 0.14, top + size * 0.19
+        );
+
+        // Outer contour
+        ctx.strokeStyle = outlineColor;
+        ctx.lineWidth = size * 0.075;
+        ctx.stroke(path);
+
+        // Inner color
+        ctx.strokeStyle = bodyColor;
+        ctx.lineWidth = size * 0.045;
+        ctx.stroke(path);
+    }
+
+    if (variation === 5) {
+        // Middle stalk
+        const path = new Path2D();
+
+        path.moveTo(cx, top + size * 0.39);
+        path.bezierCurveTo(
+            cx - size * 0.015, top + size * 0.30,
+            cx + size * 0.015, top + size * 0.22,
+            cx, top + size * 0.15
+        );
+
+        // Outer contour
+        ctx.strokeStyle = outlineColor;
+        ctx.lineWidth = size * 0.075;
+        ctx.stroke(path);
+
+        // Inner color
+        ctx.strokeStyle = bodyColor;
+        ctx.lineWidth = size * 0.045;
+        ctx.stroke(path);
+    }
+
+    ctx.restore();
+
+    // Eyes
     switch (variation) {
-        case 1: // Normal
-            eyeRX = 0.060;
-            eyeRY = 0.047;
-            eyeRotation = 0;
-            pupilSize = 0.021;
-            pupilOffsetX = 0.012;
-            pupilOffsetY = 0.005;
-            break;
         case 2: // Rounder eyes
+        case 5: // Rounder eyes
             eyeRX = 0.057;
             eyeRY = 0.055;
             eyeRotation = 0;
@@ -567,60 +612,155 @@ function drawEyes07(ctx, size, cx, top, outlineColor, variation) {
             pupilOffsetY = 0.005;
             break;
         default:
-            return drawEyes07(ctx, size, cx, top, outlineColor, 1);
+            // Normal
+            eyeRX = 0.060;
+            eyeRY = 0.047;
+            eyeRotation = 0;
+            pupilSize = 0.021;
+            pupilOffsetX = 0.012;
+            pupilOffsetY = 0.005;
+            break;
     }
 
-    for (const side of [-1, 1]) {
-        const ex = cx + side * size * 0.14;
-        const ey = top + size * 0.145;
+    if (variation === 5) {
+        // Three eyes
+        const eyePositions = [
+            { side: -1, x: -0.14, y: 0.145 },
+            { side: 0, x: 0.00, y: 0.105 },
+            { side: 1, x: 0.14, y: 0.145 }
+        ];
 
-        // Eyeball
-        ctx.beginPath();
-        ctx.ellipse(
+        for (const eye of eyePositions) {
+            const ex = cx + size * eye.x;
+            const ey = top + size * eye.y;
+
+            // Eyeball
+            ctx.beginPath();
+            ctx.ellipse(
+                ex, ey,
+                size * eyeRX, size * eyeRY,
+                -eye.side * eyeRotation,
+                0, Math.PI * 2
+            );
+            ctx.fillStyle = '#FFFFFF';
+            ctx.fill();
+
+            // Eye outline
+            ctx.strokeStyle = outlineColor;
+            ctx.lineWidth = size * 0.014;
+            ctx.stroke();
+
+            // Pupil
+            ctx.beginPath();
+            ctx.arc(
+                ex - eye.side * size * pupilOffsetX,
+                ey + size * pupilOffsetY,
+                size * pupilSize,
+                0, Math.PI * 2
+            );
+            ctx.fillStyle = '#171717';
+            ctx.fill();
+        }
+    } else {
+        // Two eyes
+        for (const side of [-1, 1]) {
+            const ex = cx + side * size * 0.14;
+            const ey = top + size * 0.145;
+
+            // Eyeball
+            ctx.beginPath();
+            ctx.ellipse(
+                ex, ey,
+                size * eyeRX, size * eyeRY,
+                -side * eyeRotation,
+                0, Math.PI * 2
+            );
+            ctx.fillStyle = '#FFFFFF';
+            ctx.fill();
+
+            // Eye outline
+            ctx.strokeStyle = outlineColor;
+            ctx.lineWidth = size * 0.014;
+            ctx.stroke();
+
+            // Pupil
+            ctx.beginPath();
+            ctx.arc(
+                ex - side * size * pupilOffsetX,
+                ey + size * pupilOffsetY,
+                size * pupilSize,
+                0, Math.PI * 2
+            );
+            ctx.fillStyle = '#171717';
+            ctx.fill();
+        }
+    }
+}
+
+function drawEyes08(ctx, size, cx, top, outlineColor) {
+    const eyePaths = [];
+
+    const eyes = [
+        { x: -0.105, y: 0.310, side: -1 },
+        { x: 0.105, y: 0.310, side: 1 },
+        { x: 0.000, y: 0.250, side: 0 } // was 0.205
+    ];
+
+    for (const eye of eyes) {
+        const ex = cx + size * eye.x;
+        const ey = top + size * eye.y;
+
+        const eyePath = new Path2D();
+
+        // Round eye shape
+        eyePath.ellipse(
             ex, ey,
-            size * eyeRX, size * eyeRY,
-            -side * eyeRotation,
-            0, Math.PI * 2
+            size * 0.043, size * 0.050,
+            0, 0, Math.PI * 2
         );
-        ctx.fillStyle = '#FFFFFF';
-        ctx.fill();
 
-        // Eye outline
-        ctx.strokeStyle = outlineColor;
-        ctx.lineWidth = size * 0.014;
-        ctx.stroke();
+        eyePaths.push(eyePath);
 
-        // Pupil
+        // White eyeball
+        ctx.fillStyle = '#FFFDF5';
+        ctx.fill(eyePath);
+
+        // Pupil.
         ctx.beginPath();
         ctx.arc(
-            ex - side * size * pupilOffsetX,
-            ey + size * pupilOffsetY,
-            size * pupilSize,
+            ex - eye.side * size * 0.008,
+            ey + size * 0.005,
+            size * 0.023,
             0, Math.PI * 2
         );
         ctx.fillStyle = '#171717';
         ctx.fill();
     }
+
+    // Dark eye contours
+    ctx.strokeStyle = outlineColor;
+    ctx.lineWidth = size * 0.014;
+
+    for (const eyePath of eyePaths) {
+        ctx.stroke(eyePath);
+    }
 }
 
-
-function drawMouth01(ctx, size, cx, top, eyeStalks) {
-    const dy = eyeStalks ? size * 0.1 : 0;
-
+function drawMouth01(ctx, size, cx, top, offsetY) {
     // Inside
     ctx.beginPath();
-    ctx.moveTo(cx - (size * 0.105), top + (size * 0.415) + dy);
+    ctx.moveTo(cx - (size * 0.105), top + (size * 0.415) + offsetY);
     ctx.quadraticCurveTo(
-        cx, top + (size * 0.37) + dy,
-        cx + (size * 0.105), top + (size * 0.415) + dy
+        cx, top + (size * 0.37) + offsetY,
+        cx + (size * 0.105), top + (size * 0.415) + offsetY
     );
     ctx.quadraticCurveTo(
-        cx + (size * 0.115), top + (size * 0.49) + dy,
-        cx, top + (size * 0.50) + dy
+        cx + (size * 0.115), top + (size * 0.49) + offsetY,
+        cx, top + (size * 0.50) + offsetY
     );
     ctx.quadraticCurveTo(
-        cx - (size * 0.115), top + (size * 0.49) + dy,
-        cx - (size * 0.105), top + (size * 0.415) + dy
+        cx - (size * 0.115), top + (size * 0.49) + offsetY,
+        cx - (size * 0.105), top + (size * 0.415) + offsetY
     );
     ctx.closePath();
 
@@ -632,9 +772,9 @@ function drawMouth01(ctx, size, cx, top, eyeStalks) {
 
     function drawTooth(offset, baseY, tipY, width) {
         ctx.beginPath();
-        ctx.moveTo(cx + (size * (offset - (width / 2))), top + (size * baseY) + dy);
-        ctx.lineTo(cx + (size * offset), top + (size * tipY) + dy);
-        ctx.lineTo(cx + (size * (offset + (width / 2))), top + (size * baseY) + dy);
+        ctx.moveTo(cx + (size * (offset - (width / 2))), top + (size * baseY) + offsetY);
+        ctx.lineTo(cx + (size * offset), top + (size * tipY) + offsetY);
+        ctx.lineTo(cx + (size * (offset + (width / 2))), top + (size * baseY) + offsetY);
         ctx.closePath();
 
         ctx.fillStyle = '#fff0d0';
@@ -656,9 +796,8 @@ function drawMouth01(ctx, size, cx, top, eyeStalks) {
     drawTooth(0.055, 0.482, 0.455, 0.038);
 }
 
-function drawMouth02(ctx, size, cx, top, color, variation, eyeStalks) {
+function drawMouth02(ctx, size, cx, top, color, variation, offsetY) {
     let controlY = 0.37;
-    const dy = eyeStalks ? size * 0.1 : 0;
     let widthFactor = 0.022
 
     switch (variation) {
@@ -680,10 +819,10 @@ function drawMouth02(ctx, size, cx, top, color, variation, eyeStalks) {
     }
 
     ctx.beginPath();
-    ctx.moveTo(cx - size * 0.095, top + (size * 0.425) + dy);
+    ctx.moveTo(cx - size * 0.095, top + (size * 0.425) + offsetY);
     ctx.quadraticCurveTo(
-        cx, top + (size * controlY) + dy,
-        cx + size * 0.095, top + (size * 0.425) + dy
+        cx, top + (size * controlY) + offsetY,
+        cx + size * 0.095, top + (size * 0.425) + offsetY
     );
 
     ctx.strokeStyle = color;
@@ -691,29 +830,28 @@ function drawMouth02(ctx, size, cx, top, color, variation, eyeStalks) {
     ctx.stroke();
 }
 
-function drawMouth03(ctx, size, cx, top, outlineColor, eyeStalks) {
+function drawMouth03(ctx, size, cx, top, outlineColor, offsetY) {
     // Inside
-    const dy = eyeStalks ? size * 0.1 : 0;
     const mouthPath = new Path2D();
 
-    mouthPath.moveTo(cx - (size * 0.13), top + (size * 0.415) + dy);
+    mouthPath.moveTo(cx - (size * 0.13), top + (size * 0.415) + offsetY);
     mouthPath.quadraticCurveTo(
-        cx, top + (size * 0.365) + dy,
-        cx + (size * 0.13), top + (size * 0.415) + dy
+        cx, top + (size * 0.365) + offsetY,
+        cx + (size * 0.13), top + (size * 0.415) + offsetY
     );
     mouthPath.bezierCurveTo(
-        cx + (size * 0.145), top + (size * 0.465) + dy,
-        cx + (size * 0.105), top + (size * 0.515) + dy,
-        cx + (size * 0.045), top + (size * 0.525) + dy
+        cx + (size * 0.145), top + (size * 0.465) + offsetY,
+        cx + (size * 0.105), top + (size * 0.515) + offsetY,
+        cx + (size * 0.045), top + (size * 0.525) + offsetY
     );
     mouthPath.quadraticCurveTo(
-        cx, top + (size * 0.54) + dy,
-        cx - (size * 0.045), top + (size * 0.525) + dy
+        cx, top + (size * 0.54) + offsetY,
+        cx - (size * 0.045), top + (size * 0.525) + offsetY
     );
     mouthPath.bezierCurveTo(
-        cx - (size * 0.105), top + (size * 0.515) + dy,
-        cx - (size * 0.145), top + (size * 0.465) + dy,
-        cx - (size * 0.13), top + (size * 0.415) + dy
+        cx - (size * 0.105), top + (size * 0.515) + offsetY,
+        cx - (size * 0.145), top + (size * 0.465) + offsetY,
+        cx - (size * 0.13), top + (size * 0.415) + offsetY
     );
     mouthPath.closePath();
 
@@ -726,12 +864,12 @@ function drawMouth03(ctx, size, cx, top, outlineColor, eyeStalks) {
 
     function drawMonsterTooth(points) {
         ctx.beginPath();
-        ctx.moveTo(cx + (size * points[0][0]), top + (size * points[0][1]) + dy);
+        ctx.moveTo(cx + (size * points[0][0]), top + (size * points[0][1]) + offsetY);
 
         for (let i = 1; i < points.length; i++) {
             ctx.lineTo(
                 cx + (size * points[i][0]),
-                top + (size * points[i][1]) + dy
+                top + (size * points[i][1]) + offsetY
             );
         }
 
@@ -820,31 +958,30 @@ function drawMouth03(ctx, size, cx, top, outlineColor, eyeStalks) {
     ]);
 }
 
-function drawMouth04(ctx, size, cx, top, outlineColor, eyeStalks) {
+function drawMouth04(ctx, size, cx, top, outlineColor, offsetY) {
     // Mouth opening
-    const dy = eyeStalks ? size * 0.1 : 0;
     const mouthPath = new Path2D();
 
-    mouthPath.moveTo(cx - (size * 0.125), top + (size * 0.425) + dy);
+    mouthPath.moveTo(cx - (size * 0.125), top + (size * 0.425) + offsetY);
     mouthPath.quadraticCurveTo(
-        cx - (size * 0.07), top + (size * 0.395) + dy,
-        cx, top + (size * 0.415) + dy
+        cx - (size * 0.07), top + (size * 0.395) + offsetY,
+        cx, top + (size * 0.415) + offsetY
     );
     mouthPath.quadraticCurveTo(
-        cx + (size * 0.075), top + (size * 0.395) + dy,
-        cx + (size * 0.125), top + (size * 0.430) + dy
+        cx + (size * 0.075), top + (size * 0.395) + offsetY,
+        cx + (size * 0.125), top + (size * 0.430) + offsetY
     );
     mouthPath.quadraticCurveTo(
-        cx + (size * 0.145), top + (size * 0.475) + dy,
-        cx + (size * 0.095), top + (size * 0.510) + dy
+        cx + (size * 0.145), top + (size * 0.475) + offsetY,
+        cx + (size * 0.095), top + (size * 0.510) + offsetY
     );
     mouthPath.quadraticCurveTo(
-        cx, top + (size * 0.545) + dy,
-        cx - (size * 0.095), top + (size * 0.510) + dy
+        cx, top + (size * 0.545) + offsetY,
+        cx - (size * 0.095), top + (size * 0.510) + offsetY
     );
     mouthPath.quadraticCurveTo(
-        cx - (size * 0.145), top + (size * 0.475) + dy,
-        cx - (size * 0.125), top + (size * 0.425) + dy
+        cx - (size * 0.145), top + (size * 0.475) + offsetY,
+        cx - (size * 0.125), top + (size * 0.425) + offsetY
     );
     mouthPath.closePath();
 
@@ -853,12 +990,12 @@ function drawMouth04(ctx, size, cx, top, outlineColor, eyeStalks) {
 
     function drawMonsterTooth(points) {
         ctx.beginPath();
-        ctx.moveTo(cx + (size * points[0][0]), top + (size * points[0][1]) + dy);
+        ctx.moveTo(cx + (size * points[0][0]), top + (size * points[0][1]) + offsetY);
 
         for (let i = 1; i < points.length; i++) {
             ctx.lineTo(
                 cx + (size * points[i][0]),
-                top + (size * points[i][1]) + dy
+                top + (size * points[i][1]) + offsetY
             );
         }
 
@@ -947,9 +1084,8 @@ function drawMouth04(ctx, size, cx, top, outlineColor, eyeStalks) {
 
 }
 
-function drawMouth05(ctx, size, cx, top, outlineColor, eyeStalks) {
-    const dy = eyeStalks ? size * 0.1 : 0;
-    const y = top + dy;
+function drawMouth05(ctx, size, cx, top, outlineColor, offsetY) {
+    const y = top + offsetY;
 
     // Mouth opening
     const mouthPath = new Path2D();
@@ -1041,6 +1177,87 @@ function drawMouth05(ctx, size, cx, top, outlineColor, eyeStalks) {
     ctx.stroke(mouthPath);
 }
 
+function drawMouth06(ctx, size, cx, top, outlineColor, offsetY, head) {
+    // Mouth dimensions and position
+    const mouthLeft = -0.125;
+    const mouthTop = 0.425;
+    const mouthWidth = 0.25;
+    const mouthHeight = head ? 0.08 : 0.11;
+
+    // Tooth dimensions
+    const toothWidth = 0.05; // was 0.038
+    const toothHeight = 0.045; // was 0.035
+
+    // Horizontal tooth positions, relative to the center
+    const upperTeeth = [-0.09, -0.03, 0.03, 0.09]; // was [-0.09, -0.03, 0.03, 0.09]
+    const lowerTeeth = [-0.06, 0, 0.06]; //was [-0.075, -0.015, 0.045, 0.105]
+
+    const x = cx + size * mouthLeft;
+    const y = top + size * mouthTop + offsetY;
+    const width = size * mouthWidth;
+    const height = size * mouthHeight;
+
+    ctx.save();
+
+    // Mouth opening
+    ctx.fillStyle = '#251C19';
+    ctx.fillRect(x, y, width, height);
+
+    function drawTooth(centerX, baseY, tipY) {
+        ctx.beginPath();
+
+        ctx.moveTo(
+            cx + size * (centerX - toothWidth / 2),
+            top + size * baseY + offsetY
+        );
+
+        ctx.lineTo(
+            cx + size * centerX,
+            top + size * tipY + offsetY
+        );
+
+        ctx.lineTo(
+            cx + size * (centerX + toothWidth / 2),
+            top + size * baseY + offsetY
+        );
+
+        ctx.closePath();
+
+        ctx.fillStyle = '#E8D6B2';
+        ctx.fill();
+
+        ctx.strokeStyle = '#59402E';
+        ctx.lineWidth = size * 0.004;
+        ctx.stroke();
+    }
+
+    // Upper teeth
+    for (const toothX of upperTeeth) {
+        drawTooth(
+            toothX,
+            mouthTop,
+            mouthTop + toothHeight
+        );
+    }
+
+    // Lower teeth
+    for (const toothX of lowerTeeth) {
+        drawTooth(
+            toothX,
+            mouthTop + mouthHeight,
+            mouthTop + mouthHeight - toothHeight
+        );
+    }
+
+    // Mouth outline
+    ctx.strokeStyle = outlineColor;
+    ctx.lineWidth = size * 0.014;
+    ctx.lineJoin = 'round';
+    ctx.strokeRect(x, y, width, height);
+
+    ctx.restore();
+}
+
 export function drawMonster(ctx, xmin, ymin, xmax, ymax, parameters, color1, color2, color3) {
     if (!Array.isArray(parameters)) {
         return;
@@ -1068,13 +1285,14 @@ export function drawMonster(ctx, xmin, ymin, xmax, ymax, parameters, color1, col
     const outline = color3;
     const hornColor = '#D8C7A1';
 
-    const eyeStalks = (p1 >= 10 && p1 <= 13);
+    const eyeStalks = (p1 >= 10 && p1 <= 14);
 
     // Variations
-    let horns = true;
+    let horns = !eyeStalks;
     let ears = true;
     let eyebrows = true;
     let leftHandUp = false;
+    let longLegs = false;
     let rightHandUp = false;
 
     if ((p4 & 1) !== 0) {
@@ -1092,6 +1310,11 @@ export function drawMonster(ctx, xmin, ymin, xmax, ymax, parameters, color1, col
     if ((p4 & 16) !== 0) {
         rightHandUp = true;
     }
+    if (!eyeStalks && ((p4 & 32) !== 0)) {
+        longLegs = true;
+    }
+
+    const head = !eyeStalks && !longLegs;
 
     ctx.save();
     ctx.lineCap = 'round';
@@ -1111,229 +1334,8 @@ export function drawMonster(ctx, xmin, ymin, xmax, ymax, parameters, color1, col
         ctx.stroke();
     }
 
-    // Arms
-    if (rightHandUp) {
-        drawLimb(
-            cx - size * 0.19, top + size * 0.57,
-            cx - size * 0.34, top + size * 0.52,
-            cx - size * 0.39, top + size * 0.36,
-            bodyColor, 0.065
-        );
-    } else {
-        drawLimb(
-            cx - size * 0.19, top + size * 0.57,
-            cx - size * 0.34, top + size * 0.62,
-            cx - size * 0.39, top + size * 0.78,
-            bodyColor, 0.065
-        );
-    }
-
-    if (leftHandUp) {
-        drawLimb(
-            cx + size * 0.19, top + size * 0.57,
-            cx + size * 0.34, top + size * 0.52,
-            cx + size * 0.39, top + size * 0.36,
-            bodyColor, 0.065
-        );
-    } else {
-        drawLimb(
-            cx + size * 0.19, top + size * 0.57,
-            cx + size * 0.34, top + size * 0.62,
-            cx + size * 0.39, top + size * 0.78,
-            bodyColor, 0.065
-        );
-    }
-
-    // Legs
-    drawLimb(
-        cx - size * 0.105, top + size * 0.79,
-        cx - size * 0.13, top + size * 0.86,
-        cx - size * 0.16, groundY - size * 0.055,
-        bodyColor, 0.075
-    );
-
-    drawLimb(
-        cx + size * 0.105, top + size * 0.79,
-        cx + size * 0.13, top + size * 0.86,
-        cx + size * 0.16, groundY - size * 0.055,
-        bodyColor, 0.075
-    );
-
-    // Feet
-    for (const side of [-1, 1]) {
-        const fx = cx + side * size * 0.15;
-
-        ctx.beginPath();
-        ctx.moveTo(fx + side * size * 0.10, groundY - size * 0.09);
-        ctx.bezierCurveTo(
-            fx + side * size * 0.15, groundY - size * 0.08,
-            fx + side * size * 0.14, groundY - size * 0.015,
-            fx + side * size * 0.07, groundY
-        );
-        ctx.bezierCurveTo(
-            fx, groundY + size * 0.005,
-            fx - side * size * 0.13, groundY - size * 0.005,
-            fx - side * size * 0.12, groundY - size * 0.055
-        );
-        ctx.lineTo(fx - side * size * 0.075, groundY - size * 0.10);
-        ctx.closePath();
-
-        ctx.fillStyle = bodyColor;
-        ctx.fill();
-        ctx.strokeStyle = outline;
-        ctx.lineWidth = lineWidth;
-        ctx.stroke();
-    }
-
-    if (eyeStalks) {
-        // Eye stalks
-        ctx.save();
-        ctx.lineCap = 'round';
-
-        for (const side of [-1, 1]) {
-            const path = new Path2D();
-
-            path.moveTo(
-                cx + side * size * 0.09, top + size * 0.39
-            );
-            path.bezierCurveTo(
-                cx + side * size * 0.11, top + size * 0.30,
-                cx + side * size * 0.18, top + size * 0.25,
-                cx + side * size * 0.14, top + size * 0.19
-            );
-
-            // Outer contour.
-            ctx.strokeStyle = outline;
-            ctx.lineWidth = size * 0.075;
-            ctx.stroke(path);
-
-            // Inner color.
-            ctx.strokeStyle = bodyColor;
-            ctx.lineWidth = size * 0.045;
-            ctx.stroke(path);
-        }
-        ctx.restore();
-    }
-
-    // Body
-    if (eyeStalks) {
-        ctx.beginPath();
-        ctx.moveTo(cx - size * 0.13, top + size * 0.39);
-
-        ctx.bezierCurveTo(
-            cx - size * 0.26, top + size * 0.40,
-            cx - size * 0.30, top + size * 0.58,
-            cx - size * 0.22, top + size * 0.82
-        );
-
-        ctx.bezierCurveTo(
-            cx - size * 0.16, top + size * 0.92,
-            cx + size * 0.16, top + size * 0.92,
-            cx + size * 0.22, top + size * 0.82
-        );
-
-        ctx.bezierCurveTo(
-            cx + size * 0.30, top + size * 0.58,
-            cx + size * 0.26, top + size * 0.40,
-            cx + size * 0.13, top + size * 0.39
-        );
-
-        ctx.bezierCurveTo(
-            cx + size * 0.0867, top + size * 0.3867,
-            cx + size * 0.045, top + size * 0.365,
-            cx, top + size * 0.365
-        );
-
-        ctx.bezierCurveTo(
-            cx - size * 0.045, top + size * 0.365,
-            cx - size * 0.0867, top + size * 0.3867,
-            cx - size * 0.13, top + size * 0.39
-        );
-
-        ctx.closePath();
-
-        ctx.fillStyle = bodyColor;
-        ctx.fill();
-        ctx.strokeStyle = outline;
-        ctx.lineWidth = lineWidth;
-        ctx.stroke();
-    } else {
-        ctx.beginPath();
-        ctx.moveTo(cx - size * 0.18, top + size * 0.48);
-        ctx.bezierCurveTo(
-            cx - size * 0.29, top + size * 0.54,
-            cx - size * 0.28, top + size * 0.76,
-            cx - size * 0.21, top + size * 0.85
-        );
-        ctx.bezierCurveTo(
-            cx - size * 0.16, top + size * 0.91,
-            cx + size * 0.16, top + size * 0.91,
-            cx + size * 0.21, top + size * 0.85
-        );
-        ctx.bezierCurveTo(
-            cx + size * 0.28, top + size * 0.76,
-            cx + size * 0.29, top + size * 0.54,
-            cx + size * 0.18, top + size * 0.48
-        );
-        ctx.closePath();
-
-        ctx.fillStyle = bodyColor;
-        ctx.fill();
-        ctx.strokeStyle = outline;
-        ctx.lineWidth = lineWidth;
-        ctx.stroke();
-
-        // Belly
-        ctx.beginPath();
-        ctx.ellipse(
-            cx, top + size * 0.71,
-            size * 0.125, size * 0.145,
-            0, 0, Math.PI * 2
-        );
-        ctx.fillStyle = bellyColor;
-        ctx.fill();
-    }
-
-    // Ears
-    if (ears && !eyeStalks) {
-        for (const side of [-1, 1]) {
-            ctx.beginPath();
-            ctx.ellipse(
-                cx + side * size * 0.275,
-                top + size * 0.34,
-                size * 0.075, size * 0.09,
-                side * 0.2, 0, Math.PI * 2
-            );
-            ctx.fillStyle = bodyColor;
-            ctx.fill();
-            ctx.strokeStyle = outline;
-            ctx.lineWidth = lineWidth;
-            ctx.stroke();
-        }
-    }
-
-    // Hands
-    for (const side of [-1, 1]) {
-        let hy = top + size * 0.78;
-        if ((rightHandUp && side === -1) || (leftHandUp && side === 1)) {
-            hy = top + size * 0.36;
-        } else {
-            hy = top + size * 0.78;
-        }
-
-        const hx = cx + side * size * 0.39;
-
-        ctx.beginPath();
-        ctx.arc(hx, hy, size * 0.065, 0, Math.PI * 2);
-        ctx.fillStyle = bodyColor;
-        ctx.fill();
-        ctx.strokeStyle = outline;
-        ctx.lineWidth = lineWidth;
-        ctx.stroke();
-    }
-
     // Horns
-    if (horns && !eyeStalks) {
+    if (horns) {
         for (const side of [-1, 1]) {
             ctx.beginPath();
             ctx.moveTo(cx + side * size * 0.13, top + size * 0.19);
@@ -1355,8 +1357,211 @@ export function drawMonster(ctx, xmin, ymin, xmax, ymax, parameters, color1, col
         }
     }
 
+    // Ears
+    if (ears && !eyeStalks) {
+        for (const side of [-1, 1]) {
+            ctx.beginPath();
+            ctx.ellipse(
+                cx + side * size * 0.275,
+                top + size * 0.34,
+                size * 0.075, size * 0.09,
+                side * 0.2, 0, Math.PI * 2
+            );
+            ctx.fillStyle = bodyColor;
+            ctx.fill();
+            ctx.strokeStyle = outline;
+            ctx.lineWidth = lineWidth;
+            ctx.stroke();
+        }
+    }
+
+    // Arms
+    let armsOffsetY = 0;
+    if (longLegs) {
+        armsOffsetY = -size * 0.1;
+    }
+
+    if (rightHandUp) {
+        drawLimb(
+            cx - (size * 0.19), top + (size * 0.57) + armsOffsetY,
+            cx - (size * 0.34), top + (size * 0.52) + armsOffsetY,
+            cx - (size * 0.39), top + (size * 0.36) + armsOffsetY,
+            bodyColor, 0.065
+        );
+    } else {
+        drawLimb(
+            cx - (size * 0.19), top + (size * 0.57) + armsOffsetY,
+            cx - (size * 0.34), top + (size * 0.62) + armsOffsetY,
+            cx - (size * 0.39), top + (size * 0.78) + armsOffsetY,
+            bodyColor, 0.065
+        );
+    }
+
+    if (leftHandUp) {
+        drawLimb(
+            cx + (size * 0.19), top + (size * 0.57) + armsOffsetY,
+            cx + (size * 0.34), top + (size * 0.52) + armsOffsetY,
+            cx + (size * 0.39), top + (size * 0.36) + armsOffsetY,
+            bodyColor, 0.065
+        );
+    } else {
+        drawLimb(
+            cx + (size * 0.19), top + (size * 0.57) + armsOffsetY,
+            cx + (size * 0.34), top + (size * 0.62) + armsOffsetY,
+            cx + (size * 0.39), top + (size * 0.78) + armsOffsetY,
+            bodyColor, 0.065
+        );
+    }
+
+    // Hands
+    for (const side of [-1, 1]) {
+        let hy = top + size * 0.78 + armsOffsetY;
+        if ((rightHandUp && side === -1) || (leftHandUp && side === 1)) {
+            hy = top + (size * 0.36) + armsOffsetY;
+        } else {
+            hy = top + (size * 0.78) + armsOffsetY;
+        }
+
+        const hx = cx + side * size * 0.39;
+
+        ctx.beginPath();
+        ctx.arc(hx, hy, size * 0.065, 0, Math.PI * 2);
+        ctx.fillStyle = bodyColor;
+        ctx.fill();
+        ctx.strokeStyle = outline;
+        ctx.lineWidth = lineWidth;
+        ctx.stroke();
+    }
+
+    // Legs
+    const legs_f1 = longLegs ? 0.55 : 0.79;
+    const legs_f2 = longLegs ? 0.75 : 0.86;
+
+    drawLimb(
+        cx - (size * 0.105), top + (size * legs_f1),
+        cx - (size * 0.13), top + (size * legs_f2),
+        cx - (size * 0.16), groundY - (size * 0.055),
+        bodyColor, 0.075
+    );
+
+    drawLimb(
+        cx + (size * 0.105), top + (size * legs_f1),
+        cx + (size * 0.13), top + (size * legs_f2),
+        cx + (size * 0.16), groundY - (size * 0.055),
+        bodyColor, 0.075
+    );
+
+    // Feet
+    for (const side of [-1, 1]) {
+        const fx = cx + (side * size * 0.15);
+
+        ctx.beginPath();
+        ctx.moveTo(fx + (side * size * 0.10), groundY - (size * 0.09));
+        ctx.bezierCurveTo(
+            fx + (side * size * 0.15), groundY - (size * 0.08),
+            fx + (side * size * 0.14), groundY - (size * 0.015),
+            fx + (side * size * 0.07), groundY
+        );
+        ctx.bezierCurveTo(
+            fx, groundY + (size * 0.005),
+            fx - (side * size * 0.13), groundY - (size * 0.005),
+            fx - (side * size * 0.12), groundY - (size * 0.055)
+        );
+        ctx.lineTo(fx - (side * size * 0.075), groundY - (size * 0.10));
+        ctx.closePath();
+
+        ctx.fillStyle = bodyColor;
+        ctx.fill();
+        ctx.strokeStyle = outline;
+        ctx.lineWidth = lineWidth;
+        ctx.stroke();
+    }
+
+    if (eyeStalks) {
+        // Eyes on stalks (10, 11, 12, 13, 14)
+        drawEyes07(ctx, size, cx, top, bodyColor, outline, p1 - 9);
+    }
+
+    // Body
+    let bodyOffsetY = 0;
+    if (longLegs) {
+        bodyOffsetY = -size * 0.25;
+    }
+
+    if (head) {
+        ctx.beginPath();
+        ctx.moveTo(cx - (size * 0.18), top + (size * 0.48) + bodyOffsetY);
+        ctx.bezierCurveTo(
+            cx - (size * 0.29), top + (size * 0.54) + bodyOffsetY,
+            cx - (size * 0.28), top + (size * 0.76) + bodyOffsetY,
+            cx - (size * 0.21), top + (size * 0.85) + bodyOffsetY
+        );
+        ctx.bezierCurveTo(
+            cx - (size * 0.16), top + (size * 0.91) + bodyOffsetY,
+            cx + (size * 0.16), top + (size * 0.91) + bodyOffsetY,
+            cx + (size * 0.21), top + (size * 0.85) + bodyOffsetY
+        );
+        ctx.bezierCurveTo(
+            cx + (size * 0.28), top + (size * 0.76) + bodyOffsetY,
+            cx + (size * 0.29), top + (size * 0.54) + bodyOffsetY,
+            cx + (size * 0.18), top + (size * 0.48) + bodyOffsetY
+        );
+        ctx.closePath();
+
+        ctx.fillStyle = bodyColor;
+        ctx.fill();
+        ctx.strokeStyle = outline;
+        ctx.lineWidth = lineWidth;
+        ctx.stroke();
+
+        // Belly
+        ctx.beginPath();
+        ctx.ellipse(
+            cx, top + size * 0.71,
+            size * 0.125, size * 0.145,
+            0, 0, Math.PI * 2
+        );
+        ctx.fillStyle = bellyColor;
+        ctx.fill();
+    } else {
+        ctx.beginPath();
+        ctx.moveTo(cx - (size * 0.13), top + (size * 0.39) + bodyOffsetY);
+
+        ctx.bezierCurveTo(
+            cx - (size * 0.26), top + (size * 0.40) + bodyOffsetY,
+            cx - (size * 0.30), top + (size * 0.58) + bodyOffsetY,
+            cx - (size * 0.22), top + (size * 0.82) + bodyOffsetY
+        );
+
+        ctx.bezierCurveTo(
+            cx - (size * 0.16), top + (size * 0.92) + bodyOffsetY,
+            cx + (size * 0.16), top + (size * 0.92) + bodyOffsetY,
+            cx + (size * 0.22), top + (size * 0.82) + bodyOffsetY
+        );
+
+        ctx.bezierCurveTo(
+            cx + (size * 0.30), top + (size * 0.58) + bodyOffsetY,
+            cx + (size * 0.26), top + (size * 0.40) + bodyOffsetY,
+            cx + (size * 0.13), top + (size * 0.39) + bodyOffsetY
+        );
+
+        ctx.bezierCurveTo(
+            cx + (size * 0.08), top + (size * 0.39) + bodyOffsetY,
+            cx - (size * 0.08), top + (size * 0.39) + bodyOffsetY,
+            cx - (size * 0.13), top + (size * 0.39) + bodyOffsetY
+        );
+
+        ctx.closePath();
+
+        ctx.fillStyle = bodyColor;
+        ctx.fill();
+        ctx.strokeStyle = outline;
+        ctx.lineWidth = lineWidth;
+        ctx.stroke();
+    }
+
     // Head
-    if (!eyeStalks) {
+    if (head) {
         ctx.beginPath();
         ctx.ellipse(
             cx, top + size * 0.345,
@@ -1407,7 +1612,11 @@ export function drawMonster(ctx, xmin, ymin, xmax, ymax, parameters, color1, col
         case 11:
         case 12:
         case 13:
-            drawEyes07(ctx, size, cx, top, outline, p1 - 9);
+        case 14:
+            // Eyes on stalks are drawn earlier
+            break;
+        case 15:
+            drawEyes08(ctx, size, cx, top, outline);
             break;
         default:
             drawEyes01(ctx, size, cx, top, outline);
@@ -1418,28 +1627,36 @@ export function drawMonster(ctx, xmin, ymin, xmax, ymax, parameters, color1, col
     }
 
     // Mouth
+    let mouthOffsetY = 0;
+    if (eyeStalks) {
+        mouthOffsetY = size * 0.1;
+    }
+
     switch (p2) {
         case 1:
-            drawMouth02(ctx, size, cx, top, outline, 4, eyeStalks);
+            drawMouth02(ctx, size, cx, top, outline, 4, mouthOffsetY);
             break;
         case 2:
-            drawMouth02(ctx, size, cx, top, outline, 1, eyeStalks);
+            drawMouth02(ctx, size, cx, top, outline, 1, mouthOffsetY);
             break;
         case 3:
-            drawMouth03(ctx, size, cx, top, outline, eyeStalks);
+            drawMouth03(ctx, size, cx, top, outline, mouthOffsetY);
             break;
         case 4:
-            drawMouth04(ctx, size, cx, top, outline, eyeStalks);
+            drawMouth04(ctx, size, cx, top, outline, mouthOffsetY);
             break;
         case 5:
         case 6:
-            drawMouth02(ctx, size, cx, top, outline, p2 - 3, eyeStalks);
+            drawMouth02(ctx, size, cx, top, outline, p2 - 3, mouthOffsetY);
             break;
         case 7:
-            drawMouth05(ctx, size, cx, top, outline, eyeStalks);
+            drawMouth05(ctx, size, cx, top, outline, mouthOffsetY);
+            break;
+        case 8:
+            drawMouth06(ctx, size, cx, top, outline, mouthOffsetY, head);
             break;
         default:
-            drawMouth01(ctx, size, cx, top, eyeStalks);
+            drawMouth01(ctx, size, cx, top, mouthOffsetY);
             break;
     }
 

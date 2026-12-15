@@ -1562,6 +1562,18 @@ function drawLevel(
           presetUserObject(userObject, "monster6");
           drawUserObject(context, currentCol, currentRow, userObject);
           break;
+        case 2276:
+          presetUserObject(userObject, "monster7");
+          drawUserObject(context, currentCol, currentRow, userObject);
+          break;
+        case 2277:
+          presetUserObject(userObject, "monster8");
+          drawUserObject(context, currentCol, currentRow, userObject);
+          break;
+        case 2278:
+          presetUserObject(userObject, "monster9");
+          drawUserObject(context, currentCol, currentRow, userObject);
+          break;
         case 2300:
           drawAbbreviation(context, "id");
           break;

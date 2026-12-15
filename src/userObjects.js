@@ -1789,6 +1789,42 @@ export function presetUserObject(userObject, preset) {
       userObject.shape = 11;
       setArray(userObject.parameters, [11, 3, 50, 0]);
       break;
+    case "monster7":
+      setArray(userObject.activeSides, ["bottom", "left", "right", "top"]);
+      userObject.canFall = true;
+      userObject.color1 = "#6F9B52";
+      userObject.color2 = "#C9D99A";
+      userObject.color3 = "#34452B";
+      userObject.direction = "up";
+      userObject.gameOverMode = "nearactiveside";
+      userObject.mode = "movetoplayer";
+      userObject.shape = 11;
+      setArray(userObject.parameters, [0, 2, 50, 37]);
+      break;
+    case "monster8":
+      setArray(userObject.activeSides, ["bottom", "left", "right", "top"]);
+      userObject.canFall = true;
+      userObject.color1 = "#8A929C";
+      userObject.color2 = "#C9CDD2";
+      userObject.color3 = "#303943";
+      userObject.direction = "up";
+      userObject.gameOverMode = "nearactiveside";
+      userObject.mode = "movetoplayer";
+      userObject.shape = 11;
+      setArray(userObject.parameters, [15, 8, 50, 36]);
+      break;
+    case "monster9":
+      setArray(userObject.activeSides, ["bottom", "left", "right", "top"]);
+      userObject.canFall = true;
+      userObject.color1 = "#B85F79";
+      userObject.color2 = "#F2C2C9";
+      userObject.color3 = "#59303A";
+      userObject.direction = "up";
+      userObject.gameOverMode = "nearactiveside";
+      userObject.mode = "movetoplayer";
+      userObject.shape = 11;
+      setArray(userObject.parameters, [14, 5, 50, 0]);
+      break;
     default:
       break;
   }

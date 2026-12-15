@@ -142,7 +142,7 @@ let createLevelTicks = -1;
 let createLevelTranspose = 0;
 let createLevelVolume = 90;
 let createLevelUserObjectPagesA = 2;
-let createLevelUserObjectPagesB = 3;
+let createLevelUserObjectPagesB = 4;
 let createLevelWaterPages = 2;
 let ctx;
 let ignoreGravity = true;
@@ -1361,6 +1361,9 @@ function BalPage() {
                 break;
               case 3:
                 arr2 = [2255, 2256, 2257, 2258, 2259, 2260, 2261, 2262, 2270, 2271, 2272, 2273, 2274, 2275, 2100, 2101];
+                break;
+              case 4:
+                arr2 = [2276, 2277, 2278, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2100, 2101];
                 break;
               default:
                 // page 1
@@ -3712,7 +3715,7 @@ function BalPage() {
                   }
                 }
 
-                if (createLevelObject >= 2227 && createLevelObject <= 2275) {
+                if (createLevelObject >= 2227 && createLevelObject <= 2278) {
                   deleteIfLava(backData, gameInfo, column, row);
                   deleteIfSeaAnemone(backData, gameInfo, column, row);
                   deleteIfPurpleTeleport(backData, gameInfo, column, row);
@@ -3848,6 +3851,15 @@ function BalPage() {
                       break;
                     case 2275:
                       presetUserObject(obj, "monster6");
+                      break;
+                    case 2276:
+                      presetUserObject(obj, "monster7");
+                      break;
+                    case 2277:
+                      presetUserObject(obj, "monster8");
+                      break;
+                    case 2278:
+                      presetUserObject(obj, "monster9");
                       break;
                     default:
                       break;
