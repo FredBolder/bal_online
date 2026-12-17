@@ -1338,15 +1338,22 @@ export function moveUserObject(gameData, gameInfo, gameVars) {
   for (let i = 0; i < gameInfo.userObjects.length; i++) {
     let empty = false;
     let emptyAbove = false;
+    let emptyAbove2 = false;
     let emptyAboveLeft = false;
+    let emptyAboveLeft2 = false;
     let emptyAboveRight = false;
+    let emptyAboveRight2 = false;
     let emptyBelow = false;
+    let emptyBelow2 = false;
     let emptyBelowLeft = false;
+    let emptyBelowLeft2 = false;
     let emptyBelowRight = false;
+    let emptyBelowRight2 = false;
     let emptyLeft = false;
     let emptyRight = false;
     const userObject = gameInfo.userObjects[i];
     const canFall = userObject.canFall;
+    const canJumpHigh = userObject.canJumpHigh;
     const mode = userObject.mode;
     const range = userObject.range;
     const x = userObject.x;
@@ -1457,6 +1464,33 @@ export function moveUserObject(gameData, gameInfo, gameVars) {
       } else if (x > targetX && emptyBelow && emptyBelowLeft) {
         newX--;
         newY++;
+      }
+    }
+
+    if (canJumpHigh && (!canFall || gravityDown) && newX === x && newY === y) {
+      emptyAbove = getGameDataValue(gameData, newX, newY - 1) === 0;
+      emptyAbove2 = getGameDataValue(gameData, newX, newY - 2) === 0;
+      emptyAboveLeft2 = getGameDataValue(gameData, newX - 1, newY - 2) === 0;
+      emptyAboveRight2 = getGameDataValue(gameData, newX + 1, newY - 2) === 0;
+      if (x < targetX && emptyAbove && emptyAbove2 && emptyAboveRight2) {
+        newX++;
+        newY -= 2;
+      } else if (x > targetX && emptyAbove && emptyAbove2 && emptyAboveLeft2) {
+        newX--;
+        newY -= 2;
+      }
+    }
+    if (canJumpHigh && (!canFall || !gravityDown) && newX === x && newY === y) {
+      emptyBelow = getGameDataValue(gameData, newX, newY + 1) === 0;
+      emptyBelow2 = getGameDataValue(gameData, newX, newY + 2) === 0;
+      emptyBelowLeft2 = getGameDataValue(gameData, newX - 1, newY + 2) === 0;
+      emptyBelowRight2 = getGameDataValue(gameData, newX + 1, newY + 2) === 0;
+      if (x < targetX && emptyBelow && emptyBelow2 && emptyBelowRight2) {
+        newX++;
+        newY +=2;
+      } else if (x > targetX && emptyBelow && emptyBelow2 && emptyBelowLeft2) {
+        newX--;
+        newY +=2;
       }
     }
 
@@ -1824,6 +1858,30 @@ export function presetUserObject(userObject, preset) {
       userObject.mode = "movetoplayer";
       userObject.shape = 11;
       setArray(userObject.parameters, [14, 5, 50, 0]);
+      break;
+    case "monster10":
+      setArray(userObject.activeSides, ["bottom", "left", "right", "top"]);
+      userObject.canFall = true;
+      userObject.color1 = "#D69B45";
+      userObject.color2 = "#F4DDA0";
+      userObject.color3 = "#604323";
+      userObject.direction = "up";
+      userObject.gameOverMode = "nearactiveside";
+      userObject.mode = "movetoplayer";
+      userObject.shape = 11;
+      setArray(userObject.parameters, [16, 9, 50, 0]);
+      break;
+    case "monster11":
+      setArray(userObject.activeSides, ["bottom", "left", "right", "top"]);
+      userObject.canFall = true;
+      userObject.color1 = "#478FC1";
+      userObject.color2 = "#A9D4E8";
+      userObject.color3 = "#285477";
+      userObject.direction = "up";
+      userObject.gameOverMode = "nearactiveside";
+      userObject.mode = "movetoplayer";
+      userObject.shape = 11;
+      setArray(userObject.parameters, [17, 10, 50, 0]);
       break;
     default:
       break;

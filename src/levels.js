@@ -313,6 +313,7 @@ export function checkSettings(data, settings) {
     { name: "$background", params: 5, xy: true, yesno: -1 },
     { name: "$bgcolor", params: 5, xy: true, yesno: -1 },
     { name: "$canfall", params: 3, xy: true, yesno: 2 },
+    { name: "$canjumphigh", params: 3, xy: true, yesno: 2 },
     { name: "$changer", params: 5, xy: true, yesno: 2 },
     { name: "$color", params: 2, xy: false, yesno: -1 },
     { name: "$color1", params: 0, xy: true, yesno: -1 },
@@ -502,6 +503,11 @@ export function checkSettings(data, settings) {
               }
               break;
             case "$canfall":
+              if (validXY && !["Ӿ", 263].includes(data[y][x])) {
+                msg += `${settingNr(i)}No user object found at the coordinates ${x}, ${y}.\n`;
+              }
+              break;
+            case "$canjumphigh":
               if (validXY && !["Ӿ", 263].includes(data[y][x])) {
                 msg += `${settingNr(i)}No user object found at the coordinates ${x}, ${y}.\n`;
               }
@@ -1905,6 +1911,12 @@ export function loadLevelSettings(backData, gameData, gameInfo, gameVars, levelS
             break;
           }
           setProp(gameData, gameInfo, x, y, "canFall", valuesLowerCase[2] === "yes", false);
+          break;
+        case "$canjumphigh":
+          if (values.length !== 3 || !validXY || !isYesOrNo(valuesLowerCase[2])) {
+            break;
+          }
+          setProp(gameData, gameInfo, x, y, "canJumpHigh", valuesLowerCase[2] === "yes", false);
           break;
         case "$changer":
           if (values.length !== 5 || !validXY) {

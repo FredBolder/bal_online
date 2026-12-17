@@ -101,6 +101,7 @@ let kPressed = false;
 let createLevelAnswer = "";
 let createLevelBallsPages = 2;
 let createLevelCanFall = false;
+let createLevelCanJumpHigh = false;
 let createLevelChangerColors = "";
 let createLevelColor = "";
 let createLevelColors = ["stone", "stone", "stone"];
@@ -1348,7 +1349,7 @@ function BalPage() {
             // User objects
             switch (globalVars.createLevelUserObjectPageA) {
               case 2:
-                arr1 = [2303, 2145, 2304, 2306, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2222, 2101];
+                arr1 = [2303, 2145, 2304, 2307, 2306, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2222, 2101];
                 break;
               default:
                 // page 1
@@ -1363,7 +1364,7 @@ function BalPage() {
                 arr2 = [2255, 2256, 2257, 2258, 2259, 2260, 2261, 2262, 2270, 2271, 2272, 2273, 2274, 2275, 2100, 2101];
                 break;
               case 4:
-                arr2 = [2276, 2277, 2278, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2100, 2101];
+                arr2 = [2276, 2277, 2278, 2279, 2280, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2100, 2101];
                 break;
               default:
                 // page 1
@@ -3164,6 +3165,9 @@ function BalPage() {
               if (createLevelObject === 2304) {
                 msg = setProp(gameData, gameInfo, column, row, "canFall", createLevelCanFall, oneSelected);
               }
+              if (createLevelObject === 2307) {
+                msg = setProp(gameData, gameInfo, column, row, "canJumpHigh", createLevelCanJumpHigh, oneSelected);
+              }
               if (createLevelObject === 2214) {
                 msg = setProp(gameData, gameInfo, column, row, "color", createLevelColor, oneSelected);
               }
@@ -3715,7 +3719,7 @@ function BalPage() {
                   }
                 }
 
-                if (createLevelObject >= 2227 && createLevelObject <= 2278) {
+                if (createLevelObject >= 2227 && createLevelObject <= 2280) {
                   deleteIfLava(backData, gameInfo, column, row);
                   deleteIfSeaAnemone(backData, gameInfo, column, row);
                   deleteIfPurpleTeleport(backData, gameInfo, column, row);
@@ -3860,6 +3864,12 @@ function BalPage() {
                       break;
                     case 2278:
                       presetUserObject(obj, "monster9");
+                      break;
+                    case 2279:
+                      presetUserObject(obj, "monster10");
+                      break;
+                    case 2280:
+                      presetUserObject(obj, "monster11");
                       break;
                     default:
                       break;
@@ -4186,6 +4196,19 @@ function BalPage() {
                 if (newValue === "yes" || newValue === "no") {
                   ok = true;
                   createLevelCanFall = (newValue === "yes");
+                }
+              }
+            }
+            handleCancel();
+            break;
+          case 2307:
+            ok = false;
+            if (row > 0) {
+              newValue = await showSelect("User objects", "Can jump high:", ["yes", "no"], createLevelCanJumpHigh ? 0 : 1);
+              if (newValue !== null) {
+                if (newValue === "yes" || newValue === "no") {
+                  ok = true;
+                  createLevelCanJumpHigh = (newValue === "yes");
                 }
               }
             }

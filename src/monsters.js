@@ -746,6 +746,88 @@ function drawEyes08(ctx, size, cx, top, outlineColor) {
     }
 }
 
+function drawEyes09(ctx, size, cx, top, outlineColor, offsetY, variation) {
+    const EYE_CENTER_Y = 0.39;
+    let eyeSpacing = 0.19;
+    let eyeWidth = size * 0.176;
+    let eyeHeight = size * 0.184;
+    let pupilWidth = size * 0.05625;
+    let pupilHeight = size * 0.088;
+
+    const eyeY = top + (size * EYE_CENTER_Y) + offsetY;
+
+    const sides = [];
+
+    switch (variation) {
+        case 2:
+            eyeSpacing = 0.25;
+            sides.push(-1, 1);
+            break;
+        case 3:
+            eyeWidth = size * 0.24;
+            eyeHeight = size * 0.24;
+            pupilWidth = size * 0.09;
+            pupilHeight = size * 0.09;
+            sides.push(0);
+            break;
+        case 4:
+            eyeSpacing = 0.25;
+            eyeWidth = size * 0.12;
+            eyeHeight = size * 0.15;
+            pupilWidth = size * 0.05;
+            pupilHeight = size * 0.06;
+            sides.push(-1, 0, 1);
+            break;
+        default:
+            // 1
+            sides.push(-1, 1);
+            break;
+    }
+
+    const eyeOffsetX = size * eyeSpacing / 2;
+
+    ctx.save();
+
+    ctx.lineWidth = size * 0.018;
+    ctx.lineCap = "round";
+
+    for (const side of sides) {
+        const eyeX = cx + side * eyeOffsetX;
+
+        // White eyeball
+        ctx.beginPath();
+        ctx.ellipse(
+            eyeX, eyeY,
+            eyeWidth / 2, eyeHeight / 2,
+            0, 0, Math.PI * 2
+        );
+        ctx.fillStyle = "#FFFFFF";
+        ctx.fill();
+
+        // Outline
+        ctx.beginPath();
+        ctx.ellipse(
+            eyeX, eyeY,
+            eyeWidth / 2, eyeHeight / 2,
+            0, 0, Math.PI * 2
+        );
+        ctx.strokeStyle = outlineColor;
+        ctx.stroke();
+
+        // Pupil
+        ctx.beginPath();
+        ctx.ellipse(
+            eyeX, eyeY,
+            pupilWidth / 2, pupilHeight / 2,
+            0, 0, Math.PI * 2
+        );
+        ctx.fillStyle = "#101820";
+        ctx.fill();
+    }
+
+    ctx.restore();
+}
+
 function drawMouth01(ctx, size, cx, top, offsetY) {
     // Inside
     ctx.beginPath();
@@ -1258,6 +1340,88 @@ function drawMouth06(ctx, size, cx, top, outlineColor, offsetY, head) {
     ctx.restore();
 }
 
+function drawMouth07(ctx, size, cx, top, color, variation, offsetY) {
+    // Mouth
+    let halfMouthWidth = size * 0.095;
+    const mouthRise = size * 0.0275;
+    const mouthY = top + size * 0.46 + offsetY; // was 0.425
+    const controlY = mouthY - 2 * mouthRise;
+    const lineWidth = size * 0.022;
+
+    // Teeth
+    const toothWidth = size * 0.027; // was 0.026
+    const toothHeight = size * 0.06; // was 0.055
+    const toothBaseOffset = size * 0.015;
+
+    // x-position relative to the half mouth width
+    const teeth = [];
+
+    switch (variation) {
+        case 2:
+            halfMouthWidth = size * 0.12;
+            teeth.push({ x: -0.8, w: 0.9, h: 1.0 }, { x: -0.5, w: 0.9, h: 1.0 }, { x: 0.5, w: 0.9, h: 1.0 }, { x: 0.8, w: 0.9, h: 1.0 });
+            break;
+        case 3:
+            halfMouthWidth = size * 0.16;
+            teeth.push({ x: -0.8, w: 1.0, h: 1.2 }, { x: -0.5, w: 1.0, h: 1.0 }, { x: 0.5, w: 1.0, h: 1.0 }, { x: 0.8, w: 1.0, h: 1.2 });
+            break;
+        default:
+            teeth.push({ x: -0.72, w: 1.0, h: 1.0 }, { x: 0.72, w: 1.0, h: 1.0 });
+            break;
+    }
+
+    ctx.save();
+
+    // Mouth
+    ctx.beginPath();
+    ctx.moveTo(cx - halfMouthWidth, mouthY);
+    ctx.quadraticCurveTo(
+        cx, controlY,
+        cx + halfMouthWidth, mouthY
+    );
+
+    ctx.strokeStyle = color;
+    ctx.lineWidth = lineWidth;
+    ctx.lineCap = "round";
+    ctx.stroke();
+
+    // Clipping
+    ctx.beginPath();
+    ctx.moveTo(cx - size * 0.5, top);
+    ctx.lineTo(cx + size * 0.5, top);
+    ctx.lineTo(cx + halfMouthWidth, mouthY);
+
+    ctx.quadraticCurveTo(
+        cx, controlY,
+        cx - halfMouthWidth, mouthY
+    );
+
+    ctx.closePath();
+    ctx.clip();
+
+    // Teeth
+    ctx.fillStyle = "#FFFFFF";
+
+    for (const tooth of teeth) {
+        const x = cx + tooth.x * halfMouthWidth;
+
+        const curveY = mouthY - mouthRise * (1 - tooth.x ** 2);
+
+        const w = toothWidth * tooth.w;
+        const h = toothHeight * tooth.h;
+        const baseY = curveY + toothBaseOffset;
+
+        ctx.beginPath();
+        ctx.moveTo(x - w, baseY);
+        ctx.lineTo(x, baseY - h);
+        ctx.lineTo(x + w, baseY);
+        ctx.closePath();
+        ctx.fill();
+    }
+
+    ctx.restore();
+}
+
 export function drawMonster(ctx, xmin, ymin, xmax, ymax, parameters, color1, color2, color3) {
     if (!Array.isArray(parameters)) {
         return;
@@ -1286,13 +1450,14 @@ export function drawMonster(ctx, xmin, ymin, xmax, ymax, parameters, color1, col
     const hornColor = '#D8C7A1';
 
     const eyeStalks = (p1 >= 10 && p1 <= 14);
+    const frogEyes = (p1 >= 16 && p1 <= 19);
 
     // Variations
-    let horns = !eyeStalks;
-    let ears = true;
+    let horns = !eyeStalks && !frogEyes;
+    let ears = !eyeStalks && !frogEyes;
     let eyebrows = true;
     let leftHandUp = false;
-    let longLegs = false;
+    let legSize = 1;
     let rightHandUp = false;
 
     if ((p4 & 1) !== 0) {
@@ -1310,11 +1475,14 @@ export function drawMonster(ctx, xmin, ymin, xmax, ymax, parameters, color1, col
     if ((p4 & 16) !== 0) {
         rightHandUp = true;
     }
-    if (!eyeStalks && ((p4 & 32) !== 0)) {
-        longLegs = true;
+    if (frogEyes) {
+        legSize = 2;
+    }
+    if (!eyeStalks && (!frogEyes) && ((p4 & 32) !== 0)) {
+        legSize = 3;
     }
 
-    const head = !eyeStalks && !longLegs;
+    const head = !eyeStalks && !frogEyes && legSize === 1;
 
     ctx.save();
     ctx.lineCap = 'round';
@@ -1358,7 +1526,7 @@ export function drawMonster(ctx, xmin, ymin, xmax, ymax, parameters, color1, col
     }
 
     // Ears
-    if (ears && !eyeStalks) {
+    if (ears) {
         for (const side of [-1, 1]) {
             ctx.beginPath();
             ctx.ellipse(
@@ -1377,8 +1545,15 @@ export function drawMonster(ctx, xmin, ymin, xmax, ymax, parameters, color1, col
 
     // Arms
     let armsOffsetY = 0;
-    if (longLegs) {
-        armsOffsetY = -size * 0.1;
+    switch (legSize) {
+        case 2:
+            armsOffsetY = -size * 0.1;
+            break;
+        case 3:
+            armsOffsetY = -size * 0.1;
+            break;
+        default:
+            break;
     }
 
     if (rightHandUp) {
@@ -1434,8 +1609,20 @@ export function drawMonster(ctx, xmin, ymin, xmax, ymax, parameters, color1, col
     }
 
     // Legs
-    const legs_f1 = longLegs ? 0.55 : 0.79;
-    const legs_f2 = longLegs ? 0.75 : 0.86;
+    let legs_f1 = 0.79;
+    let legs_f2 = 0.86;
+    switch (legSize) {
+        case 2:
+            legs_f1 = 0.79 * 0.9;
+            legs_f2 = 0.86 * 0.9;
+            break;
+        case 3:
+            legs_f1 = 0.55;
+            legs_f2 = 0.75;
+            break;
+        default:
+            break;
+    }
 
     drawLimb(
         cx - (size * 0.105), top + (size * legs_f1),
@@ -1484,8 +1671,15 @@ export function drawMonster(ctx, xmin, ymin, xmax, ymax, parameters, color1, col
 
     // Body
     let bodyOffsetY = 0;
-    if (longLegs) {
-        bodyOffsetY = -size * 0.25;
+    switch (legSize) {
+        case 2:
+            bodyOffsetY = -size * 0.1;
+            break;
+        case 3:
+            bodyOffsetY = -size * 0.25;
+            break;
+        default:
+            break;
     }
 
     if (head) {
@@ -1618,6 +1812,12 @@ export function drawMonster(ctx, xmin, ymin, xmax, ymax, parameters, color1, col
         case 15:
             drawEyes08(ctx, size, cx, top, outline);
             break;
+        case 16:
+        case 17:
+        case 18:
+        case 19:
+            drawEyes09(ctx, size, cx, top, outline, -size * 0.1, p1 - 15);
+            break;
         default:
             drawEyes01(ctx, size, cx, top, outline);
             if (eyebrows) {
@@ -1630,6 +1830,9 @@ export function drawMonster(ctx, xmin, ymin, xmax, ymax, parameters, color1, col
     let mouthOffsetY = 0;
     if (eyeStalks) {
         mouthOffsetY = size * 0.1;
+    }
+    if (frogEyes) {
+        mouthOffsetY = size * 0.05;
     }
 
     switch (p2) {
@@ -1654,6 +1857,11 @@ export function drawMonster(ctx, xmin, ymin, xmax, ymax, parameters, color1, col
             break;
         case 8:
             drawMouth06(ctx, size, cx, top, outline, mouthOffsetY, head);
+            break;
+        case 9:
+        case 10:
+        case 11:
+            drawMouth07(ctx, size, cx, top, outline, p2 - 8, mouthOffsetY);
             break;
         default:
             drawMouth01(ctx, size, cx, top, mouthOffsetY);
