@@ -1160,7 +1160,7 @@ export function drawExplosion(context) {
   ctx.fill();
 }
 
-export function drawFishColors(context) {
+export function drawColorPalette(context) {
   const { ctx, w1, w2, xc, xmin, yc, ymin } = context;
   drawFilledBox(ctx, xmin, ymin, w1 * 0.5, w2 * 0.5, "#FF6347");
   drawFilledBox(ctx, xc, ymin, w1 * 0.5, w2 * 0.5, "#FFD23C");

@@ -56,7 +56,7 @@ import {
   drawElevatorLeftRight,
   drawElevatorUpDown,
   drawExplosion,
-  drawFishColors,
+  drawColorPalette,
   drawFishFoodObject,
   drawFlamethrower,
   drawForceDown,
@@ -155,7 +155,8 @@ import {
   highlightSelectedCell,
   highlightTelekinesisObject,
 } from "./drawObjects.js";
-import { drawUserObject, presetUserObject } from "./userObjects.js";
+import { drawUserObject } from "./drawUserObjects";
+import { presetUserObject } from "./userObjects.js";
 
 function drawLevel(
   canvas,
@@ -1171,7 +1172,7 @@ function drawLevel(
           drawChangerColors(context);
           break;
         case 2149:
-          drawFishColors(context);
+          drawColorPalette(context);
           break;
         case 2150:
           drawAbbreviation(context, ")))");
@@ -1606,6 +1607,18 @@ function drawLevel(
           break;
         case 2307:
           drawTwoTextLines(context, "jump", "high");
+          break;
+        case 2308:
+          drawAbbreviation(context, "par 1");
+          break;
+        case 2309:
+          drawAbbreviation(context, "par 2");
+          break;
+        case 2310:
+          drawAbbreviation(context, "par 3");
+          break;
+        case 2311:
+          drawAbbreviation(context, "par 4");
           break;
         default:
           drawFilledBox(ctx, xmin, ymin, w1, w2, "#464646");

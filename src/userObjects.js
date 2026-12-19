@@ -1,11 +1,192 @@
 import { findElementByCoordinates, getGameDataValue, hasWeightAbove, hasWeightBelow, moveObject } from "./balUtils";
-import { drawBricks } from "./bricks.js";
-import { drawStone } from "./drawObjects";
 import { hasForceLeft, hasForceRight } from "./force.js";
-import { globalVars } from "./glob";
-import { dist, midPoint } from "./graphicUtils.js";
-import { drawMonster } from "./monsters.js";
+import { dist } from "./graphicUtils.js";
 import { setArray, tryParseInt } from "./utils";
+
+export function changeParameter(gameInfo, x, y, p, decrease) {
+  const step = decrease ? -1 : 1;
+  let idx = -1;
+
+  if (p < 1 || p > 4) {
+    return idx;
+  }
+
+  idx = findElementByCoordinates(x, y, gameInfo.userObjects);
+
+  if (idx < 0) {
+    return idx;
+  }
+
+  const obj = gameInfo.userObjects[idx];
+
+  if (p > obj.parameters.length) {
+    return idx;
+  }
+
+  let value = obj.parameters[p - 1] + step;
+  if (value < 0) {
+    value = 100;
+  }
+  if (value > 100) {
+    value = 0;
+  }
+  obj.parameters[p - 1] = value;
+
+  return idx;
+}
+
+export function changeParameters(gameInfo, x, y, parameters) {
+  let idx = -1;
+
+  if (!Array.isArray(parameters)) {
+    return idx;
+  }
+
+  if (parameters.length !== 4) {
+    return idx;
+  }
+
+  idx = findElementByCoordinates(x, y, gameInfo.userObjects);
+
+  if (idx < 0) {
+    return idx;
+  }
+
+  const obj = gameInfo.userObjects[idx];
+
+  for (let i = 0; i < obj.parameters.length; i++) {
+    // -1 = Do not change current value
+    if ((i < parameters.length) && parameters[i] !== -1) {
+      obj.parameters[i] = parameters[i];
+    }
+  }
+
+  return idx;
+}
+
+export function changeUserObjectPalette(obj, decrease) {
+  const ghostPalettes = [
+    { color1: "#FFFFFF", color2: "#30343B", color3: "#30343B" },
+    { color1: "#DCEBFF", color2: "#243B53", color3: "#243B53" },
+    { color1: "#E5F4E8", color2: "#244B3D", color3: "#244B3D" },
+    { color1: "#F2E6FF", color2: "#49345F", color3: "#49345F" },
+    { color1: "#FFE8EC", color2: "#633B49", color3: "#633B49" },
+    { color1: "#FFF1CC", color2: "#5C4823", color3: "#5C4823" },
+    { color1: "#DDF4F2", color2: "#24565A", color3: "#24565A" },
+    { color1: "#FCE3C5", color2: "#67412D", color3: "#67412D" },
+    { color1: "#E7E9ED", color2: "#343B46", color3: "#343B46" },
+    { color1: "#E8F0D3", color2: "#3F522B", color3: "#3F522B" },
+  ];
+
+  const monsterPalettes = [
+    { color1: "#3F8F68", color2: "#BFE3A5", color3: "#1D4938" },
+    { color1: "#3478A8", color2: "#B8DCEC", color3: "#183B59" },
+    { color1: "#C45A45", color2: "#F2C2A8", color3: "#642D2A" },
+    { color1: "#8B6BB1", color2: "#D8C6E8", color3: "#44305C" },
+    { color1: "#D49A35", color2: "#F5D98E", color3: "#65451D" },
+    { color1: "#3C9C9A", color2: "#B5E4D9", color3: "#1E5051" },
+    { color1: "#A84F78", color2: "#E8B8CB", color3: "#57283F" },
+    { color1: "#7C8F3D", color2: "#D7DDA0", color3: "#3A4523" },
+    { color1: "#D07832", color2: "#F5CC91", color3: "#66371F" },
+    { color1: "#5674B9", color2: "#C1D0F0", color3: "#26385E" },
+
+    { color1: "#9B684F", color2: "#DEC3A4", color3: "#493126" },
+    { color1: "#4D8A85", color2: "#B9D8C8", color3: "#254744" },
+    { color1: "#B04B3E", color2: "#EDB7A5", color3: "#5B2524" },
+    { color1: "#6E9852", color2: "#D0E2A8", color3: "#344B2B" },
+    { color1: "#AE83C1", color2: "#E4D2EE", color3: "#50395D" },
+    { color1: "#2F7F9B", color2: "#A9DCE5", color3: "#164353" },
+    { color1: "#C06C86", color2: "#F0C9D2", color3: "#653344" },
+    { color1: "#A58A45", color2: "#E8DCA5", color3: "#51421F" },
+    { color1: "#5B6E62", color2: "#C9D7BB", color3: "#2B3D34" },
+    { color1: "#BB6A3C", color2: "#F0C6A0", color3: "#62351F" },
+
+    { color1: "#6D7FBD", color2: "#CCD3F0", color3: "#30395F" },
+    { color1: "#8A5E46", color2: "#D8B69A", color3: "#42291E" },
+    { color1: "#3F927F", color2: "#B7E3C9", color3: "#1E4D42" },
+    { color1: "#B05E9A", color2: "#E9BDE0", color3: "#512B4D" },
+    { color1: "#82913D", color2: "#DBDDA0", color3: "#3F481F" },
+    { color1: "#4C6F91", color2: "#C1D8E8", color3: "#263C52" },
+    { color1: "#C17A54", color2: "#F3D0B2", color3: "#633A2B" },
+    { color1: "#7869A6", color2: "#D2C6E8", color3: "#3A3159" },
+    { color1: "#7C9B9E", color2: "#D1E2DD", color3: "#344B50" },
+    { color1: "#B78B32", color2: "#F2DEA0", color3: "#584016" },
+  ];
+
+  const sheetMusicPalettes = [
+    // Classic
+    { color1: "#202124", color2: "#FFFFFF", color3: "#FFFFFF" },
+    { color1: "#29251F", color2: "#F5F0E4", color3: "#F5F0E4" },
+
+    // Vintage paper
+    { color1: "#4B3526", color2: "#E8D6B5", color3: "#E8D6B5" },
+    { color1: "#282828", color2: "#F2E6C9", color3: "#F2E6C9" },
+    { color1: "#493D2C", color2: "#E6D5AD", color3: "#E6D5AD" },
+
+    // Subtle color variations
+    { color1: "#26384A", color2: "#E6EFF5", color3: "#E6EFF5" },
+    { color1: "#263D35", color2: "#E7EFE4", color3: "#E7EFE4" },
+    { color1: "#49364F", color2: "#F0E8F2", color3: "#F0E8F2" },
+    { color1: "#3D4148", color2: "#E5E7E8", color3: "#E5E7E8" },
+    { color1: "#5B302D", color2: "#F4E4DF", color3: "#F4E4DF" },
+  ];
+
+  const shape = obj.shape;
+  let color1 = obj.color1;
+  let color2 = obj.color2;
+  let color3 = obj.color3;
+  let idx = -1;
+
+  let palettes = null;
+
+  switch (shape) {
+    case 7:
+      palettes = sheetMusicPalettes;
+      break;
+    case 10:
+      palettes = ghostPalettes;
+      break;
+    case 11:
+      palettes = monsterPalettes;
+      break;
+    default:
+      break;
+  }
+
+  if (palettes === null || palettes.length < 1) {
+    return;
+  }
+
+  idx = -1;
+
+  for (let i = 0; i < palettes.length; i++) {
+    const palette = palettes[i];
+    if (color1 === palette.color1 && color2 === palette.color2 && color3 === palette.color3) {
+      idx = i;
+      break;
+    }
+  }
+
+  if (idx === -1) {
+    idx = 0;
+  } else {
+    if (decrease) {
+      idx--;
+    } else {
+      idx++;
+    }
+  }
+  if (idx < 0) {
+    idx = palettes.length - 1;
+  }
+  if (idx >= palettes.length) {
+    idx = 0;
+  }
+
+  obj.color1 = palettes[idx].color1;
+  obj.color2 = palettes[idx].color2;
+  obj.color3 = palettes[idx].color3;
+}
 
 export function checkUserObjects(backData, gameData, gameInfo, gameVars) {
   let gameOver = false;
@@ -156,1174 +337,6 @@ export function checkUserObjects(backData, gameData, gameInfo, gameVars) {
   }
 
   return { gameOver, update };
-}
-
-function drawNoteOnScore(context, x, y, lineDistance, type, dots, color) {
-  const { ctx, yc } = context;
-
-  const pxScale = window.devicePixelRatio || 1;
-  const minDrawingWidth = 1 / pxScale;
-  const lineWidth = Math.max(lineDistance * 0.267857, minDrawingWidth);
-
-  const rX = lineDistance * 0.643;
-  const rY = lineDistance * 0.5;
-
-  const cx = x;
-  const cy = y;
-  const stemDown = y <= (yc + (0.1 * lineDistance));
-  const stemSide = stemDown ? -1 : 1;
-  const flagDirection = stemDown ? -1 : 1;
-
-  let headRotation = -0.35;
-
-  if (type === "whole") {
-    headRotation = 0;
-  }
-
-  ctx.save();
-  ctx.fillStyle = color;
-  ctx.strokeStyle = color;
-  ctx.lineWidth = lineWidth;
-  ctx.lineCap = "round";
-
-  // ---- Extra lines ----
-  const tolerance = lineDistance * 0.25;
-  const halfWidth = rX + (lineDistance * 0.4);
-
-  if (lineDistance > 0 && Number.isFinite(cy)) {
-    ctx.lineWidth = 1;
-    ctx.beginPath();
-
-    if (cy < yc) {
-      // Above the score
-      for (let position = -6;
-        yc + (position * lineDistance * 0.5) >= cy - tolerance;
-        position -= 2) {
-
-        const lineY = yc + (position * lineDistance * 0.5);
-
-        ctx.moveTo(cx - halfWidth, lineY);
-        ctx.lineTo(cx + halfWidth, lineY);
-      }
-    } else if (cy > yc) {
-      // Below the score
-      for (let position = 6;
-        yc + (position * lineDistance * 0.5) <= cy + tolerance;
-        position += 2) {
-
-        const lineY = yc + (position * lineDistance * 0.5);
-
-        ctx.moveTo(cx - halfWidth, lineY);
-        ctx.lineTo(cx + halfWidth, lineY);
-      }
-    }
-
-    ctx.stroke();
-    ctx.lineWidth = lineWidth;
-  }
-
-  // ---- Note head ----
-  ctx.beginPath();
-  ctx.ellipse(cx, cy, rX, rY, headRotation, 0, Math.PI * 2);
-  ctx.stroke();
-
-  if ((type !== "whole") && (type !== "half")) {
-    ctx.fill();
-  }
-
-  // ---- Stem ----
-  const sin = Math.sin(headRotation);
-  const cos = Math.cos(headRotation);
-
-  const stemOffsetX = Math.hypot(rX * cos, rY * sin);
-  const stemOffsetY = ((rX * rX) - (rY * rY)) * sin * cos / stemOffsetX;
-
-  const stemX = cx + (stemSide * stemOffsetX);
-  const stemStartY = cy + (stemSide * stemOffsetY);
-  const stemEndY = cy + (stemDown ? 3 : -3) * lineDistance;
-
-  if (type !== "whole") {
-    ctx.beginPath();
-    ctx.moveTo(stemX, stemStartY);
-    ctx.lineTo(stemX, stemEndY);
-    ctx.stroke();
-  }
-
-  // ---- Flags ----
-  const flagControlX = stemX + (lineDistance * 1.366071);
-  const flagEndX = stemX + (lineDistance * 0.919643);
-  let flags = 0;
-  if (type === "eighth") flags = 1;
-  if (type === "sixteenth") flags = 2;
-
-  for (let i = 0; i < flags; i++) {
-    const flagSpacing = Math.max(lineDistance * 0.669643, ctx.lineWidth * 2);
-    const offset = i * flagSpacing * flagDirection;
-
-    ctx.beginPath();
-    ctx.moveTo(stemX, stemEndY + offset);
-    ctx.quadraticCurveTo(
-      flagControlX,
-      stemEndY + (lineDistance * 0.535714 * flagDirection) + offset,
-      flagEndX,
-      stemEndY + (lineDistance * 0.982143 * flagDirection) + offset
-    );
-    ctx.stroke();
-  }
-
-  // ---- Dots ----
-  if (dots > 0) {
-    ctx.beginPath();
-    ctx.arc(cx + (rX * 2.15), cy - (rY * 0.15), rY * 0.45, 0, Math.PI * 2);
-    ctx.fill();
-  }
-
-  if (dots > 1) {
-    ctx.beginPath();
-    ctx.arc(
-      cx + (rX * 2.15) + (lineDistance * 0.837054),
-      cy - (rY * 0.15),
-      rY * 0.45,
-      0,
-      Math.PI * 2
-    );
-    ctx.fill();
-  }
-
-  ctx.restore();
-}
-
-function drawTimeSignature(context, x, y, lineDistance, topNumber, bottomNummer, color = "black") {
-  const { ctx } = context;
-
-  if (lineDistance <= 0) return;
-
-  const referenceSize = 100;
-  const digitHeight = lineDistance * 2.6;
-
-  ctx.save();
-
-  ctx.font = `${referenceSize}px Bravura`;
-
-  const referenceMetrics = ctx.measureText("8");
-  const referenceHeight =
-    referenceMetrics.actualBoundingBoxAscent +
-    referenceMetrics.actualBoundingBoxDescent;
-
-  if (referenceHeight <= 0) {
-    ctx.restore();
-    return;
-  }
-
-  const fontSize = referenceSize * digitHeight / referenceHeight;
-
-  ctx.font = `${fontSize}px Bravura`;
-  ctx.fillStyle = color;
-  ctx.textAlign = "left";
-  ctx.textBaseline = "alphabetic";
-
-  const staffCenterY = y - (2 * lineDistance);
-
-  function drawNumber(number, centerY) {
-    const text = [...String(number)].map(
-      digit => String.fromCharCode(0xE080 + Number(digit))
-    ).join("");
-    const metrics = ctx.measureText(text);
-
-    const offsetX = (metrics.actualBoundingBoxLeft -
-      metrics.actualBoundingBoxRight) * 0.5;
-
-    const baselineY = centerY +
-      (metrics.actualBoundingBoxAscent -
-        metrics.actualBoundingBoxDescent) * 0.5;
-
-    ctx.fillText(text, x + offsetX, baselineY);
-  }
-
-  drawNumber(topNumber, staffCenterY - lineDistance);
-  drawNumber(bottomNummer, staffCenterY + lineDistance);
-
-  ctx.restore();
-}
-
-function drawClef(context, x, y, lineDistance, color, clef) {
-  let baselineOffset = 1;
-  let symbol = "\uE050";
-
-  switch (clef) {
-    case 1:
-      // F clef
-      baselineOffset = -1;
-      symbol = "\uE062";
-      break;
-    case 2:
-      // Percussion clef
-      baselineOffset = 0;
-      symbol = "\uE069";
-      break;
-    default:
-      // G clef
-      baselineOffset = 1;
-      symbol = "\uE050";
-      break;
-  }
-
-  drawMusicGlyph(context, x, y, lineDistance, color, symbol, baselineOffset);
-}
-
-function drawGhost(ctx, xmin, ymin, xmax, ymax, parameters, color1, color2) {
-  if (!Array.isArray(parameters)) {
-    return;
-  }
-
-  if (parameters.length !== 4) {
-    return;
-  }
-
-  const p1 = parameters[0] * 0.01;
-
-  const w = xmax - xmin;
-  const h = ymax - ymin;
-  const size = Math.min(w, h);
-
-  const xc = (xmin + xmax) * 0.5;
-  const yc = (ymin + ymax) * 0.5;
-
-  const ghostWidth = size * 0.5;
-  const ghostHeight = size * 0.85;
-
-  const topY = yc - size * 0.455;
-  const middleY = topY + (ghostHeight * 0.5);
-  const bottomY = topY + ghostHeight;
-
-  const rx = ghostWidth * 0.5;
-  const leftX = xc - rx;
-  const rightX = xc + rx;
-
-  const shape = parameters[3];
-  let bottomWidthFactor = 0.4;
-  switch (shape) {
-    case 3:
-    case 4:
-      bottomWidthFactor = 0.65;
-      break;
-    case 5:
-      bottomWidthFactor = 0.5;
-      break;
-    case 6:
-      bottomWidthFactor = 0.1;
-      break;
-    case 8:
-      bottomWidthFactor = 0.55;
-      break;
-    case 9:
-    case 10:
-      bottomWidthFactor = 0.6;
-      break;
-    case 12:
-      bottomWidthFactor = 0.1;
-      break;
-    default:
-      break;
-  }
-
-  // Sides
-
-  const bottomLeft = xc - (ghostWidth * bottomWidthFactor);
-  const bottomRight = xc + (ghostWidth * bottomWidthFactor);
-
-  ctx.beginPath();
-  ctx.fillStyle = color1;
-
-  // Top
-  let topDeltaHeight = 0;
-  let armY = middleY;
-  if (shape === 12) {
-    topDeltaHeight = (ghostHeight * 0.2);
-    armY = middleY - topDeltaHeight;
-    const radiusFactor = 0.8;
-    const dx = rx * (1 - radiusFactor);
-    ctx.moveTo(leftX, armY);
-    ctx.quadraticCurveTo(leftX + (0.5 * dx), armY + (ghostHeight * 0.03), leftX + dx, armY);
-    ctx.ellipse(xc, middleY - topDeltaHeight, rx * radiusFactor, (ghostHeight * 0.5) - topDeltaHeight, 0, Math.PI, 0, false);
-    ctx.quadraticCurveTo(rightX - (0.5 * dx), armY + (ghostHeight * 0.03), rightX, armY);
-  } else {
-    ctx.ellipse(xc, middleY, rx, (ghostHeight * 0.5), 0, Math.PI, 0, false);
-  }
-
-
-  // Right side
-  switch (shape) {
-    case 11: {
-      const cp1x = rightX;
-      const cp1y = ((bottomY - middleY) / 3) + middleY;
-      const cp2x = rightX - (size * 0.1);
-      const cp2y = (((bottomY - middleY) * 2) / 3) + middleY;
-      ctx.bezierCurveTo(cp1x, cp1y, cp2x, cp2y, xmax - (size * 0.8), bottomY);
-      break;
-    }
-    case 12: {
-      const handRight = xmax - (size * 0.05);
-      const cp1x = handRight + (size * 0.05);
-      const cp1y = armY - (ghostHeight * 0.2);
-      const cp2x = rightX + (size * 0.1);
-      const cp2y = ((bottomY - armY) / 3) + armY;
-      const cp3x = xc + (size * 0.1);
-      const cp3y = (((bottomY - armY) * 2) / 3) + armY;
-      ctx.quadraticCurveTo(cp1x, cp1y, handRight, armY);
-      ctx.bezierCurveTo(cp2x, cp2y, cp3x, cp3y, bottomRight, bottomY);
-      break;
-    }
-    default:
-      ctx.quadraticCurveTo(rightX, (middleY + bottomY) / 2, bottomRight, bottomY);
-      break;
-  }
-
-  // Bottom
-  let segments = 3;
-  let yp = bottomY + (ghostHeight * 0.1);
-  switch (shape) {
-    case 1:
-    case 4:
-    case 5:
-      segments = 4;
-      break;
-    case 2:
-    case 3:
-    case 6:
-      segments = 1;
-      yp = bottomY + (ghostHeight * 0.05);
-      break;
-    case 7:
-      yp = bottomY + (ghostHeight * 0.05);
-      break;
-    case 8:
-      segments = 3;
-      yp = bottomY + (ghostHeight * 0.05);
-      break;
-    case 9:
-      segments = 5;
-      yp = bottomY + (ghostHeight * 0.05);
-      break;
-    case 10:
-      segments = 4;
-      yp = bottomY + (ghostHeight * 0.15);
-      break;
-    case 11:
-      segments = 0;
-      break;
-    case 12:
-      segments = 1;
-      yp = bottomY + (ghostHeight * 0.05);
-      break;
-    default:
-      break;
-  }
-  const segmentWidth = (bottomRight - bottomLeft) / segments;
-
-  for (let i = 0; i < segments; i++) {
-    const x = bottomRight - segmentWidth * (i + 1);
-    const xp = bottomRight - segmentWidth * (i + 0.5);
-    ctx.quadraticCurveTo(xp, yp, x, bottomY);
-  }
-
-  // Left side
-  switch (shape) {
-    case 11: {
-      const cp1x = leftX + (size * 0.15);
-      const cp1y = (((bottomY - middleY) * 2) / 3) + middleY;
-      const cp2x = leftX;
-      const cp2y = ((bottomY - middleY) / 3) + middleY;
-      ctx.bezierCurveTo(cp1x, cp1y, cp2x, cp2y, leftX, middleY);
-      break;
-    }
-    case 12: {
-      const handLeft = xmin + (size * 0.05);
-      const cp1x = xc - (size * 0.1);
-      const cp1y = (((bottomY - armY) * 2) / 3) + armY;
-      const cp2x = leftX - (size * 0.1);
-      const cp2y = ((bottomY - armY) / 3) + armY;
-      const cp3x = handLeft - (size * 0.05);
-      const cp3y = armY - (ghostHeight * 0.2);
-      ctx.bezierCurveTo(cp1x, cp1y, cp2x, cp2y, handLeft, armY);
-      ctx.quadraticCurveTo(cp3x, cp3y, leftX, armY);
-      break;
-    }
-    default:
-      ctx.quadraticCurveTo(leftX, (middleY + bottomY) / 2, leftX, middleY);
-      break;
-  }
-
-  ctx.closePath();
-  if (globalVars.debug) {
-    ctx.stroke();
-  } else {
-    ctx.fill();
-    if (shape === 11) {
-      ctx.stroke();
-    }
-  }
-
-  // Eyes
-
-  // Default 0
-  let eyeAngleStart = 0;
-  let eyeAngleEnd = Math.PI * 2;
-  let eyeRotation = p1 * Math.PI;
-  let eyeRX = ghostWidth * 0.07;
-  let eyeRY = ghostHeight * 0.09;
-  let eyeX = ghostWidth * 0.2;
-  let eyeY = topY + ghostHeight * 0.3;
-
-  switch (parameters[1]) {
-    case 1:
-      eyeAngleStart = 0;
-      eyeAngleEnd = Math.PI;
-      eyeRX = ghostWidth * 0.11;
-      eyeX = ghostWidth * 0.17;
-      break;
-    case 2:
-      eyeRX = ghostWidth * 0.10;
-      eyeRY = ghostHeight * 0.08;
-      break;
-    case 3:
-      eyeRX = ghostWidth * 0.08;
-      eyeRY = ghostHeight * 0.07;
-      eyeX = ghostWidth * 0.15;
-      break;
-    case 4:
-      eyeAngleStart = 1.9 * Math.PI;
-      eyeAngleEnd = 1.1 * Math.PI;
-      eyeRX = ghostWidth * 0.11;
-      eyeX = ghostWidth * 0.17;
-      break;
-    case 5:
-      eyeRY = ghostHeight * 0.08;
-      eyeX = ghostWidth * 0.17;
-      eyeY = topY + ghostHeight * 0.31;
-      break;
-    case 6:
-      eyeRX = ghostWidth * 0.07;
-      eyeRY = ghostHeight * 0.06;
-      eyeX = ghostWidth * 0.15;
-      break;
-    default:
-      break;
-  }
-
-  ctx.beginPath();
-  ctx.fillStyle = color2;
-  if (parameters[1] === 5) {
-    ctx.ellipse(xc - eyeX, eyeY, eyeRX, eyeRY * 1.4, eyeRotation, 0, Math.PI, true);
-    ctx.ellipse(xc - eyeX, eyeY, eyeRX, eyeRY * 0.6, eyeRotation, 0, Math.PI, false);
-    ctx.fill();
-    ctx.beginPath();
-    ctx.fillStyle = color2;
-    ctx.ellipse(xc + eyeX, eyeY, eyeRX, eyeRY * 1.4, -eyeRotation, 0, Math.PI, true);
-    ctx.ellipse(xc + eyeX, eyeY, eyeRX, eyeRY * 0.6, -eyeRotation, 0, Math.PI, false);
-    ctx.fill();
-  } else {
-    ctx.ellipse(xc - eyeX, eyeY, eyeRX, eyeRY, eyeRotation, eyeAngleStart, eyeAngleEnd);
-    ctx.fill();
-    ctx.beginPath();
-    ctx.fillStyle = color2;
-    ctx.ellipse(xc + eyeX, eyeY, eyeRX, eyeRY, - eyeRotation, eyeAngleStart, eyeAngleEnd);
-    ctx.fill();
-  }
-
-  // Mouth
-  const mouth = parameters[2];
-
-  // Default 1
-  let mouthAngleStart = Math.PI;
-  let mouthAngleEnd = 0;
-  let mouthRX = ghostWidth * 0.1;
-  let mouthRY = ghostHeight * 0.14;
-  let mouthY = eyeY + (ghostHeight * 0.22);
-
-  switch (parameters[2]) {
-    case 2:
-      mouthAngleStart = 0;
-      mouthAngleEnd = 2 * Math.PI;
-      mouthRX = ghostWidth * 0.08;
-      mouthRY = ghostHeight * 0.1;
-      mouthY = eyeY + (ghostHeight * 0.18);
-      break;
-    case 3:
-      mouthY = eyeY + (ghostHeight * 0.18);
-      break;
-    case 4:
-      mouthAngleStart = 0;
-      mouthAngleEnd = Math.PI;
-      mouthRX = ghostWidth * 0.14;
-      mouthRY = ghostHeight * 0.08;
-      mouthY = eyeY + (ghostHeight * 0.18);
-      break;
-    case 5:
-      mouthY = eyeY + (ghostHeight * 0.25);
-      break;
-    case 6:
-      mouthY = eyeY;
-      break;
-    case 7:
-    case 8:
-      mouthY = eyeY + (ghostHeight * 0.2);
-      break;
-    case 11:
-      mouthAngleStart = 0;
-      mouthAngleEnd = 2 * Math.PI;
-      mouthRX = ghostWidth * 0.07;
-      mouthRY = ghostHeight * 0.08;
-      mouthY = eyeY + (ghostHeight * 0.15);
-      break;
-    default:
-      break;
-  }
-
-  if (mouth > 0) {
-    // 0 = no mouth
-    ctx.beginPath();
-    ctx.fillStyle = color2;
-    ctx.strokeStyle = color2;
-    switch (mouth) {
-      case 1:
-      case 2:
-      case 4:
-      case 11:
-        ctx.ellipse(xc, mouthY, mouthRX, mouthRY, 0, mouthAngleStart, mouthAngleEnd, false);
-        ctx.fill();
-        break;
-      case 3: {
-        const dx1 = ghostWidth * 0.08;
-        const dx2 = ghostWidth * 0.12;
-        const dx3 = ghostWidth * 0.1;
-        const dy1 = ghostHeight * 0.04;
-        const dy2 = ghostHeight * 0.055;
-        const dy3 = ghostHeight * 0.03;
-        const dy4 = ghostHeight * 0.05;
-        ctx.moveTo(xc, mouthY);
-        ctx.lineTo(xc + dx1, mouthY - dy1);
-        ctx.lineTo(xc + dx1 + dx1, mouthY);
-        ctx.lineTo(xc + dx1 + dx1 + dx2, mouthY - dy2);
-        ctx.lineTo(xc + dx1 + dx3, mouthY + dy3 + dy4);
-        ctx.lineTo(xc + dx1, mouthY + dy4);
-        ctx.lineTo(xc, mouthY + dy1 + dy4);
-        ctx.lineTo(xc - dx1, mouthY + dy4);
-        ctx.lineTo(xc - dx1 - dx3, mouthY + dy3 + dy4);
-        ctx.lineTo(xc - dx1 - dx1 - dx2, mouthY - dy2);
-        ctx.lineTo(xc - dx1 - dx1, mouthY);
-        ctx.lineTo(xc - dx1, mouthY - dy1);
-        ctx.fill();
-        break;
-      }
-      case 5: {
-        ctx.lineCap = "round";
-        ctx.lineWidth = ghostWidth * 0.08;
-        ctx.arc(xc, mouthY, ghostWidth * 0.2, 1.1 * Math.PI, 1.9 * Math.PI);
-        ctx.stroke();
-        break;
-      }
-      case 6: {
-        ctx.lineCap = "round";
-        ctx.lineWidth = ghostWidth * 0.08;
-        ctx.arc(xc, mouthY, ghostWidth * 0.4, 0.3 * Math.PI, 0.7 * Math.PI);
-        ctx.stroke();
-        break;
-      }
-      case 7: {
-        const dx1 = ghostWidth * 0.07;
-        const dy1 = ghostHeight * 0.03;
-        const dy2 = ghostHeight * 0.04;
-        const dy3 = ghostHeight * 0.08;
-
-        ctx.moveTo(xc - (dx1 * 4), mouthY - dy1);
-        for (let i = -4; i <= 4; i++) {
-          ctx.lineTo(xc + (dx1 * i), (mouthY - dy2) + (dy1 * ((i % 2) === 0) ? -dy1 : dy1));
-        }
-        for (let i = 4; i >= -4; i--) {
-          ctx.lineTo(xc + (dx1 * i), (mouthY + dy3) + (dy1 * ((i % 2) === 0) ? dy1 : -dy1));
-        }
-        ctx.closePath();
-        ctx.fill();
-        break;
-      }
-      case 8: {
-        const dx1 = ghostWidth * 0.07;
-        const dy1 = ghostHeight * 0.02;
-        ctx.lineCap = "round";
-        ctx.lineWidth = ghostWidth * 0.08;
-        for (let i = -3; i <= 3; i++) {
-          if (i === -3) {
-            ctx.moveTo(xc + (dx1 * i), mouthY + (dy1 * ((i % 2) === 0) ? -dy1 : dy1));
-          } else {
-            ctx.lineTo(xc + (dx1 * i), mouthY + (dy1 * ((i % 2) === 0) ? -dy1 : dy1));
-          }
-        }
-        ctx.stroke();
-        break;
-      }
-      case 9:
-      case 10: {
-        const dx1 = ghostWidth * 0.2;
-        let dy1 = ghostHeight * 0.04;
-        let dy2 = ghostHeight * 0.25;
-        let dy3 = ghostHeight * 0.1;
-        if (mouth === 10) {
-          dy1 = -ghostHeight * 0.1;
-          dy2 = -dy2;
-          dy3 = -dy3;
-        }
-        const xp1 = xc;
-        const yp1 = (mouthY + dy1) - dy2;
-        const xp2 = xc;
-        const yp2 = (mouthY + dy1) - dy3;
-
-        ctx.moveTo(xc - dx1, mouthY + dy1);
-        ctx.quadraticCurveTo(xp1, yp1, xc + dx1, mouthY + dy1);
-        ctx.quadraticCurveTo(xp2, yp2, xc - dx1, mouthY + dy1);
-        ctx.fill();
-        break;
-      }
-      default:
-        ctx.ellipse(xc, mouthY, mouthRX, mouthRY, 0, mouthAngleStart, mouthAngleEnd, false);
-        ctx.fill();
-        break;
-    }
-  }
-
-  ctx.lineCap = "butt";
-  ctx.lineWidth = 1;
-}
-
-function drawMeander(ctx, xmin, ymin, xmax, ymax, pattern, flip, position) {
-  let n = 10;
-
-  switch (pattern) {
-    case 2:
-    case 4:
-      n = 6;
-      break;
-    case 5:
-    case 6:
-    case 9:
-      n = 20;
-      break;
-    case 7:
-      n = 14;
-      break;
-    default:
-      n = 10;
-      break;
-  }
-
-  const dx = (xmax - xmin) / n;
-  const dy = (ymax - ymin) / n;
-  const lineWidth = Math.min(dx, dy);
-  let flipH = false;
-  let flipV = false;
-
-  function x(n) {
-    return flipH ? xmax - (n * dx) : xmin + (n * dx);
-  }
-
-  function y(n) {
-    return flipV ? ymax - (n * dy) : ymin + (n * dy);
-  }
-
-  switch (flip) {
-    case 1:
-      flipH = true;
-      flipV = false;
-      break;
-    case 2:
-      flipH = false;
-      flipV = true;
-      break;
-    case 3:
-      flipH = true;
-      flipV = true;
-      break;
-    default:
-      flipH = false;
-      flipV = false;
-      break;
-  }
-
-  ctx.save();
-
-  ctx.lineWidth = lineWidth;
-  ctx.lineCap = 'butt';
-  ctx.lineJoin = 'miter';
-
-  ctx.beginPath();
-
-  switch (pattern) {
-    case 2:
-      ctx.moveTo(x(0), y(5));
-      ctx.lineTo(x(1), y(5));
-      ctx.lineTo(x(1), y(1));
-      ctx.lineTo(x(5), y(1));
-      ctx.lineTo(x(5), y(3));
-      ctx.lineTo(x(3), y(3));
-      ctx.lineTo(x(3), y(5));
-      ctx.lineTo(x(6), y(5));
-      ctx.stroke();
-      break;
-    case 3:
-      ctx.moveTo(x(0), y(1));
-      ctx.lineTo(x(10), y(1));
-      ctx.moveTo(x(0), y(9));
-      ctx.lineTo(x(10), y(9));
-      ctx.moveTo(x(0), y(7));
-      ctx.lineTo(x(4), y(7));
-      ctx.lineTo(x(4), y(5));
-      ctx.lineTo(x(1), y(5));
-      ctx.lineTo(x(1), y(3));
-      ctx.lineTo(x(9), y(3));
-      ctx.lineTo(x(9), y(5));
-      ctx.lineTo(x(6), y(5));
-      ctx.lineTo(x(6), y(7));
-      ctx.lineTo(x(10), y(7));
-      ctx.stroke();
-      break;
-    case 4:
-      ctx.moveTo(x(0), y(5));
-      ctx.lineTo(x(2), y(5));
-      ctx.lineTo(x(2), y(3));
-      ctx.lineTo(x(1), y(3));
-      ctx.lineTo(x(1), y(1));
-      ctx.lineTo(x(5), y(1));
-      ctx.lineTo(x(5), y(3));
-      ctx.lineTo(x(4), y(3));
-      ctx.lineTo(x(4), y(5));
-      ctx.lineTo(x(6), y(5));
-      ctx.stroke();
-      break;
-    case 5: {
-      const d2 = Math.min(10, position);
-      for (let i = 0; i < 2; i++) {
-        const d1 = i === 0 ? 0 : 10;
-        ctx.moveTo(x(10 + d1), y(9 + d2));
-        ctx.lineTo(x(3 + d1), y(9 + d2));
-        ctx.lineTo(x(3 + d1), y(3 + d2));
-        ctx.lineTo(x(7 + d1), y(3 + d2));
-        ctx.lineTo(x(7 + d1), y(5 + d2));
-        ctx.lineTo(x(5 + d1), y(5 + d2));
-        ctx.lineTo(x(5 + d1), y(7 + d2));
-        ctx.lineTo(x(9 + d1), y(7 + d2));
-        ctx.lineTo(x(9 + d1), y(1 + d2));
-        ctx.lineTo(x(1 + d1), y(1 + d2));
-        ctx.lineTo(x(1 + d1), y(1 + d2));
-        ctx.lineTo(x(1 + d1), y(9 + d2));
-        ctx.lineTo(x(0 + d1), y(9 + d2));
-      }
-      ctx.stroke();
-      break;
-    }
-    case 1:
-    case 6: {
-      const d2 = (pattern === 1) ? 0 : Math.min(10, position);
-      const n = (pattern === 1) ? 1 : 2;
-
-      ctx.moveTo(x(0), y(1 + d2));
-      ctx.lineTo(x(10 * n), y(1 + d2));
-      ctx.moveTo(x(0), y(9 + d2));
-      ctx.lineTo(x(10 * n), y(9 + d2));
-
-      for (let i = 0; i < n; i++) {
-        const d1 = i === 0 ? 0 : 10;
-        ctx.moveTo(x(0 + d1), y(7 + d2));
-        ctx.lineTo(x(1 + d1), y(7 + d2));
-        ctx.lineTo(x(1 + d1), y(3 + d2));
-        ctx.lineTo(x(4 + d1), y(3 + d2));
-        ctx.lineTo(x(4 + d1), y(5 + d2));
-        ctx.lineTo(x(3 + d1), y(5 + d2));
-        ctx.lineTo(x(3 + d1), y(7 + d2));
-        ctx.lineTo(x(6 + d1), y(7 + d2));
-        ctx.lineTo(x(6 + d1), y(3 + d2));
-        ctx.lineTo(x(9 + d1), y(3 + d2));
-        ctx.lineTo(x(9 + d1), y(5 + d2));
-        ctx.lineTo(x(8 + d1), y(5 + d2));
-        ctx.lineTo(x(8 + d1), y(7 + d2));
-        ctx.lineTo(x(10 + d1), y(7 + d2));
-      }
-      ctx.stroke();
-      break;
-    }
-    case 7:
-      ctx.moveTo(x(2.5), y(3));
-      ctx.lineTo(x(5), y(3));
-      ctx.lineTo(x(5), y(5));
-      ctx.lineTo(x(1), y(5));
-      ctx.lineTo(x(1), y(1));
-      ctx.lineTo(x(7), y(1));
-      ctx.lineTo(x(7), y(13));
-      ctx.lineTo(x(13), y(13));
-      ctx.lineTo(x(13), y(9));
-      ctx.lineTo(x(9), y(9));
-      ctx.lineTo(x(9), y(11));
-      ctx.lineTo(x(11.5), y(11));
-      ctx.moveTo(x(3), y(11.5));
-      ctx.lineTo(x(3), y(9));
-      ctx.lineTo(x(5), y(9));
-      ctx.lineTo(x(5), y(13));
-      ctx.lineTo(x(1), y(13));
-      ctx.lineTo(x(1), y(7));
-      ctx.lineTo(x(13), y(7));
-      ctx.lineTo(x(13), y(1));
-      ctx.lineTo(x(9), y(1));
-      ctx.lineTo(x(9), y(5));
-      ctx.lineTo(x(11), y(5));
-      ctx.lineTo(x(11), y(2.5));
-      ctx.stroke();
-      break;
-    case 8:
-    case 9: {
-      const d2 = (pattern === 8) ? 0 : Math.min(10, position);
-      for (let i = 0; i < (pattern - 7); i++) {
-        const d1 = i === 0 ? 0 : 10;
-        ctx.moveTo(x(0 + d1), y(1 + d2));
-        ctx.lineTo(x(1 + d1), y(1 + d2));
-        ctx.lineTo(x(1 + d1), y(7 + d2));
-        ctx.lineTo(x(5 + d1), y(7 + d2));
-        ctx.lineTo(x(5 + d1), y(3 + d2));
-        ctx.lineTo(x(9 + d1), y(3 + d2));
-        ctx.lineTo(x(9 + d1), y(9 + d2));
-        ctx.lineTo(x(10 + d1), y(9 + d2));
-        ctx.moveTo(x(0 + d1), y(9 + d2));
-        ctx.lineTo(x(7 + d1), y(9 + d2));
-        ctx.lineTo(x(7 + d1), y(5 + d2));
-        ctx.lineTo(x(3 + d1), y(5 + d2));
-        ctx.lineTo(x(3 + d1), y(1 + d2));
-        ctx.lineTo(x(10 + d1), y(1 + d2));
-      }
-      ctx.stroke();
-      break;
-    }
-    default:
-      ctx.moveTo(x(10), y(9));
-      ctx.lineTo(x(3), y(9));
-      ctx.lineTo(x(3), y(3));
-      ctx.lineTo(x(7), y(3));
-      ctx.lineTo(x(7), y(5));
-      ctx.lineTo(x(5), y(5));
-      ctx.lineTo(x(5), y(7));
-      ctx.lineTo(x(9), y(7));
-      ctx.lineTo(x(9), y(1));
-      ctx.lineTo(x(1), y(1));
-      ctx.lineTo(x(1), y(1));
-      ctx.lineTo(x(1), y(9));
-      ctx.lineTo(x(0), y(9));
-      ctx.stroke();
-      break;
-  }
-
-  ctx.restore();
-}
-
-function drawMusicGlyph(context, x, y, lineDistance, color, symbol, baselineOffset = 0) {
-  if (!globalVars.bravuraLoaded || lineDistance <= 0) return;
-
-  const { ctx } = context;
-
-  ctx.save();
-
-  ctx.font = `${lineDistance * 4}px Bravura`;
-  ctx.fillStyle = color;
-  ctx.textAlign = "left";
-  ctx.textBaseline = "alphabetic";
-
-  ctx.fillText(symbol, x, y + baselineOffset * lineDistance);
-
-  ctx.restore();
-}
-
-export function drawUserObject(context, x, y, preset = null) {
-  const { ctx, gameInfo, w1, w2, xmin, xmax, ymin, ymax } = context;
-  let background = false;
-  let color1 = "stone";
-  let color2 = "stone";
-  let color3 = "stone";
-  let direction = 0;
-  let idx = -1;
-  let path = null;
-  let parameters = [50, 50, 50, 50];
-  let ready = false;
-  let rotation = 0;
-  let shape = 1;
-  let stone = false;
-
-  const x1 = Math.round(xmin - 0.5);
-  const y1 = Math.round(ymin - 0.5);
-  const x2 = Math.round(xmax + 0.5);
-  const y2 = Math.round(ymax + 0.5);
-
-  const cx = (x1 + x2) / 2;
-  const cy = (y1 + y2) / 2;
-
-  if (preset !== null) {
-    color1 = preset.color1;
-    color2 = preset.color2;
-    color3 = preset.color3;
-    direction = preset.direction;
-    setArray(parameters, preset.parameters);
-    shape = preset.shape;
-  } else {
-    idx = findElementByCoordinates(x, y, gameInfo.userObjects);
-    if (idx >= 0) {
-      const userObject = gameInfo.userObjects[idx];
-      color1 = userObject.color1;
-      color2 = userObject.color2;
-      color3 = userObject.color3;
-      direction = userObject.direction;
-      setArray(parameters, userObject.parameters);
-      shape = userObject.shape;
-    }
-  }
-
-  if (color1.toLowerCase() === "stone") {
-    color1 = "#464646";
-    stone = true;
-  }
-
-  if (color2.toLowerCase() === "stone") {
-    color2 = "#464646";
-  }
-
-  if (color3.toLowerCase() === "stone") {
-    color3 = "#464646";
-  }
-
-  if (shape === 7) {
-    stone = false;
-    if (color1 === color2) {
-      color1 = "black";
-      color2 = "white";
-    }
-  }
-
-  if (parameters.length !== 4) {
-    setArray(parameters, [50, 50, 50, 50]);
-  }
-  const p1 = parameters[0] * 0.01;
-  const p2 = parameters[1] * 0.01;
-  const p3 = parameters[2] * 0.01;
-  const p4 = parameters[3] * 0.01;
-
-  switch (direction) {
-    case "down":
-      rotation = 2;
-      break;
-    case "left":
-      rotation = 3;
-      break;
-    case "right":
-      rotation = 1;
-      break;
-    case "up":
-      rotation = 0;
-      break;
-    default:
-      rotation = 0;
-      break;
-  }
-
-  if (shape === 6 || shape === 7 || shape === 8) {
-    background = true;
-  }
-
-  if (background) {
-    ctx.fillStyle = color2;
-    ctx.fillRect(x1, y1, w1, w2);
-  }
-
-  ctx.save();
-
-  ctx.translate(cx, cy);
-  ctx.rotate(rotation * Math.PI / 2);
-  ctx.translate(-cx, -cy);
-
-  if (shape !== 6 && shape !== 7 && shape !== 8) {
-    path = new Path2D();
-  }
-
-  ctx.lineWidth = 1;
-  if (stone) {
-    ctx.fillStyle = "white";
-    ctx.strokeStyle = "white";
-  } else {
-    ctx.fillStyle = color1;
-    ctx.strokeStyle = color1;
-  }
-
-  const objectContext = {
-    get cx() { return cx; },
-    get cy() { return cy; },
-    get parameters() { return parameters; },
-    get p1() { return p1; },
-    get p2() { return p2; },
-    get x1() { return x1; },
-    get x2() { return x2; },
-    get y1() { return y1; },
-    get y2() { return y2; },
-  };
-
-  switch (shape) {
-    case 2:
-      path.moveTo(x1 + (w1 * 0.5 * p1), y1 + (w2 * 0.25 * p3));
-      path.lineTo(cx + (w1 * 0.5 * p1), y1 + (w2 * 0.25 * p3));
-      path.lineTo(cx + (w1 * 0.5 * p2), y2 - (w2 * 0.25 * p4));
-      path.lineTo(x1 + (w1 * 0.5 * p2), y2 - (w2 * 0.25 * p4));
-      path.closePath();
-      break;
-    case 3:
-      path.moveTo(x1 + (w1 * 0.5 * p1), y1 + (w2 * 0.25 * p3));
-      path.lineTo(x2 - (w1 * 0.5 * p1), y1 + (w2 * 0.25 * p3));
-      path.lineTo(x2, cy);
-      path.lineTo(x2 - (w1 * 0.5 * p2), y2 - (w2 * 0.25 * p4));
-      path.lineTo(x1 + (w1 * 0.5 * p2), y2 - (w2 * 0.25 * p4));
-      path.lineTo(x1, cy);
-      path.closePath();
-      break;
-    case 4: {
-      const radius = Math.min(w1 * 0.5, w2 / Math.sqrt(3));
-      const halfWidth = radius * Math.max(0.1, Math.min(1, p1));
-      const halfHeight = radius * Math.sqrt(3) * 0.5 * Math.max(0.1, Math.min(1, p2));
-      const freeSpaceX = w1 - halfWidth * 2;
-      const freeSpaceY = w2 - halfHeight * 2;
-      const polygonCx = x1 + halfWidth + freeSpaceX * Math.max(0, Math.min(1, p3));
-      const polygonCy = y1 + halfHeight + freeSpaceY * (1 - Math.max(0, Math.min(1, p4)));
-      path.moveTo(polygonCx - halfWidth * 0.5, polygonCy - halfHeight);
-      path.lineTo(polygonCx + halfWidth * 0.5, polygonCy - halfHeight);
-      path.lineTo(polygonCx + halfWidth, polygonCy);
-      path.lineTo(polygonCx + halfWidth * 0.5, polygonCy + halfHeight);
-      path.lineTo(polygonCx - halfWidth * 0.5, polygonCy + halfHeight);
-      path.lineTo(polygonCx - halfWidth, polygonCy);
-      break;
-    }
-    case 5:
-      path.moveTo(x1 + (w1 * p1), y1);
-      path.lineTo(x2, y1 + (w2 * p2));
-      path.lineTo(x2 - (w1 * p3), y2);
-      path.lineTo(x1, y2 - (w1 * p4));
-      path.closePath();
-      break;
-    case 6:
-      drawBricks(context, objectContext);
-      ready = true;
-      break;
-    case 7: {
-      const lineDist = w2 / 10;
-      let bottomNumber = 0;
-      let noteX = cx;
-      let noteY = cy;
-      let topNumber = 0;
-
-      for (let i = -2; i <= 2; i++) {
-        ctx.beginPath();
-        ctx.moveTo(x1, cy + (i * lineDist));
-        ctx.lineTo(x2, cy + (i * lineDist));
-        ctx.stroke();
-      }
-
-      // parameters[0] = 8; // 9 = B
-      // parameters[1] = 3 + 8 + 16;
-      // parameters[2] = 8; // 9 = B
-      // parameters[3] = 4 + 8 + 16;
-      const position1 = -Math.max(-8, Math.min(8, parameters[0] - 9));
-      const noteInfo1 = numberToNoteSymbol(parameters[1]);
-      const position2 = -Math.max(-8, Math.min(8, parameters[2] - 9));
-      const noteInfo2 = numberToNoteSymbol(parameters[3]);
-
-      switch (parameters[0]) {
-        case 20:
-        case 21:
-        case 22:
-          drawClef(context, x1 + (w1 * 0.1), cy, lineDist, color1, parameters[0] - 20);
-          topNumber = parameters[1] & 31;
-          bottomNumber = 4;
-          if ((parameters[1] & 32) > 0) {
-            bottomNumber = 8;
-          }
-          if (topNumber > 0 && bottomNumber > 0) {
-            drawTimeSignature(context, cx + (w1 * 0.2), cy + (2 * lineDist), lineDist, topNumber, bottomNumber, color1);
-          }
-          break;
-        default:
-          if (parameters[0] > 0 && noteInfo1.value !== "") {
-            noteX = cx - (w1 * 0.3);
-            noteY = cy + (position1 * lineDist * 0.5);
-            drawNoteOnScore(context, noteX, noteY, lineDist, noteInfo1.value, noteInfo1.dots, color1);
-          }
-          if (parameters[2] > 0 && noteInfo2.value !== "") {
-            noteX = cx + (w1 * 0.1);
-            noteY = cy + (position2 * lineDist * 0.5);
-            drawNoteOnScore(context, noteX, noteY, lineDist, noteInfo2.value, noteInfo2.dots, color1);
-          }
-          break;
-      }
-
-      ready = true;
-      break;
-    }
-    case 8:
-      drawMeander(ctx, x1, y1, x2, y2, parameters[0], parameters[1], parameters[2]);
-      ready = true;
-      break;
-    case 9: {
-      const curveBend = 0.25 * p1 * (1 - (p2 * 0.5));
-      const dx = 0.25 * w1 * p2;
-      const pt1 = { x: x1 + dx, y: y2 };
-      const pt2 = { x: cx, y: y1 };
-      const pt3 = { x: x2 - dx, y: y2 };
-      path.moveTo(pt1.x, pt1.y);
-      const cp1 = midPoint(pt1, pt2);
-      cp1.x += (pt1.y - pt2.y) * curveBend;
-      cp1.y += (pt2.x - pt1.x) * curveBend;
-      path.quadraticCurveTo(cp1.x, cp1.y, pt2.x, pt2.y);
-      // Mirror cp1 around the vertical center line
-      const cp2 = { x: (2 * pt2.x) - cp1.x, y: cp1.y };
-      path.quadraticCurveTo(cp2.x, cp2.y, pt3.x, pt3.y);
-      path.closePath();
-      break;
-    }
-    case 10:
-      drawGhost(ctx, x1, y1, x2, y2, parameters, color1, color2);
-      ready = true;
-      break;
-    case 11:
-      drawMonster(ctx, x1, y1, x2, y2, parameters, color1, color2, color3);
-      ready = true;
-      break;
-    default:
-      // 1
-      path.moveTo(x1, cy);
-      path.arcTo(x1, y1, cx, y1, w1 * 0.5 * p1);
-      path.arcTo(x2, y1, x2, cy, w1 * 0.5 * p2);
-      path.arcTo(x2, y2, cx, y2, w1 * 0.5 * p3);
-      path.arcTo(x1, y2, x1, cy, w1 * 0.5 * p4);
-      path.closePath();
-      break;
-  }
-
-  if (!ready && (path !== null)) {
-    if (stone) {
-      ctx.clip(path);
-    } else {
-      ctx.fill(path);
-      ctx.stroke(path);
-    }
-  }
-
-  ctx.translate(cx, cy);
-  ctx.rotate(-rotation * Math.PI / 2);
-  ctx.translate(-cx, -cy);
-
-  if (stone && !ready) {
-    drawStone(context, x, y);
-  }
-
-  ctx.restore();
 }
 
 export function gameOverModes() {
@@ -1487,10 +500,10 @@ export function moveUserObject(gameData, gameInfo, gameVars) {
       emptyBelowRight2 = getGameDataValue(gameData, newX + 1, newY + 2) === 0;
       if (x < targetX && emptyBelow && emptyBelow2 && emptyBelowRight2) {
         newX++;
-        newY +=2;
+        newY += 2;
       } else if (x > targetX && emptyBelow && emptyBelow2 && emptyBelowLeft2) {
         newX--;
-        newY +=2;
+        newY += 2;
       }
     }
 
@@ -1504,20 +517,6 @@ export function moveUserObject(gameData, gameInfo, gameVars) {
   }
 
   return update;
-}
-
-export function numberToNoteSymbol(n) {
-  const v = n & 7;
-  const value = ["whole", "half", "quarter", "eighth", "sixteenth", "", "", ""][v];
-  let dots = 0;
-  if ((n & 8) > 0) {
-    dots = 1;
-  }
-  if ((n & 16) > 0) {
-    dots = 2;
-  }
-  const rest = ((n & 32) > 0)
-  return { value, dots, rest };
 }
 
 export function presetUserObject(userObject, preset) {

@@ -16,7 +16,7 @@ import { findTheOtherTeleport, isWhiteTeleport } from "./teleports.js";
 import { getTimeBombsTime, updateTimeBomb } from "./timeBombs.js";
 import { hasBottomGlideLeftToRight, hasBottomGlideRightToLeft, hasTopGlideLeftToRight, hasTopGlideRightToLeft } from "./triangleStones.js";
 import { tropicalFishPalettes, tropicalFishShapes } from "./tropicalFish.js";
-import { userObjectShapes } from "./userObjects.js";
+import { changeUserObjectPalette, userObjectShapes } from "./userObjects.js";
 import { updateYellowBall } from "./yellowBalls.js";
 import { moveYellowBar } from "./yellowBars.js";
 import { checkYellowPausers } from "./yellowPausers.js";
@@ -263,22 +263,13 @@ export function changePalette(gameInfo, x, y, decrease) {
     return idx;
   }
 
-  return idx;
-}
-
-export function changeParameters(gameInfo, x, y, parameters) {
-  let idx = -1;
-
   idx = findElementByCoordinates(x, y, gameInfo.userObjects);
   if (idx >= 0) {
     const obj = gameInfo.userObjects[idx];
-    for (let i = 0; i < obj.parameters.length; i++) {
-      // -1 = Do not change current value
-      if (i < parameters.length && parameters[i] !== -1) {
-        obj.parameters[i] = parameters[i];
-      }
-    }
+    changeUserObjectPalette(obj, decrease);
+    return idx;
   }
+
   return idx;
 }
 

@@ -26,7 +26,6 @@ import {
   zeroArray,
   findElementByCoordinates,
   getGameDataValue,
-  changeParameters,
 } from "../balUtils.js";
 import { changerColors } from "../changers.js";
 import { codeToNumber, getFredCode, numberToCode, secretSeriesCodePart, stringToCode } from "../codes.js";
@@ -89,7 +88,7 @@ import arrowUp from "../Images/arrow_up.svg";
 import arrowUpLeft from "../Images/arrow_up_left.svg";
 import arrowUpRight from "../Images/arrow_up_right.svg";
 import selectButton from "../Images/select_button.png";
-import { presetUserObject, userObjectMaxRange } from "../userObjects.js";
+import { changeParameter, changeParameters, presetUserObject, userObjectMaxRange } from "../userObjects.js";
 import { loadMusicFonts } from "../musicFonts.js";
 
 const msgAtLeastFiveColumns = "There must be at least 5 columns.";
@@ -1349,11 +1348,11 @@ function BalPage() {
             // User objects
             switch (globalVars.createLevelUserObjectPageA) {
               case 2:
-                arr1 = [2303, 2145, 2304, 2307, 2306, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2222, 2101];
+                arr1 = [2144, 2303, 2145, 2304, 2307, 2306, 2300, 2301, 2302, 2133, 0, 0, 0, 0, 2222, 2101];
                 break;
               default:
                 // page 1
-                arr1 = [263, 2092, 2215, 2151, 2225, 2226, 2305, 2224, 2133, 2208, 2300, 2301, 2302, 2144, 2222, 2101];
+                arr1 = [263, 2092, 2215, 2151, 2149, 2225, 2226, 2305, 2224, 2308, 2309, 2310, 2311, 2208, 2222, 2101];
                 break;
             }
             switch (globalVars.createLevelUserObjectPageB) {
@@ -3230,7 +3229,7 @@ function BalPage() {
               if (createLevelObject === 2202) {
                 if (changeDisplay(gameData, gameInfo, column, row, e.altKey) === -1) {
                   if (oneSelected) {
-                    showMessage("Info", "Click on a detector, flamethrower or a music box to change the display.");
+                    showMessage("Info", "Click on a detector, a flamethrower or a music box to change the display.");
                   }
                 }
               }
@@ -3244,7 +3243,7 @@ function BalPage() {
               if (createLevelObject === 2149) {
                 if (changePalette(gameInfo, column, row, e.altKey) === -1) {
                   if (oneSelected) {
-                    showMessage("Info", "Click on a tropical fish or a sea anemone to change the palette.");
+                    showMessage("Info", "Click on a tropical fish, a sea anemone or a user object to change the palette.");
                   }
                 }
               }
@@ -3369,6 +3368,13 @@ function BalPage() {
                       break;
                     default:
                       break;
+                  }
+                }
+              }
+              if (createLevelObject >= 2308 && createLevelObject <= 2311) {
+                if (changeParameter(gameInfo, column, row, createLevelObject - 2307, e.altKey) === -1) {
+                  if (oneSelected) {
+                    showMessage("Info", "Click on a user object to change the parameter.");
                   }
                 }
               }

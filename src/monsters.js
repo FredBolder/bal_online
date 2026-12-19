@@ -828,7 +828,7 @@ function drawEyes09(ctx, size, cx, top, outlineColor, offsetY, variation) {
     ctx.restore();
 }
 
-function drawMouth01(ctx, size, cx, top, offsetY) {
+function drawMouth01(ctx, size, cx, top, variation, offsetY) {
     // Inside
     ctx.beginPath();
     ctx.moveTo(cx - (size * 0.105), top + (size * 0.415) + offsetY);
@@ -866,16 +866,89 @@ function drawMouth01(ctx, size, cx, top, offsetY) {
         ctx.stroke();
     }
 
-    // Upper teeth
-    drawTooth(-0.075, 0.414, 0.452, 0.035);
-    drawTooth(-0.025, 0.401, 0.450, 0.035);
-    drawTooth(0.025, 0.401, 0.450, 0.035);
-    drawTooth(0.075, 0.414, 0.452, 0.035);
+    switch (variation) {
+        case 2:
+            // Upper teeth
+            drawTooth(-0.065, 0.410, 0.475, 0.042);
+            drawTooth(-0.020, 0.402, 0.435, 0.030);
+            drawTooth(0.020, 0.402, 0.435, 0.030);
+            drawTooth(0.065, 0.410, 0.475, 0.042);
 
-    // Lower teeth
-    drawTooth(-0.055, 0.482, 0.455, 0.038);
-    drawTooth(0.000, 0.495, 0.458, 0.038);
-    drawTooth(0.055, 0.482, 0.455, 0.038);
+            // Lower teeth
+            drawTooth(-0.035, 0.487, 0.462, 0.032);
+            drawTooth(0.035, 0.487, 0.462, 0.032);
+            break;
+        case 3:
+            // Upper teeth
+            drawTooth(-0.080, 0.414, 0.448, 0.026);
+            drawTooth(-0.040, 0.402, 0.458, 0.028);
+            drawTooth(0.000, 0.395, 0.448, 0.030);
+            drawTooth(0.040, 0.402, 0.458, 0.028);
+            drawTooth(0.080, 0.414, 0.448, 0.026);
+
+            // Lower teeth
+            drawTooth(-0.065, 0.483, 0.455, 0.030);
+            drawTooth(-0.022, 0.493, 0.462, 0.030);
+            drawTooth(0.022, 0.493, 0.462, 0.030);
+            drawTooth(0.065, 0.483, 0.455, 0.030);
+            break;
+        case 4:
+            // Upper teeth
+            drawTooth(-0.080, 0.414, 0.448, 0.026);
+            drawTooth(-0.027, 0.397, 0.452, 0.052);
+            drawTooth(0.027, 0.397, 0.452, 0.052);
+            drawTooth(0.080, 0.414, 0.448, 0.026);
+
+            // Lower teeth
+            drawTooth(-0.075, 0.480, 0.458, 0.028);
+            drawTooth(-0.025, 0.493, 0.462, 0.035);
+            drawTooth(0.025, 0.493, 0.462, 0.035);
+            drawTooth(0.075, 0.480, 0.458, 0.028);
+            break;
+        case 5:
+            // Upper teeth
+            drawTooth(-0.080, 0.414, 0.452, 0.025);
+            drawTooth(-0.050, 0.407, 0.447, 0.022);
+            drawTooth(-0.018, 0.399, 0.456, 0.026);
+            drawTooth(0.018, 0.399, 0.446, 0.026);
+            drawTooth(0.050, 0.407, 0.456, 0.022);
+            drawTooth(0.080, 0.414, 0.450, 0.025);
+
+            // Lower teeth
+            drawTooth(-0.075, 0.480, 0.456, 0.025);
+            drawTooth(-0.045, 0.489, 0.465, 0.023);
+            drawTooth(-0.015, 0.495, 0.458, 0.025);
+            drawTooth(0.020, 0.495, 0.466, 0.025);
+            drawTooth(0.050, 0.488, 0.457, 0.023);
+            drawTooth(0.078, 0.479, 0.460, 0.025);
+            break;
+        case 6:
+            // Upper teeth
+            drawTooth(-0.080, 0.414, 0.452, 0.032);
+            drawTooth(-0.040, 0.402, 0.452, 0.034);
+            drawTooth(0.000, 0.398, 0.454, 0.034);
+            drawTooth(0.040, 0.402, 0.452, 0.034);
+            drawTooth(0.080, 0.414, 0.452, 0.032);
+
+            // Lower teeth
+            drawTooth(-0.065, 0.483, 0.455, 0.034);
+            drawTooth(-0.022, 0.494, 0.458, 0.036);
+            drawTooth(0.022, 0.494, 0.458, 0.036);
+            drawTooth(0.065, 0.483, 0.455, 0.034);
+            break;
+        default:
+            // Upper teeth
+            drawTooth(-0.075, 0.414, 0.452, 0.035);
+            drawTooth(-0.025, 0.401, 0.450, 0.035);
+            drawTooth(0.025, 0.401, 0.450, 0.035);
+            drawTooth(0.075, 0.414, 0.452, 0.035);
+
+            // Lower teeth
+            drawTooth(-0.055, 0.482, 0.455, 0.038);
+            drawTooth(0.000, 0.495, 0.458, 0.038);
+            drawTooth(0.055, 0.482, 0.455, 0.038);
+            break;
+    }
 }
 
 function drawMouth02(ctx, size, cx, top, color, variation, offsetY) {
@@ -1422,6 +1495,173 @@ function drawMouth07(ctx, size, cx, top, color, variation, offsetY) {
     ctx.restore();
 }
 
+function drawMouth08(ctx, size, cx, top, outlineColor, offsetY, bigTeeth = false) {
+    const toothScale = bigTeeth ? 1.25 : 1;
+
+    // Inside
+    const mouthPath = new Path2D();
+
+    mouthPath.moveTo(cx - size * 0.14, top + size * 0.425 + offsetY);
+    mouthPath.quadraticCurveTo(
+        cx, top + size * 0.375 + offsetY,
+        cx + size * 0.14, top + size * 0.425 + offsetY
+    );
+    mouthPath.bezierCurveTo(
+        cx + size * 0.155, top + size * 0.465 + offsetY,
+        cx + size * 0.115, top + size * 0.525 + offsetY,
+        cx + size * 0.045, top + size * 0.525 + offsetY
+    );
+    mouthPath.quadraticCurveTo(
+        cx, top + size * 0.54 + offsetY,
+        cx - size * 0.045, top + size * 0.525 + offsetY
+    );
+    mouthPath.bezierCurveTo(
+        cx - size * 0.115, top + size * 0.525 + offsetY,
+        cx - size * 0.155, top + size * 0.465 + offsetY,
+        cx - size * 0.14, top + size * 0.425 + offsetY
+    );
+    mouthPath.closePath();
+
+    ctx.fillStyle = '#251313';
+    ctx.fill(mouthPath);
+
+    function drawMonsterTooth(points) {
+        ctx.beginPath();
+        ctx.moveTo(
+            cx + size * points[0][0],
+            top + size * points[0][1] + offsetY
+        );
+
+        for (let i = 1; i < points.length; i++) {
+            ctx.lineTo(
+                cx + size * points[i][0],
+                top + size * points[i][1] + offsetY
+            );
+        }
+
+        ctx.closePath();
+        ctx.fillStyle = '#E8D6B2';
+        ctx.fill();
+
+        ctx.strokeStyle = '#59402E';
+        ctx.lineWidth = size * 0.006;
+        ctx.lineJoin = 'round';
+        ctx.stroke();
+    }
+
+    // Upper mouth contour
+    function upperY(x) {
+        return 0.400 + 0.025 * Math.pow(x / 0.14, 2);
+    }
+
+    // Lower mouth contour
+    function lowerY(x) {
+        x = Math.abs(x);
+
+        // Central quadratic curve
+        if (x <= 0.045) {
+            return 0.525 + 0.0075 * (1 - Math.pow(x / 0.045, 2));
+        }
+
+        // Outer Bezier curve
+        let min = 0.25;
+        let max = 1;
+
+        for (let i = 0; i < 16; i++) {
+            const t = (min + max) * 0.5;
+            const u = 1 - t;
+
+            const bx =
+                u * u * u * 0.14 +
+                3 * u * u * t * 0.155 +
+                3 * u * t * t * 0.115 +
+                t * t * t * 0.045;
+
+            if (bx > x) {
+                min = t;
+            } else {
+                max = t;
+            }
+        }
+
+        const t = (min + max) * 0.5;
+        const u = 1 - t;
+
+        return (
+            u * u * u * 0.425 +
+            3 * u * u * t * 0.465 +
+            3 * u * t * t * 0.525 +
+            t * t * t * 0.525
+        );
+    }
+
+    // Upper teeth: pointing down
+    function drawUpperTooth(x, width, length, tipOffset = 0) {
+        width *= toothScale;
+        length *= toothScale;
+        tipOffset *= toothScale;
+
+        const half = width * 0.5;
+        const left = x - half;
+        const right = x + half;
+
+        const yLeft = upperY(left);
+        const yRight = upperY(right);
+        const yMiddle = (yLeft + yRight) * 0.5;
+
+        drawMonsterTooth([
+            [left, yLeft],
+            [right, yRight],
+            [x + half * 0.3, yMiddle + length * 0.7],
+            [x + tipOffset, yMiddle + length],
+            [x - half * 0.3, yMiddle + length * 0.7]
+        ]);
+    }
+
+    // Lower teeth: pointing up
+    function drawLowerTooth(x, width, length, tipOffset = 0) {
+        width *= toothScale;
+        length *= toothScale;
+        tipOffset *= toothScale;
+
+        const half = width * 0.5;
+        const left = x - half;
+        const right = x + half;
+
+        const yLeft = lowerY(left);
+        const yRight = lowerY(right);
+        const yMiddle = (yLeft + yRight) * 0.5;
+
+        drawMonsterTooth([
+            [left, yLeft],
+            [right, yRight],
+            [x + half * 0.3, yMiddle - length * 0.7],
+            [x + tipOffset, yMiddle - length],
+            [x - half * 0.3, yMiddle - length * 0.7]
+        ]);
+    }
+
+    // Upper teeth
+    drawUpperTooth(-0.108, 0.034, 0.045);
+    drawUpperTooth(-0.065, 0.036, 0.055, -0.002);
+    drawUpperTooth(-0.022, 0.035, 0.049);
+    drawUpperTooth( 0.023, 0.035, 0.053, 0.002);
+    drawUpperTooth( 0.070, 0.036, 0.050);
+    drawUpperTooth( 0.108, 0.034, 0.043);
+
+    // Lower teeth
+    drawLowerTooth(-0.090, 0.028, 0.035);
+    drawLowerTooth(-0.045, 0.032, 0.047, -0.001);
+    drawLowerTooth( 0.000, 0.034, 0.050);
+    drawLowerTooth( 0.045, 0.032, 0.047, 0.001);
+    drawLowerTooth( 0.090, 0.028, 0.035);
+
+    // Mouth outline (draw last)
+    ctx.strokeStyle = outlineColor;
+    ctx.lineWidth = size * 0.014;
+    ctx.stroke(mouthPath);
+}
+
 export function drawMonster(ctx, xmin, ymin, xmax, ymax, parameters, color1, color2, color3) {
     if (!Array.isArray(parameters)) {
         return;
@@ -1863,8 +2103,21 @@ export function drawMonster(ctx, xmin, ymin, xmax, ymax, parameters, color1, col
         case 11:
             drawMouth07(ctx, size, cx, top, outline, p2 - 8, mouthOffsetY);
             break;
+        case 12:
+        case 13:
+        case 14:
+        case 15:
+        case 16:
+            drawMouth01(ctx, size, cx, top, p2 - 10, mouthOffsetY);
+            break;
+        case 17:
+            drawMouth08(ctx, size, cx, top, outline, mouthOffsetY, false);
+            break;
+        case 18:
+            drawMouth08(ctx, size, cx, top, outline, mouthOffsetY, true);
+            break;
         default:
-            drawMouth01(ctx, size, cx, top, mouthOffsetY);
+            drawMouth01(ctx, size, cx, top, 1, mouthOffsetY);
             break;
     }
 
