@@ -1,0 +1,12 @@
+$background: 1, 5, 1, 1, 20
+$background: 8, 5, 1, 1, 20
+1111111111
+1WWWWWWWW1
+1        1
+1WWWWWWWW1
+1        1
+1ςWWWWWWσ1
+111wwww111
+13111111 1
+1   2    1
+1111111111

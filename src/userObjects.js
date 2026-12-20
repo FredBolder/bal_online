@@ -65,6 +65,21 @@ export function changeParameters(gameInfo, x, y, parameters) {
 }
 
 export function changeUserObjectPalette(obj, decrease) {
+  const brickPalettes = [
+    { color1: "#46494B", color2: "#9B9B95", color3: "#9B9B95" },
+    { color1: "#A64B35", color2: "#C8BBA5", color3: "#C8BBA5" },
+    { color1: "#B66A45", color2: "#D2C5AD", color3: "#D2C5AD" },
+    { color1: "#93604B", color2: "#B8AA96", color3: "#B8AA96" },
+    { color1: "#674638", color2: "#B5A38D", color3: "#B5A38D" },
+    { color1: "#E3DCCB", color2: "#B8B3A8", color3: "#B8B3A8" },
+    { color1: "#C6A77A", color2: "#D8CEB9", color3: "#D8CEB9" },
+    { color1: "#713B32", color2: "#C5B9A5", color3: "#C5B9A5" },
+    { color1: "#858585", color2: "#C0BDB5", color3: "#C0BDB5" },
+    { color1: "#B65335", color2: "#D7C5A5", color3: "#D7C5A5" },
+
+    { color1: "#BBA58A", color2: "#9B8B78", color3: "#9B8B78" },
+  ];
+
   const ghostPalettes = [
     { color1: "#FFFFFF", color2: "#30343B", color3: "#30343B" },
     { color1: "#DCEBFF", color2: "#243B53", color3: "#243B53" },
@@ -76,6 +91,17 @@ export function changeUserObjectPalette(obj, decrease) {
     { color1: "#FCE3C5", color2: "#67412D", color3: "#67412D" },
     { color1: "#E7E9ED", color2: "#343B46", color3: "#343B46" },
     { color1: "#E8F0D3", color2: "#3F522B", color3: "#3F522B" },
+  ];
+
+  const meanderPalettes = [
+    { color1: "#173D65", color2: "#F3E8D0", color3: "#F3E8D0" },
+    { color1: "#F3E8D0", color2: "#173D65", color3: "#173D65" },
+    { color1: "#D6B36A", color2: "#172D42", color3: "#172D42" },
+    { color1: "#172D42", color2: "#D6B36A", color3: "#D6B36A" },
+    { color1: "#29231F", color2: "#D9A477", color3: "#D9A477" },
+    { color1: "#D9A477", color2: "#29231F", color3: "#29231F" },
+    { color1: "#24618A", color2: "#F5F5EE", color3: "#F5F5EE" },
+    { color1: "#F5F5EE", color2: "#24618A", color3: "#24618A" },
   ];
 
   const monsterPalettes = [
@@ -140,8 +166,14 @@ export function changeUserObjectPalette(obj, decrease) {
   let palettes = null;
 
   switch (shape) {
+    case 6:
+      palettes = brickPalettes;
+      break;
     case 7:
       palettes = sheetMusicPalettes;
+      break;
+    case 8:
+      palettes = meanderPalettes;
       break;
     case 10:
       palettes = ghostPalettes;

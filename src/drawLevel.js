@@ -171,7 +171,6 @@ function drawLevel(
   selectedCell,
   isMenu
 ) {
-  let wave = gameVars.wave2;
   let bgcolor = gameVars.bgcolor;
   let fgcolor = gameVars.fgcolor;
   let swayPhase = 0;
@@ -184,7 +183,9 @@ function drawLevel(
     gameData.length < 1 ||
     !backData ||
     backData.length < 1 ||
-    !canvas
+    !canvas ||
+    canvas.width < 1 ||
+    canvas.height < 1
   ) {
     return false;
   }
@@ -257,7 +258,6 @@ function drawLevel(
     get topMargin() { return topMargin; },
     get w1() { return w1; },
     get w2() { return w2; },
-    get wave() { return wave; },
     get xc() { return xc; },
     get xmax() { return xmax; },
     get xmin() { return xmin; },

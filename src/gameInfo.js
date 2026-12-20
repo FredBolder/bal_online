@@ -1492,7 +1492,6 @@ export function initGameVars(vars) {
     vars.userObjectCounter = 0;
     vars.userObjectCountTo = 12;
     vars.wave1 = 0;
-    vars.wave2 = 0;
     vars.whiteBallDisplayOverride = "none";
     vars.yellowCounter = 0;
     vars.yellowCountTo = 1;

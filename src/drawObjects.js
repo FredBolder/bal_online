@@ -3519,46 +3519,82 @@ export function drawWaterColors(context) {
   drawText(ctx, xc, yc, "sel", "middle", "white", w2 * 0.7, w1 * 0.8);
 }
 
-export function drawWaterSurface(context) {
-  const { ctx, gameVars, w1, wave, xc, xmax, xmin, ymax, ymin } = context;
-  let pt1 = { x: 0, y: 0 };
-  let pt2 = { x: 0, y: 0 };
-  let pt3 = { x: 0, y: 0 };
-  let waterLevel1 = ymin + 1;
-  let waterLevel2 = Math.round(ymin + (ymax - ymin) * 0.2);
+const WATER_WAVE_SPEED = 0.002;
+const WATER_WAVE_HEIGHT = 0.07;
+const WATER_WAVE_LENGTH = 2.0;
+const WATER_WAVE_LEFT = false;
 
-  pt1.x = xmin;
-  pt1.y = waterLevel2;
-  switch (wave) {
-    case 1:
-      pt2.x = (xmin + xc) / 2;
-      break;
-    case 2:
-      pt2.x = xc;
-      break;
-    case 3:
-      pt2.x = (xc + xmax) / 2;
-      break;
-    case 4:
-      pt2.x = xmax;
-      break;
-    default:
-      pt2.x = xc;
-      break;
+export function drawWaterSurface(context) {
+  const { ctx, gameVars, w1, xmin, xmax, ymin, ymax } = context;
+
+  const cellWidth = xmax - xmin;
+  const cellHeight = ymax - ymin;
+
+  if (cellWidth <= 0 || cellHeight <= 0) return;
+
+  const waterLevel = Math.round(ymin + cellHeight * 0.2);
+
+  // Fill the bottom part of the water without anti-aliasing gaps.
+  drawFilledBox(
+    ctx,
+    xmin,
+    waterLevel,
+    w1,
+    ymax - waterLevel + 1,
+    gameVars.colorWater
+  );
+
+  const maxWaveHeight = Math.min(
+    cellHeight * WATER_WAVE_HEIGHT,
+    Math.max(0, waterLevel - ymin - 1)
+  );
+
+  const time = performance.now() * WATER_WAVE_SPEED;
+  const direction = WATER_WAVE_LEFT ? 1 : -1;
+
+  const phaseOffset = xmin * 0.025;
+
+  function getWaveY(position) {
+    const edgeFade = Math.sin(Math.PI * position) ** 2;
+
+    const wave =
+      0.55 * Math.sin(position * Math.PI * 2 * 1.1 / WATER_WAVE_LENGTH + direction * time + phaseOffset) +
+      0.30 * Math.sin(position * Math.PI * 2 * 2.15 / WATER_WAVE_LENGTH + direction * time * 0.78 + phaseOffset * 1.7 + 1.4) +
+      0.15 * Math.sin(position * Math.PI * 2 * 3.4 / WATER_WAVE_LENGTH + direction * time * 1.22 + phaseOffset * 2.3 + 2.6);
+
+    return waterLevel + edgeFade * wave * maxWaveHeight;
   }
-  pt2.y = waterLevel1;
-  pt3.x = xmax;
-  pt3.y = waterLevel2;
-  drawFilledBox(ctx, xmin, waterLevel2, w1, ymax - waterLevel2 + 1, gameVars.colorWater);
-  ctx.fillStyle = gameVars.colorWater;
-  ctx.strokeStyle = gameVars.colorWater;
+
+  const segments = Math.max(12, Math.ceil(cellWidth / 2));
+
+  let prevX = xmin;
+  let prevY = waterLevel;
+
   ctx.beginPath();
-  ctx.moveTo(pt1.x, pt1.y);
-  ctx.lineTo(pt2.x, pt2.y);
-  ctx.lineTo(pt3.x, pt3.y);
-  ctx.lineTo(pt1.x, pt1.y);
+  ctx.moveTo(xmin, ymax);
+  ctx.lineTo(xmin, waterLevel);
+
+  for (let i = 1; i < segments; i++) {
+    const position = i / segments;
+    const x = xmin + cellWidth * position;
+    const y = getWaveY(position);
+
+    const midX = (prevX + x) / 2;
+    const midY = (prevY + y) / 2;
+
+    ctx.quadraticCurveTo(prevX, prevY, midX, midY);
+
+    prevX = x;
+    prevY = y;
+  }
+
+  ctx.quadraticCurveTo(prevX, prevY, xmax, waterLevel);
+
+  ctx.lineTo(xmax, ymax);
+  ctx.closePath();
+
+  ctx.fillStyle = gameVars.colorWater;
   ctx.fill();
-  ctx.stroke();
 }
 
 export function drawWaterSurfaceLeftOrRight(context, x, y, left) {

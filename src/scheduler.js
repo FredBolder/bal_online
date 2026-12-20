@@ -215,10 +215,6 @@ export async function gameScheduler(backData, gameData, gameInfo, gameVars, chec
             gameVars.wave1++;
             if (gameVars.wave1 > 5) {
                 gameVars.wave1 = 1;
-                gameVars.wave2++;
-                if (gameVars.wave2 > 3) {
-                    gameVars.wave2 = 1;
-                }
                 updateCanvas = true;
             }
 
