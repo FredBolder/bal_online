@@ -112,6 +112,7 @@ let createLevelDelIfNearSameId = false;
 let createLevelDetectorPages = 2;
 let createLevelDirection = "";
 let createLevelEdit = false;
+let createLevelElecDie = false;
 let createLevelEvent = "";
 let createLevelGameOverMode = "";
 let createLevelGroup2 = 0;
@@ -1348,7 +1349,7 @@ function BalPage() {
             // User objects
             switch (globalVars.createLevelUserObjectPageA) {
               case 2:
-                arr1 = [2144, 2303, 2145, 2304, 2307, 2306, 2300, 2301, 2302, 2133, 0, 0, 0, 0, 2222, 2101];
+                arr1 = [2144, 2303, 2145, 2304, 2307, 2306, 2300, 2301, 2302, 2133, 2312, 0, 0, 0, 2222, 2101];
                 break;
               default:
                 // page 1
@@ -1363,7 +1364,7 @@ function BalPage() {
                 arr2 = [2255, 2256, 2257, 2258, 2259, 2260, 2261, 2262, 2270, 2271, 2272, 2273, 2274, 2275, 2100, 2101];
                 break;
               case 4:
-                arr2 = [2276, 2277, 2278, 2279, 2280, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2100, 2101];
+                arr2 = [2276, 2277, 2278, 2279, 2280, 2281, 2282, 0, 0, 0, 0, 0, 0, 0, 2100, 2101];
                 break;
               default:
                 // page 1
@@ -3179,6 +3180,9 @@ function BalPage() {
               if ((createLevelObject === 2133) && (createLevelDirection !== "")) {
                 msg = setProp(gameData, gameInfo, column, row, "direction", createLevelDirection, oneSelected);
               }
+              if (createLevelObject === 2312) {
+                msg = setProp(gameData, gameInfo, column, row, "elecDie", createLevelElecDie, oneSelected);
+              }
               if (createLevelObject === 2303) {
                 msg = setProp(gameData, gameInfo, column, row, "gameOverMode", createLevelGameOverMode, oneSelected);
               }
@@ -3404,7 +3408,7 @@ function BalPage() {
                   }
                   const objectNumber = getGameDataValue(gameData, column, row);
                   if ((createLevelObject === 2142 && objectNumber !== 241) ||
-                    (createLevelObject === 2143 && ![241, 242, 243, 245].includes(objectNumber))) {
+                    (createLevelObject === 2143 && ![241, 242, 243, 245, 263].includes(objectNumber))) {
                     continue;
                   }
                   if (createLevelObject === 2142) {
@@ -3432,6 +3436,12 @@ function BalPage() {
                         obj = gameInfo.tropicalFish[idx];
                       }
                     }
+                    if (objectNumber === 263) {
+                      idx = findElementByCoordinates(column, row, gameInfo.userObjects);
+                      if (idx >= 0) {
+                        obj = gameInfo.userObjects[idx];
+                      }
+                    }
                   }
                   if (obj === null) {
                     continue;
@@ -3451,7 +3461,7 @@ function BalPage() {
                 }
                 if (createLevelObject === 2143) {
                   if (createLevelEdit) {
-                    newValue = await showInput("Question stones / Answer balls / Tropical fish", "Answer", obj.answer);
+                    newValue = await showInput("Question stones / Answer balls / Tropical fish / User objects", "Answer", obj.answer);
                     if (newValue === null) {
                       newValue = "";
                       continue;
@@ -3725,7 +3735,7 @@ function BalPage() {
                   }
                 }
 
-                if (createLevelObject >= 2227 && createLevelObject <= 2280) {
+                if (createLevelObject >= 2227 && createLevelObject <= 2282) {
                   deleteIfLava(backData, gameInfo, column, row);
                   deleteIfSeaAnemone(backData, gameInfo, column, row);
                   deleteIfPurpleTeleport(backData, gameInfo, column, row);
@@ -3876,6 +3886,12 @@ function BalPage() {
                       break;
                     case 2280:
                       presetUserObject(obj, "monster11");
+                      break;
+                    case 2281:
+                      presetUserObject(obj, "monster12");
+                      break;
+                    case 2282:
+                      presetUserObject(obj, "monster13");
                       break;
                     default:
                       break;
@@ -4215,6 +4231,19 @@ function BalPage() {
                 if (newValue === "yes" || newValue === "no") {
                   ok = true;
                   createLevelCanJumpHigh = (newValue === "yes");
+                }
+              }
+            }
+            handleCancel();
+            break;
+          case 2312:
+            ok = false;
+            if (row > 0) {
+              newValue = await showSelect("User objects", "Die by electricity:", ["yes", "no"], createLevelElecDie ? 0 : 1);
+              if (newValue !== null) {
+                if (newValue === "yes" || newValue === "no") {
+                  ok = true;
+                  createLevelElecDie = (newValue === "yes");
                 }
               }
             }

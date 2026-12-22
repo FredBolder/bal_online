@@ -1,0 +1,43 @@
+$extra: 1
+$stonepattern: 8
+$activesides: 16, 8, bottom, left, right, top
+$canfall: 16, 8, yes
+$color1: 16, 8, #B85F79
+$color2: 16, 8, #F2C2C9
+$color3: 16, 8, #59303A
+$elecdie: 16, 8, yes
+$gameovermode: 16, 8, nearactiveside
+$userobjectmode: 16, 8, movetoplayer
+$parameters: 16, 8, 14,5,50,0
+$shape: 16, 8, 11
+$activesides: 17, 8, bottom, left, right, top
+$canfall: 17, 8, yes
+$color1: 17, 8, #6F9B52
+$color2: 17, 8, #C9D99A
+$color3: 17, 8, #34452B
+$elecdie: 17, 8, yes
+$gameovermode: 17, 8, nearactiveside
+$userobjectmode: 17, 8, movetoplayer
+$parameters: 17, 8, 0,2,50,37
+$shape: 17, 8, 11
+$activesides: 18, 8, bottom, left, right, top
+$canfall: 18, 8, yes
+$color1: 18, 8, #478FC1
+$color2: 18, 8, #A9D4E8
+$color3: 18, 8, #285477
+$elecdie: 18, 8, yes
+$gameovermode: 18, 8, nearactiveside
+$userobjectmode: 18, 8, movetoplayer
+$parameters: 18, 8, 17,10,50,0
+$shape: 18, 8, 11
+11111111111111111111
+11      11!!!1111111
+11 E{Ø} ѺѾ    J11111
+11 1118          111
+11 1311          111
+11 1             J11
+11 1111           31
+11 1               1
+11     2        ӾӾӾ1
+11D11111111111111111
+11111111111111111111

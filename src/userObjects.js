@@ -280,7 +280,7 @@ export function checkUserObjects(backData, gameData, gameInfo, gameVars) {
     let force = false;
     let near = false;
     const userObject = gameInfo.userObjects[i];
-    if (userObject.gameOverMode === "none") {
+    if (userObject.gameOverMode === "none" || userObject.isDead) {
       continue;
     }
     for (let j = 0; j < userObject.activeSides.length; j++) {
@@ -411,9 +411,15 @@ export function moveUserObject(gameData, gameInfo, gameVars) {
     let targetY = -1;
     let newX = x;
     let newY = y;
+
+    if (userObject.isDead) {
+      continue;
+    }
+    
     if (mode !== "movetoplayer" && mode !== "movetotarget") {
       continue;
     }
+
     let dist1 = 10000;
     let dist2 = 10000;
     if (mode === "movetoplayer") {
@@ -876,7 +882,7 @@ export function presetUserObject(userObject, preset) {
       userObject.gameOverMode = "nearactiveside";
       userObject.mode = "movetoplayer";
       userObject.shape = 11;
-      setArray(userObject.parameters, [15, 8, 50, 36]);
+      setArray(userObject.parameters, [15, 18, 50, 37]);
       break;
     case "monster9":
       setArray(userObject.activeSides, ["bottom", "left", "right", "top"]);
@@ -913,6 +919,30 @@ export function presetUserObject(userObject, preset) {
       userObject.mode = "movetoplayer";
       userObject.shape = 11;
       setArray(userObject.parameters, [17, 10, 50, 0]);
+      break;
+    case "monster12":
+      setArray(userObject.activeSides, ["bottom", "left", "right", "top"]);
+      userObject.canFall = true;
+      userObject.color1 = "#D0B936";
+      userObject.color2 = "#F0E39B";
+      userObject.color3 = "#75601C";
+      userObject.direction = "up";
+      userObject.gameOverMode = "nearactiveside";
+      userObject.mode = "movetoplayer";
+      userObject.shape = 11;
+      setArray(userObject.parameters, [18, 16, 50, 0]);
+      break;
+    case "monster13":
+      setArray(userObject.activeSides, ["bottom", "left", "right", "top"]);
+      userObject.canFall = true;
+      userObject.color1 = "#36A99A";
+      userObject.color2 = "#A5DFCF";
+      userObject.color3 = "#17665F";
+      userObject.direction = "up";
+      userObject.gameOverMode = "nearactiveside";
+      userObject.mode = "movetoplayer";
+      userObject.shape = 11;
+      setArray(userObject.parameters, [19, 11, 50, 0]);
       break;
     default:
       break;

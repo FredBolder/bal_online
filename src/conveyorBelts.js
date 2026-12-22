@@ -1,7 +1,9 @@
-import { moveObject } from "./balUtils.js";
+import { findElementByCoordinates, getGameDataValue, moveObject } from "./balUtils.js";
 
-function moveableByConveyorBelt(gameInfo, n) {
+function moveableByConveyorBelt(gameData, gameInfo, x, y) {
+    let idx = -1;
     let result = false;
+    const n = getGameDataValue(gameData, x, y);
 
     switch (n) {
         case 4:
@@ -17,6 +19,12 @@ function moveableByConveyorBelt(gameInfo, n) {
         case 253:
         case 256:
             result = true;
+            break;
+        case 263:
+            idx = findElementByCoordinates(x, y, gameInfo.userObjects);
+            if (idx >= 0) {
+                result = gameInfo.userObjects[idx].canFall;
+            }
             break;
         case 2:
             result = !gameInfo.hasPropeller;
@@ -39,7 +47,7 @@ export function conveyorBeltModes() {
 export function moveConveyorBelts(gameData, gameInfo, gameVars) {
     function checkMove(x, y, left) {
         let dx = left ? -1: 1;
-        if (moveableByConveyorBelt(gameInfo, gameData[y][x]) && gameData[y][x + dx] === 0) {
+        if (moveableByConveyorBelt(gameData, gameInfo, x, y) && gameData[y][x + dx] === 0) {
             moveObject(gameData, gameInfo, x, y, x + dx, y);
             updated = true;
         } else {

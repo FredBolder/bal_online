@@ -1,0 +1,33 @@
+$has: propeller
+$activesides: 6, 7, bottom, left, right, top
+$canfall: 6, 7, yes
+$color1: 6, 7, #718F55
+$color2: 6, 7, #B6C994
+$color3: 6, 7, #293A25
+$elecdie: 6, 7, yes
+$gameovermode: 6, 7, nearactiveside
+$userobjectmode: 6, 7, movetoplayer
+$parameters: 6, 7, 4,4,50,2
+$range: 6, 7, 10
+$shape: 6, 7, 11
+$activesides: 14, 7, bottom, left, right, top
+$canfall: 14, 7, yes
+$color1: 14, 7, #478FC1
+$color2: 14, 7, #A9D4E8
+$color3: 14, 7, #285477
+$gameovermode: 14, 7, nearactiveside
+$userobjectmode: 14, 7, movetoplayer
+$parameters: 14, 7, 17,10,50,0
+$range: 14, 7, 10
+$shape: 14, 7, 11
+$background: 6, 7, 1, 1, 23
+$background: 14, 7, 1, 1, 23
+11111111111111111
+13              1
+1   !       !   1
+1   5 2     5   1
+1111 1111111 1111
+1       1       1
+1WWWWWWW1WWWWWWW1
+1wwwwwӾw1wwwwwӾw1
+11111111111111111

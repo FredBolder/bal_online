@@ -3519,11 +3519,6 @@ export function drawWaterColors(context) {
   drawText(ctx, xc, yc, "sel", "middle", "white", w2 * 0.7, w1 * 0.8);
 }
 
-const WATER_WAVE_SPEED = 0.002;
-const WATER_WAVE_HEIGHT = 0.07;
-const WATER_WAVE_LENGTH = 2.0;
-const WATER_WAVE_LEFT = false;
-
 export function drawWaterSurface(context) {
   const { ctx, gameVars, w1, xmin, xmax, ymin, ymax } = context;
 
@@ -3532,9 +3527,13 @@ export function drawWaterSurface(context) {
 
   if (cellWidth <= 0 || cellHeight <= 0) return;
 
+  const WATER_WAVE_SPEED = 0.001 + (gameVars.waveSpeed * 0.00002);
+  const WATER_WAVE_HEIGHT = gameVars.waveHeight * 0.002;
+  const WATER_WAVE_LENGTH = 1.0 + (gameVars.waveLength * 0.02);
+  const WATER_WAVE_LEFT = gameVars.waveDirection === "left";
+
   const waterLevel = Math.round(ymin + cellHeight * 0.2);
 
-  // Fill the bottom part of the water without anti-aliasing gaps.
   drawFilledBox(
     ctx,
     xmin,

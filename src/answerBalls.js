@@ -1,5 +1,7 @@
 import { findElementByCoordinates, hasWeightAbove } from "./balUtils.js";
 
+const objectsWithAnswer = [242, 243, 245, 263];
+
 export function answerBallModes() {
     return ["answerball", "scale"];
 }
@@ -18,6 +20,7 @@ function calc(expr) {
 }
 
 export function checkComparisons(gameData, gameInfo) {
+    let error = false;
     let update = false;
     let idx = -1;
     let indexList = [];
@@ -40,7 +43,7 @@ export function checkComparisons(gameData, gameInfo) {
         xMax = x;
         while (!stop) {
             x--;
-            if ((x >= 0) && [242, 243, 245].includes(gameData[y][x])) {
+            if ((x >= 0) && objectsWithAnswer.includes(gameData[y][x])) {
                 xMin = x;
             } else {
                 stop = true;
@@ -50,7 +53,7 @@ export function checkComparisons(gameData, gameInfo) {
         x = xStart;
         while (!stop) {
             x++;
-            if ((x <= maxX) && [242, 243, 245].includes(gameData[y][x])) {
+            if ((x <= maxX) && objectsWithAnswer.includes(gameData[y][x])) {
                 xMax = x;
             } else {
                 stop = true;
@@ -65,7 +68,7 @@ export function checkComparisons(gameData, gameInfo) {
         yMax = y;
         while (!stop) {
             y--;
-            if ((y >= 0) && [242, 243, 245].includes(gameData[y][x])) {
+            if ((y >= 0) && objectsWithAnswer.includes(gameData[y][x])) {
                 yMin = y;
             } else {
                 stop = true;
@@ -75,7 +78,7 @@ export function checkComparisons(gameData, gameInfo) {
         y = yStart;
         while (!stop) {
             y++;
-            if ((y <= maxY) && [242, 243, 245].includes(gameData[y][x])) {
+            if ((y <= maxY) && objectsWithAnswer.includes(gameData[y][x])) {
                 yMax = y;
             } else {
                 stop = true;
@@ -165,6 +168,7 @@ export function checkComparisons(gameData, gameInfo) {
         return Math.abs(a - b) < tolerance;
     }
 
+    error = false;
     for (let i = 0; i < gameInfo.answerBalls.length; i++) {
         const answerBall = gameInfo.answerBalls[i];
 
@@ -175,24 +179,34 @@ export function checkComparisons(gameData, gameInfo) {
         calcHorizontalRange(answerBall.x);
         for (let j = xMin; j <= xMax; j++) {
             x = j;
+
             idx = findElementByCoordinates(x, y, gameInfo.answerBalls);
             if (idx >= 0) {
                 indexList.push(idx);
                 sHorizontal += convert(gameInfo.answerBalls[idx].answer);
-            } else {
-                idx = findElementByCoordinates(x, y, gameInfo.tropicalFish);
-                if (idx >= 0) {
-                    if (!gameInfo.tropicalFish[idx].isDead) {
-                        sHorizontal += gameInfo.tropicalFish[idx].answer;
-                    } else {
-                        sHorizontal += 'INVALID';
-                    }
-                } else {
-                    break;
-                }
+                continue;
             }
+
+            idx = findElementByCoordinates(x, y, gameInfo.tropicalFish);
+            if (idx >= 0) {
+                if (!gameInfo.tropicalFish[idx].isDead) {
+                    sHorizontal += gameInfo.tropicalFish[idx].answer;
+                }
+                continue;
+            }
+
+            idx = findElementByCoordinates(x, y, gameInfo.userObjects);
+            if (idx >= 0) {
+                if (!gameInfo.userObjects[idx].isDead) {
+                    sHorizontal += gameInfo.userObjects[idx].answer;
+                }
+                continue;
+            }
+
+            error = true;
+            break;
         }
-        if (check(sHorizontal)) {
+        if (!error && check(sHorizontal)) {
             for (let j = 0; j < indexList.length; j++) {
                 gameInfo.answerBalls[indexList[j]].delete = true;
             }
@@ -203,24 +217,33 @@ export function checkComparisons(gameData, gameInfo) {
         indexList.length = 0;
         x = answerBall.x;
         calcVerticalRange(answerBall.y);
+        error = false;
         for (let j = yMin; j <= yMax; j++) {
             y = j;
+
             idx = findElementByCoordinates(x, y, gameInfo.answerBalls);
             if (idx >= 0) {
                 indexList.push(idx);
                 sVertical += convert(gameInfo.answerBalls[idx].answer);
-            } else {
-                idx = findElementByCoordinates(x, y, gameInfo.tropicalFish);
-                if (idx >= 0) {
-                    if (!gameInfo.tropicalFish[idx].isDead) {
-                        sVertical += convert(gameInfo.tropicalFish[idx].answer);
-                    } else {
-                        sVertical += 'INVALID';
-                    }
-                } else {
-                    break;
+                continue;
+            }
+
+            idx = findElementByCoordinates(x, y, gameInfo.tropicalFish);
+            if (idx >= 0) {
+                if (!gameInfo.tropicalFish[idx].isDead) {
+                    sVertical += convert(gameInfo.tropicalFish[idx].answer);
                 }
             }
+
+            idx = findElementByCoordinates(x, y, gameInfo.userObjects);
+            if (idx >= 0) {
+                if (!gameInfo.userObjects[idx].isDead) {
+                    sVertical += convert(gameInfo.userObjects[idx].answer);
+                }
+            }
+
+            error = true;
+            break;
         }
         if (check(sVertical)) {
             for (let j = 0; j < indexList.length; j++) {

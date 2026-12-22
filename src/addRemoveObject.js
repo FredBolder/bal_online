@@ -410,7 +410,7 @@ export function addObject(backData, gameData, gameInfo, x, y, objectNumber) {
         }
         case 263: {
             let userObject = { x, y, targetX: 0, targetY: 0, mode: "static", color1: "stone", color2: "stone", color3: "stone", shape: 1, parameters: [50, 50, 50, 50], direction: "up", movable: true, id: 0, 
-                delIfNearSameId: false, delete: false, combustible: false, activeSides: [], gameOverMode: "none", gameTicks: 0, elapsed: 0, canFall: false, canJumpHigh: false, range: 5, group: 1 };
+                delIfNearSameId: false, delete: false, combustible: false, activeSides: [], gameOverMode: "none", gameTicks: 0, elapsed: 0, canFall: false, canJumpHigh: false, elecDie: false, isDead: false, range: 5, answer: "uo", group: 1 };
             gameInfo.userObjects.push(userObject);
             break;
         }

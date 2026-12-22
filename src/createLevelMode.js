@@ -253,6 +253,7 @@ export function copyCell(backData, gameData, gameInfo, x1, y1, x2, y2) {
             const target = gameInfo.userObjects[idx2];
             if ((idx1 >= 0) && (idx2 >= 0)) {
                 setArray(target.activeSides, source.activeSides);
+                target.answer = source.answer;
                 target.canFall = source.canFall;
                 target.canJumpHigh = source.canJumpHigh;
                 target.color1 = source.color1;
@@ -261,10 +262,11 @@ export function copyCell(backData, gameData, gameInfo, x1, y1, x2, y2) {
                 target.combustible = source.combustible;
                 target.delIfNearSameId = source.delIfNearSameId;
                 target.direction = source.direction;
+                target.elecDie = source.elecDie;
                 target.gameOverMode = source.gameOverMode;
                 target.gameTicks = source.gameTicks;
                 target.group = source.group;
-                target.id = source.id;                
+                target.id = source.id;                                
                 target.mode = source.mode;
                 target.movable = source.movable;
                 setArray(target.parameters, source.parameters);

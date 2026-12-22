@@ -36,7 +36,7 @@ export function checkQuestionStones(gameData, gameInfo) {
                     break;
             }
             el = getGameDataValue(gameData, x, y)
-            if ((gameData[questionStone.y][questionStone.x] === 241) && [242, 243, 245].includes(el)) {
+            if ((gameData[questionStone.y][questionStone.x] === 241) && [242, 243, 245, 263].includes(el)) {
                 idx = findElementByCoordinates(x, y, gameInfo.answerBalls);
                 if (idx >= 0) {
                     if (gameInfo.answerBalls[idx].answer === questionStone.answer) {
@@ -49,6 +49,17 @@ export function checkQuestionStones(gameData, gameInfo) {
                     idx = findElementByCoordinates(x, y, gameInfo.tropicalFish);
                     if (idx >= 0) {
                         if (!gameInfo.tropicalFish[idx].isDead && (gameInfo.tropicalFish[idx].answer === questionStone.answer)) {
+                            questionStone.disappeared = true;
+                            gameData[questionStone.y][questionStone.x] = 0;
+                            update = true;
+                        }
+                    }
+                }
+                if (!questionStone.disappeared) {
+                    idx = findElementByCoordinates(x, y, gameInfo.userObjects);
+                    if (idx >= 0) {
+                        const obj = gameInfo.userObjects[idx];
+                        if (!obj.isDead && (obj.answer === questionStone.answer)) {
                             questionStone.disappeared = true;
                             gameData[questionStone.y][questionStone.x] = 0;
                             update = true;

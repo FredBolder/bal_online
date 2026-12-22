@@ -294,6 +294,26 @@ function buildLevelText(backData, gameData, gameInfo, gameVars) {
         lines.push(line);
     }
 
+    if (gameVars.waveDirection !== "right") {
+        line = `$wavedirection: ${gameVars.waveDirection}`;
+        lines.push(line);
+    }
+
+    if (gameVars.waveHeight !== 30) {
+        line = `$waveheight: ${gameVars.waveHeight}`;
+        lines.push(line);
+    }
+
+    if (gameVars.waveLength !== 50) {
+        line = `$wavelength: ${gameVars.waveLength}`;
+        lines.push(line);
+    }
+
+    if (gameVars.waveSpeed !== 50) {
+        line = `$wavespeed: ${gameVars.waveSpeed}`;
+        lines.push(line);
+    }
+
     if (gameVars.whiteBallDisplayOverride !== "none") {
         line = `$whiteballdisplayoverride: ${gameVars.whiteBallDisplayOverride}`;
         lines.push(line);
@@ -877,6 +897,10 @@ function buildLevelText(backData, gameData, gameInfo, gameVars) {
             }
             lines.push(line);
         }
+        if (userObject.answer !== "uo") {
+            line = `$answer: ${coordinates}, ${userObject.answer}`;
+            lines.push(line);
+        }
         if (userObject.canFall) {
             line = `$canfall: ${coordinates}, yes`;
             lines.push(line);
@@ -909,6 +933,10 @@ function buildLevelText(backData, gameData, gameInfo, gameVars) {
             line = `$direction: ${coordinates}, ${userObject.direction}`;
             lines.push(line);
         }        
+        if (userObject.elecDie) {
+            line = `$elecdie: ${coordinates}, yes`;
+            lines.push(line);
+        }
         if (userObject.gameOverMode !== "none") {
             line = `$gameovermode: ${coordinates}, ${userObject.gameOverMode}`;
             lines.push(line);
