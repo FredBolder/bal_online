@@ -128,6 +128,7 @@ const settingsInfo = [
   { name: "$messagecolor", params: 1, xy: false, yesno: -1 },
   { name: "$messageposition", params: 1, xy: false, yesno: -1 },
   { name: "$movable", params: 3, xy: true, yesno: 2 },
+  { name: "$movablebyforce", params: 3, xy: true, yesno: 2 },
   { name: "$movermode", params: 3, xy: true, yesno: -1 },
   { name: "$musicbox", params: 4, xy: true, yesno: -1 },
   { name: "$noteoverride", params: 3, xy: true, yesno: -1 },
@@ -885,6 +886,11 @@ export function checkSettings(data, settings) {
       case "$movable":
         if (validXY && !["Ω", "ω", "Φ", "φ", "њ", "ђ", "й", "Ӿ", 109, 110, 111, 112, 209, 255, 257, 263].includes(data[y][x])) {
           msg += `${settingNr(i)}No detector, flamethrower, force, pusher or user object found at the coordinates ${x}, ${y}.\n`;
+        }
+        break;
+      case "$movablebyforce":
+        if (validXY && !["Ӿ", 263].includes(data[y][x])) {
+          msg += `${settingNr(i)}No user object found at the coordinates ${x}, ${y}.\n`;
         }
         break;
       case "$movermode":
@@ -2302,6 +2308,9 @@ export function loadLevelSettings(backData, gameData, gameInfo, gameVars, levelS
         break;
       case "$movable":
         setProp(gameData, gameInfo, x, y, "movable", valuesLowerCase[2] === "yes", false);
+        break;
+      case "$movablebyforce":
+        setProp(gameData, gameInfo, x, y, "movableByForce", valuesLowerCase[2] === "yes", false);
         break;
       case "$musicbox":
         mode = valuesLowerCase[2];

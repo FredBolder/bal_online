@@ -1,11 +1,38 @@
-import { moveObject } from "./balUtils.js";
+import { findElementByCoordinates, getGameDataValue, moveObject } from "./balUtils.js";
 import {
     hasBottomGlideLeftToRight, hasBottomGlideRightToLeft, hasLeftGlideBottomToTop, hasLeftGlideTopToBottom,
     hasRightGlideBottomToTop, hasRightGlideTopToBottom, hasTopGlideLeftToRight, hasTopGlideRightToLeft
 } from "./triangleStones.js";
 
+export function movableByForceOrEmpty(gameData, gameInfo, x, y) {
+    const gd = getGameDataValue(gameData, x, y);
+    let idx = -1;
 
-export const moveableByForceOrEmpty = [0, 2, 4, 8, 27, 40, 93, 94, 203, 243, 245, 253, 256];
+    switch (gd) {
+        case 0:
+        case 2:
+        case 4:
+        case 8:
+        case 27:
+        case 40:
+        case 93:
+        case 94:
+        case 203:
+        case 243:
+        case 245:
+        case 253:
+        case 256:
+            return true;
+        case 263:
+            idx = findElementByCoordinates(x, y, gameInfo.userObjects);
+            if (idx < 0) {
+                return false;
+            }
+            return gameInfo.userObjects[idx].movableByForce;
+        default:
+            return false;
+    }
+}
 
 export function checkForces(gameData, gameInfo) {
     let elBottom = -1;
@@ -65,7 +92,7 @@ export function checkForces(gameData, gameInfo) {
                                 emptyOrTriangle = -1;
                             }
                         } else {
-                            if (!moveableByForceOrEmpty.includes(element)) {
+                            if (!movableByForceOrEmpty(gameData, gameInfo, force.x, j)) {
                                 possible = false;
                                 emptyOrTriangle = -1;
                             }
@@ -122,7 +149,7 @@ export function checkForces(gameData, gameInfo) {
                                 emptyOrTriangle = -1;
                             }
                         } else {
-                            if (!moveableByForceOrEmpty.includes(element)) {
+                            if (!movableByForceOrEmpty(gameData, gameInfo, j, force.y)) {
                                 possible = false;
                                 emptyOrTriangle = -1;
                             }
@@ -179,7 +206,7 @@ export function checkForces(gameData, gameInfo) {
                                 emptyOrTriangle = -1;
                             }
                         } else {
-                            if (!moveableByForceOrEmpty.includes(element)) {
+                            if (!movableByForceOrEmpty(gameData, gameInfo, j, force.y)) {
                                 possible = false;
                                 emptyOrTriangle = -1;
                             }
@@ -236,7 +263,7 @@ export function checkForces(gameData, gameInfo) {
                                 emptyOrTriangle = -1;
                             }
                         } else {
-                            if (!moveableByForceOrEmpty.includes(element)) {
+                            if (!movableByForceOrEmpty(gameData, gameInfo, force.x, j)) {
                                 possible = false;
                                 emptyOrTriangle = -1;
                             }
@@ -278,8 +305,7 @@ export function hasForceDown(gameData, gameInfo, x, y) {
             found = true;
             if (force.y < y - 1) {
                 for (let j = y - 1; j > force.y; j--) {
-                    const element = gameData[j][x];
-                    if (!moveableByForceOrEmpty.includes(element)) {
+                    if (!movableByForceOrEmpty(gameData, gameInfo, x, j)) {
                         found = false;
                     }
                 }
@@ -302,8 +328,7 @@ export function hasForceLeft(gameData, gameInfo, x, y) {
             found = true;
             if (force.x > x + 1) {
                 for (let j = x + 1; j < force.x; j++) {
-                    const element = gameData[y][j];
-                    if (!moveableByForceOrEmpty.includes(element)) {
+                    if (!movableByForceOrEmpty(gameData, gameInfo, j, y)) {
                         found = false;
                     }
                 }
@@ -326,8 +351,7 @@ export function hasForceRight(gameData, gameInfo, x, y) {
             found = true;
             if (force.x < x - 1) {
                 for (let j = x - 1; j > force.x; j--) {
-                    const element = gameData[y][j];
-                    if (!moveableByForceOrEmpty.includes(element)) {
+                    if (!movableByForceOrEmpty(gameData, gameInfo, j, y)) {
                         found = false;
                     }
                 }
@@ -350,8 +374,7 @@ export function hasForceUp(gameData, gameInfo, x, y) {
             found = true;
             if (force.y > y + 1) {
                 for (let j = y + 1; j < force.y; j++) {
-                    const element = gameData[j][x];
-                    if (!moveableByForceOrEmpty.includes(element)) {
+                    if (!movableByForceOrEmpty(gameData, gameInfo, x, j)) {
                         found = false;
                     }
                 }

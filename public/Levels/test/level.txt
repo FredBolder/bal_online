@@ -1,42 +1,38 @@
-$answer: 2, 8, +
-$answer: 4, 8, =
-$activesides: 1, 8, bottom, left, right, top
-$answer: 1, 8, 2
-$canfall: 1, 8, yes
-$color1: 1, 8, #3F8F68
-$color2: 1, 8, #BFE3A5
-$color3: 1, 8, #1D4938
-$gameovermode: 1, 8, nearactiveside
-$userobjectmode: 1, 8, movetoplayer
-$parameters: 1, 8, 16,9,50,0
-$shape: 1, 8, 11
-$activesides: 3, 8, bottom, left, right, top
-$answer: 3, 8, 1
-$canfall: 3, 8, yes
-$color1: 3, 8, #3478A8
-$color2: 3, 8, #B8DCEC
-$color3: 3, 8, #183B59
-$gameovermode: 3, 8, nearactiveside
-$userobjectmode: 3, 8, movetoplayer
-$parameters: 3, 8, 18,16,50,0
-$shape: 3, 8, 11
-$activesides: 5, 8, bottom, left, right, top
-$answer: 5, 8, 3
-$canfall: 5, 8, yes
-$color1: 5, 8, #C45A45
-$color2: 5, 8, #F2C2A8
-$color3: 5, 8, #642D2A
-$gameovermode: 5, 8, nearactiveside
-$userobjectmode: 5, 8, movetoplayer
-$parameters: 5, 8, 14,5,50,0
-$shape: 5, 8, 11
-1111111111
-13       1
-12       1
-11       1
-1        1
-1        1
-1        1
-1 1 1 1  1
-1ӾҹӾҹӾ1  1
-1111111111
+$activesides: 6, 9, bottom, left, right, top
+$color1: 6, 9, #F8F8FF
+$color2: 6, 9, black
+$gameovermode: 6, 9, nearactiveside
+$userobjectmode: 6, 9, movetoplayer
+$movablebyforce: 6, 9, yes
+$parameters: 6, 9, 10,5,9,9
+$shape: 6, 9, 10
+$activesides: 5, 11, bottom, left, right, top
+$canfall: 5, 11, yes
+$color1: 5, 11, #78B86A
+$color2: 5, 11, #B7D98B
+$color3: 5, 11, #26352D
+$gameovermode: 5, 11, nearactiveside
+$userobjectmode: 5, 11, movetoplayer
+$movablebyforce: 5, 11, yes
+$parameters: 5, 11, 0,0,50,0
+$shape: 5, 11, 11
+11111111111111111111
+1                  1
+1                  1
+1                  1
+1                  1
+1                  1
+1                  1
+1                  1
+1                  1
+1Φ    Ӿ            1
+1                  1
+1Φ   Ӿ             1
+11111111111111111111
+1                  1
+1                  1
+1                  1
+1                  1
+13                 1
+1        2         1
+11111111111111111111

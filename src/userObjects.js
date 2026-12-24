@@ -779,6 +779,7 @@ export function presetUserObject(userObject, preset) {
       userObject.direction = "up";
       userObject.gameOverMode = (preset === "ghost6") ? "none" : "nearactiveside";
       userObject.mode = "movetoplayer";
+      userObject.movableByForce = true;
       userObject.shape = 10;
       const paramList = [[10, 1, 3, 3], [10, 0, 1, 1], [10, 4, 7, 7], [15, 1, 8, 8], [10, 5, 9, 9], [0, 0, 4, 4], [0, 5, 11, 12]];
       let idx = tryParseInt(preset.slice(5), 0) - 1;
@@ -797,6 +798,7 @@ export function presetUserObject(userObject, preset) {
       userObject.direction = "up";
       userObject.gameOverMode = "nearactiveside";
       userObject.mode = "movetoplayer";
+      userObject.movableByForce = true;
       userObject.shape = 11;
       setArray(userObject.parameters, [0, 0, 50, 0]);
       break;
@@ -809,6 +811,7 @@ export function presetUserObject(userObject, preset) {
       userObject.direction = "up";
       userObject.gameOverMode = "nearactiveside";
       userObject.mode = "movetoplayer";
+      userObject.movableByForce = true;
       userObject.shape = 11;
       setArray(userObject.parameters, [0, 2, 50, 0]);
       break;
@@ -821,6 +824,7 @@ export function presetUserObject(userObject, preset) {
       userObject.direction = "up";
       userObject.gameOverMode = "nearactiveside";
       userObject.mode = "movetoplayer";
+      userObject.movableByForce = true;
       userObject.shape = 11;
       setArray(userObject.parameters, [2, 3, 40, 0]);
       break;
@@ -833,6 +837,7 @@ export function presetUserObject(userObject, preset) {
       userObject.direction = "up";
       userObject.gameOverMode = "none";
       userObject.mode = "movetoplayer";
+      userObject.movableByForce = true;
       userObject.shape = 11;
       setArray(userObject.parameters, [1, 1, 40, 0]);
       break;
@@ -845,6 +850,7 @@ export function presetUserObject(userObject, preset) {
       userObject.direction = "up";
       userObject.gameOverMode = "nearactiveside";
       userObject.mode = "movetoplayer";
+      userObject.movableByForce = true;
       userObject.shape = 11;
       setArray(userObject.parameters, [4, 4, 50, 2]);
       break;
@@ -857,6 +863,7 @@ export function presetUserObject(userObject, preset) {
       userObject.direction = "up";
       userObject.gameOverMode = "nearactiveside";
       userObject.mode = "movetoplayer";
+      userObject.movableByForce = true;
       userObject.shape = 11;
       setArray(userObject.parameters, [11, 3, 50, 0]);
       break;
@@ -869,6 +876,7 @@ export function presetUserObject(userObject, preset) {
       userObject.direction = "up";
       userObject.gameOverMode = "nearactiveside";
       userObject.mode = "movetoplayer";
+      userObject.movableByForce = true;
       userObject.shape = 11;
       setArray(userObject.parameters, [0, 2, 50, 37]);
       break;
@@ -881,6 +889,7 @@ export function presetUserObject(userObject, preset) {
       userObject.direction = "up";
       userObject.gameOverMode = "nearactiveside";
       userObject.mode = "movetoplayer";
+      userObject.movableByForce = true;
       userObject.shape = 11;
       setArray(userObject.parameters, [15, 18, 50, 37]);
       break;
@@ -893,6 +902,7 @@ export function presetUserObject(userObject, preset) {
       userObject.direction = "up";
       userObject.gameOverMode = "nearactiveside";
       userObject.mode = "movetoplayer";
+      userObject.movableByForce = true;
       userObject.shape = 11;
       setArray(userObject.parameters, [14, 5, 50, 0]);
       break;
@@ -905,6 +915,7 @@ export function presetUserObject(userObject, preset) {
       userObject.direction = "up";
       userObject.gameOverMode = "nearactiveside";
       userObject.mode = "movetoplayer";
+      userObject.movableByForce = true;
       userObject.shape = 11;
       setArray(userObject.parameters, [16, 9, 50, 0]);
       break;
@@ -917,6 +928,7 @@ export function presetUserObject(userObject, preset) {
       userObject.direction = "up";
       userObject.gameOverMode = "nearactiveside";
       userObject.mode = "movetoplayer";
+      userObject.movableByForce = true;
       userObject.shape = 11;
       setArray(userObject.parameters, [17, 10, 50, 0]);
       break;
@@ -929,6 +941,7 @@ export function presetUserObject(userObject, preset) {
       userObject.direction = "up";
       userObject.gameOverMode = "nearactiveside";
       userObject.mode = "movetoplayer";
+      userObject.movableByForce = true;
       userObject.shape = 11;
       setArray(userObject.parameters, [18, 16, 50, 0]);
       break;
@@ -941,6 +954,7 @@ export function presetUserObject(userObject, preset) {
       userObject.direction = "up";
       userObject.gameOverMode = "nearactiveside";
       userObject.mode = "movetoplayer";
+      userObject.movableByForce = true;
       userObject.shape = 11;
       setArray(userObject.parameters, [19, 11, 50, 0]);
       break;

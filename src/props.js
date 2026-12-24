@@ -188,6 +188,7 @@ export function setProp(gameData, gameInfo, x, y, prop, value, message) {
         case "elecDie":
         case "inverted":
         case "movable":
+        case "movableByForce":
         case "oneCommand":
         case "oneTime":
         case "repeat":
@@ -466,7 +467,7 @@ export function setProp(gameData, gameInfo, x, y, prop, value, message) {
         list = "tropicalFish";
     }
     if (isUserObject && ["activeSides", "answer", "canFall", "canJumpHigh", "color1", "color2", "color3", "combustible", "delIfNearSameId", "direction",
-        "elecDie", "gameOverMode", "gameTicks", "group", "id", "mode", "movable", "range", "targetX", "targetY"].includes(prop)) {
+        "elecDie", "gameOverMode", "gameTicks", "group", "id", "mode", "movable", "movableByForce", "range", "targetX", "targetY"].includes(prop)) {
         list = "userObjects";
     }
 

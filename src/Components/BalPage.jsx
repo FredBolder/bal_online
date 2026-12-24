@@ -124,6 +124,7 @@ let createLevelMessage = "";
 let createLevelTarget = "";
 let createLevelMode = "";
 let createLevelMovable = false;
+let createLevelMovableByForce = false;
 let createLevelObject = -1;
 let createLevelOneCommand = false;
 let createLevelOneTime = false;
@@ -1349,7 +1350,7 @@ function BalPage() {
             // User objects
             switch (globalVars.createLevelUserObjectPageA) {
               case 2:
-                arr1 = [2144, 2303, 2145, 2304, 2307, 2306, 2300, 2301, 2302, 2133, 2312, 0, 0, 0, 2222, 2101];
+                arr1 = [2313, 2144, 2303, 2145, 2304, 2307, 2306, 2300, 2301, 2302, 2133, 2312, 0, 0, 2222, 2101];
                 break;
               default:
                 // page 1
@@ -3204,6 +3205,9 @@ function BalPage() {
               if (createLevelObject === 2208) {
                 msg = setProp(gameData, gameInfo, column, row, "movable", createLevelMovable, oneSelected);
               }
+              if (createLevelObject === 2313) {
+                msg = setProp(gameData, gameInfo, column, row, "movableByForce", createLevelMovableByForce, oneSelected);
+              }
               if (createLevelObject === 2223) {
                 msg = setProp(gameData, gameInfo, column, row, "randomChance", createLevelRandomChance, oneSelected);
               }
@@ -4244,6 +4248,19 @@ function BalPage() {
                 if (newValue === "yes" || newValue === "no") {
                   ok = true;
                   createLevelElecDie = (newValue === "yes");
+                }
+              }
+            }
+            handleCancel();
+            break;
+          case 2313:
+            ok = false;
+            if (row > 0) {
+              newValue = await showSelect("User objects", "Movable by force:", ["yes", "no"], createLevelMovableByForce ? 0 : 1);
+              if (newValue !== null) {
+                if (newValue === "yes" || newValue === "no") {
+                  ok = true;
+                  createLevelMovableByForce = (newValue === "yes");
                 }
               }
             }

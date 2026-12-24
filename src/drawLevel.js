@@ -313,7 +313,7 @@ function drawLevel(
       const fish = {};
 
       const userObject = {
-        x: currentCol, y: currentRow, targetX: 0, targetY: 0, mode: "static", color1: "stone", color2: "stone", color3: "stone", shape: 1, parameters: [50, 50, 50, 50], direction: "up", movable: true, id: 0,
+        x: currentCol, y: currentRow, targetX: 0, targetY: 0, mode: "static", color1: "stone", color2: "stone", color3: "stone", shape: 1, parameters: [50, 50, 50, 50], direction: "up", movable: true, movableByForce: false, id: 0,
         delIfNearSameId: false, delete: false, combustible: false, activeSides: [], gameOverMode: "none", gameTicks: 0, elapsed: 0, canFall: false, canJumpHigh: false, elecDie: false, isDead: false, range: 5, answer: "uo", group: 1
       };
 
@@ -1630,6 +1630,9 @@ function drawLevel(
           break;
         case 2312:
           drawTwoTextLines(context, "elec", "=die");
+          break;
+        case 2313:
+          drawTwoTextLines(context, "force", "move");
           break;
         default:
           drawFilledBox(ctx, xmin, ymin, w1, w2, "#464646");

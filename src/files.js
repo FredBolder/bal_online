@@ -961,6 +961,10 @@ function buildLevelText(backData, gameData, gameInfo, gameVars) {
             line = `$movable: ${coordinates}, no`;
             lines.push(line);
         }
+        if (userObject.movableByForce) {
+            line = `$movablebyforce: ${coordinates}, yes`;
+            lines.push(line);
+        }
         if (JSON.stringify(userObject.parameters) !== JSON.stringify([50, 50, 50, 50])) {
             line = `$parameters: ${coordinates}, ${userObject.parameters}`;
             lines.push(line);

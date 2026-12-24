@@ -269,6 +269,7 @@ export function copyCell(backData, gameData, gameInfo, x1, y1, x2, y2) {
                 target.id = source.id;                                
                 target.mode = source.mode;
                 target.movable = source.movable;
+                target.movableByForce = source.movableByForce;
                 setArray(target.parameters, source.parameters);
                 target.range = source.range;
                 target.shape = source.shape;

@@ -385,7 +385,7 @@ export function getGameInfo(backData, gameData, gameInfo) {
                     break;
                 }
                 case 263: {
-                    let userObject = { x: j, y: i, targetX: 0, targetY: 0, mode: "static", color1: "stone", color2: "stone", color3: "stone", shape: 1, parameters: [50, 50, 50, 50], direction: "up", movable: true, id: 0, 
+                    let userObject = { x: j, y: i, targetX: 0, targetY: 0, mode: "static", color1: "stone", color2: "stone", color3: "stone", shape: 1, parameters: [50, 50, 50, 50], direction: "up", movable: true, movableByForce: false, id: 0, 
                         delIfNearSameId: false, delete: false, combustible: false, activeSides: [], gameOverMode: "none", gameTicks: 0, elapsed: 0, canFall: false, canJumpHigh: false, elecDie: false, isDead: false, range: 5, answer: "uo", group: 1 };
                     gameInfo.userObjects.push(userObject);
                     break;
@@ -1269,7 +1269,7 @@ export function getInfoByCoordinates(backData, gameData, gameInfo, x, y, all) {
                 if (idx >= 0) {                    
                     obj = gameInfo.userObjects[idx];
                     extraInfo = `Target X: ${obj.targetX}, Target Y: ${obj.targetY}, Mode: ${obj.mode}, Color 1: ${obj.color1}, Color 2: ${obj.color2}, Color 3: ${obj.color3}, Shape: ${obj.shape}, `; 
-                    extraInfo += `Parameters: ${obj.parameters}, Direction: ${obj.direction}, Movable: ${obj.movable}, ID:  ${obj.id}, `;
+                    extraInfo += `Parameters: ${obj.parameters}, Direction: ${obj.direction}, Movable: ${obj.movable}, Movable by force: ${obj.movableByForce}, ID:  ${obj.id}, `;
                     extraInfo += `Delete if near to same ID:  ${obj.delIfNearSameId}, Combustible: ${obj.combustible}, Active sides: ${obj.activeSides}, `;
                     extraInfo += `Game over mode: ${obj.gameOverMode}, Game ticks: ${obj.gameTicks}, Elapsed: ${obj.elapsed}, Can fall: ${obj.canFall}, Can jump high: ${obj.canJumpHigh}, `;
                     extraInfo += `Die by electricity: ${obj.elecDie}, Dead: ${obj.isDead}, Range: ${obj.range}, Answer: ${obj.answer}, Group: ${obj.group}`;

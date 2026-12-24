@@ -1,5 +1,5 @@
 import { getGameDataValue, findElementByCoordinates, objectCanFall } from "./balUtils.js";
-import { hasForceDown, hasForceLeft, hasForceRight, hasForceUp, moveableByForceOrEmpty } from "./force.js";
+import { hasForceDown, hasForceLeft, hasForceRight, hasForceUp, movableByForceOrEmpty } from "./force.js";
 
 export function drawSpikeBall(ctx, xc, yc, size, angle = 0) {
     const R = size * 0.5;
@@ -181,54 +181,54 @@ export function hasSpikeBallWeightBelow(gameData, gameInfo, x, y) {
     return false;
 }
 
-function canMoveDown(gameData, x, y) {
+function canMoveDown(gameData, gameInfo, x, y) {
     const maxY = gameData.length - 1;
     for (let i = y + 1; i <= maxY; i++) {
         const obj = gameData[i][x];
         if (obj === 0) {
             return true;
         }
-        if (!moveableByForceOrEmpty.includes(obj)) {
+        if (!movableByForceOrEmpty(gameData, gameInfo, x, i)) {
             return false;
         }
     }
     return false;
 }
 
-function canMoveLeft(gameData, x, y) {
+function canMoveLeft(gameData, gameInfo, x, y) {
     for (let i = x - 1; i >= 0; i--) {
         const obj = gameData[y][i];
         if (obj === 0) {
             return true;
         }
-        if (!moveableByForceOrEmpty.includes(obj)) {
+        if (!movableByForceOrEmpty(gameData, gameInfo, i, y)) {
             return false;
         }
     }
     return false;
 }
 
-function canMoveRight(gameData, x, y) {
+function canMoveRight(gameData, gameInfo, x, y) {
     const maxX = gameData[0].length - 1;
     for (let i = x + 1; i <= maxX; i++) {
         const obj = gameData[y][i];
         if (obj === 0) {
             return true;
         }
-        if (!moveableByForceOrEmpty.includes(obj)) {
+        if (!movableByForceOrEmpty(gameData, gameInfo, i, y)) {
             return false;
         }
     }
     return false;
 }
 
-function canMoveUp(gameData, x, y) {
+function canMoveUp(gameData, gameInfo, x, y) {
     for (let i = y - 1; i >= 0; i--) {
         const obj = gameData[i][x];
         if (obj === 0) {
             return true;
         }
-        if (!moveableByForceOrEmpty.includes(obj)) {
+        if (!movableByForceOrEmpty(gameData, gameInfo, x, i)) {
             return false;
         }
     }
@@ -341,10 +341,10 @@ export function checkSpikeBalls(backData, gameData, gameInfo, gameVars) {
         const spikeAbove = (cellAbove === 256);
         const spikeBelow = (cellBelow === 256);
 
-        const blockedLeft = !canMoveLeft(gameData, x, y);
-        const blockedRight = !canMoveRight(gameData, x, y);
-        const blockedAbove = !canMoveUp(gameData, x, y);
-        const blockedBelow = !canMoveDown(gameData, x, y);
+        const blockedLeft = !canMoveLeft(gameData, gameInfo, x, y);
+        const blockedRight = !canMoveRight(gameData, gameInfo, x, y);
+        const blockedAbove = !canMoveUp(gameData, gameInfo, x, y);
+        const blockedBelow = !canMoveDown(gameData, gameInfo, x, y);
 
         if (!spikeLeft && !spikeRight && !spikeAbove && !spikeBelow) {
             continue;
