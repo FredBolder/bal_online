@@ -1,20 +1,72 @@
-import { hasWeightAbove, hasWeightBelow } from "./balUtils.js";
+import { getGameDataValue, hasWeightAbove, hasWeightBelow } from "./balUtils.js";
 import { hasForceLeft, hasForceRight } from "./force.js";
 
+function isSpike(gameData, x, y, direction) {
+    const gd = getGameDataValue(gameData, x, y);
+
+    if (gd === -1) {
+        return false;
+    }
+
+    let down = false;
+    let left = false;
+    let right = false;
+    let up = false;
+
+    switch (gd) {
+        case 174:
+            up = true;
+            break;
+        case 175:
+            down = true;
+            break;
+        case 176:
+            right = true;
+            break;
+        case 177:
+            left = true;
+            break;
+        default:
+            break;
+    }
+
+    if (direction === "down" && down) {
+        return true;
+    }
+    if (direction === "left" && left) {
+        return true;
+    }
+    if (direction === "right" && right) {
+        return true;
+    }
+    if (direction === "up" && up) {
+        return true;
+    }
+
+    return false;
+}
+
 export function checkSpikes(backData, gameData, gameInfo, gameVars) {
-    let gameOver = false;
     const points = [];
     const xMax = gameData[0].length - 1;
     const yMax = gameData.length - 1;
 
     if (gameInfo.twoBlue) {
-        points.push({ x: gameInfo.blueBall1.x, y: gameInfo.blueBall1.y });
-        points.push({ x: gameInfo.blueBall2.x, y: gameInfo.blueBall2.y });
+        points.push({ x: gameInfo.blueBall1.x, y: gameInfo.blueBall1.y, object: null });
+        points.push({ x: gameInfo.blueBall2.x, y: gameInfo.blueBall2.y, object: null });
     } else {
-        points.push({ x: gameInfo.blueBall.x, y: gameInfo.blueBall.y });
+        points.push({ x: gameInfo.blueBall.x, y: gameInfo.blueBall.y, object: null });
+    }
+
+    for (let i = 0; i < gameInfo.userObjects.length; i++) {
+        const obj = gameInfo.userObjects[i];
+        if (obj.spikeDie) {
+            points.push({ x: obj.x, y: obj.y, object: obj });
+        }
     }
 
     for (let i = 0; i < points.length; i++) {
+        const obj = points[i].object;
         const x = points[i].x;
         const y = points[i].y;
 
@@ -23,37 +75,49 @@ export function checkSpikes(backData, gameData, gameInfo, gameVars) {
         }
 
         if (y < yMax) {
-            if (gameData[y + 1][x] === 174) {
-                // Spike up
+            if (isSpike(gameData, x, y + 1, "up")) {
                 if (hasWeightAbove(backData, gameData, gameInfo, gameVars, x, x, y + 1, false)) {
-                    return true;
+                    if (obj === null) {
+                        return true;
+                    } else {
+                        obj.isDead = true;
+                    }
                 }
             }
         }
         if (y > 0) {
-            if (gameData[y - 1][x] === 175) {
-                // Spike down
+            if (isSpike(gameData, x, y - 1, "down")) {
                 if (hasWeightBelow(backData, gameData, gameInfo, gameVars, x, x, y - 1, false)) {
-                    return true;
+                    if (obj === null) {
+                        return true;
+                    } else {
+                        obj.isDead = true;
+                    }
                 }
             }
         }
         if (x > 0) {
-            if (gameData[y][x - 1] === 176) {
-                // Spike right
+            if (isSpike(gameData, x - 1, y, "right")) {
                 if (hasForceLeft(gameData, gameInfo, x, y)) {
-                    return true;
+                    if (obj === null) {
+                        return true;
+                    } else {
+                        obj.isDead = true;
+                    }
                 }
             }
         }
         if (x < xMax) {
-            if (gameData[y][x + 1] === 177) {
-                // Spike left
+            if (isSpike(gameData, x + 1, y, "left")) {
                 if (hasForceRight(gameData, gameInfo, x, y)) {
-                    return true;
-                }
+                     if (obj === null) {
+                        return true;
+                    } else {
+                        obj.isDead = true;
+                    }
+               }
             }
         }
     }
-    return gameOver;
+    return false;
 }

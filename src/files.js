@@ -977,6 +977,10 @@ function buildLevelText(backData, gameData, gameInfo, gameVars) {
             line = `$shape: ${coordinates}, ${userObject.shape}`;
             lines.push(line);
         }
+        if (userObject.spikeDie) {
+            line = `$spikedie: ${coordinates}, yes`;
+            lines.push(line);
+        }
         if (userObject.targetX !== 0) {
             line = `$targetx: ${coordinates}, ${userObject.targetX}`;
             lines.push(line);

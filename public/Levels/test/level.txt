@@ -1,38 +1,40 @@
-$activesides: 6, 9, bottom, left, right, top
-$color1: 6, 9, #F8F8FF
-$color2: 6, 9, black
-$gameovermode: 6, 9, nearactiveside
-$userobjectmode: 6, 9, movetoplayer
-$movablebyforce: 6, 9, yes
-$parameters: 6, 9, 10,5,9,9
-$shape: 6, 9, 10
-$activesides: 5, 11, bottom, left, right, top
-$canfall: 5, 11, yes
-$color1: 5, 11, #78B86A
-$color2: 5, 11, #B7D98B
-$color3: 5, 11, #26352D
-$gameovermode: 5, 11, nearactiveside
-$userobjectmode: 5, 11, movetoplayer
-$movablebyforce: 5, 11, yes
-$parameters: 5, 11, 0,0,50,0
-$shape: 5, 11, 11
-11111111111111111111
-1                  1
-1                  1
-1                  1
-1                  1
-1                  1
-1                  1
-1                  1
-1                  1
-1Φ    Ӿ            1
-1                  1
-1Φ   Ӿ             1
-11111111111111111111
-1                  1
-1                  1
-1                  1
-1                  1
-13                 1
-1        2         1
-11111111111111111111
+$activesides: 20, 18, bottom, left, right, top
+$canfall: 20, 18, yes
+$color1: 20, 18, #9363B5
+$color2: 20, 18, #D5B4E8
+$color3: 20, 18, #392047
+$userobjectmode: 20, 18, movetoplayer
+$movablebyforce: 20, 18, yes
+$parameters: 20, 18, 1,1,40,0
+$shape: 20, 18, 11
+$activesides: 22, 18, bottom, left, right, top
+$canfall: 22, 18, yes
+$color1: 22, 18, #D0B936
+$color2: 22, 18, #F0E39B
+$color3: 22, 18, #75601C
+$gameovermode: 22, 18, nearactiveside
+$userobjectmode: 22, 18, movetoplayer
+$movablebyforce: 22, 18, yes
+$parameters: 22, 18, 18,16,50,0
+$shape: 22, 18, 11
+$spikedie: 22, 18, yes
+11111111111111111111111111111111
+1                              1
+1                              1
+1                              1
+1                              1
+1                              1
+1                              1
+1                              1
+1                              1
+1                              1
+1                              1
+1                              1
+1                              1
+1                              1
+1                   Ѓ Ѓ        1
+1                   B B        1
+1                              1
+13                             1
+1     2b            Ӿ Ӿ        1
+11111111111111111111111111111111

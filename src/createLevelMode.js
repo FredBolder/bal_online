@@ -273,6 +273,7 @@ export function copyCell(backData, gameData, gameInfo, x1, y1, x2, y2) {
                 setArray(target.parameters, source.parameters);
                 target.range = source.range;
                 target.shape = source.shape;
+                target.spikeDie = source.apikeDie;
                 target.targetX = source.targetX;
                 target.targetY = source.targetY;
             }

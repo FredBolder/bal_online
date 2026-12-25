@@ -158,6 +158,7 @@ const settingsInfo = [
   { name: "$shape", params: 3, xy: true, yesno: -1 },
   { name: "$sound", params: 2, xy: false, yesno: 1 },
   { name: "$spikeballlookslikestone", params: 1, xy: false, yesno: 0 },
+  { name: "$spikedie", params: 3, xy: true, yesno: 2 },
   { name: "$startlevelmessage", params: -1, xy: false, yesno: -1 },
   { name: "$stepspermeasure", params: 3, xy: true, yesno: -1 },
   { name: "$sticky", params: 3, xy: true, yesno: 2 },
@@ -1118,6 +1119,11 @@ export function checkSettings(data, settings) {
         }
         break;
       case "spikeballlookslikestone":
+        break;
+      case "$spikedie":
+        if (validXY && !["Ӿ", 263].includes(data[y][x])) {
+          msg += `${settingNr(i)}No user object found at the coordinates ${x}, ${y}.\n`;
+        }
         break;
       case "$stepspermeasure":
         switch (data[y][x]) {
@@ -2486,6 +2492,9 @@ export function loadLevelSettings(backData, gameData, gameInfo, gameVars, levelS
         break;
       case "$spikeballlookslikestone":
         gameInfo.spikeBallLooksLikeStone = valuesLowerCase[0] === "yes";
+        break;
+      case "$spikedie":
+        setProp(gameData, gameInfo, x, y, "spikeDie", valuesLowerCase[2] === "yes", false);
         break;
       case "$startlevelmessage":
         gameVars.startlevelmessage = value;
