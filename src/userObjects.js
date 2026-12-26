@@ -137,6 +137,34 @@ export function changeUserObjectPalette(obj, decrease) {
     { color1: "#7869A6", color2: "#D2C6E8", color3: "#3A3159" },
     { color1: "#7C9B9E", color2: "#D1E2DD", color3: "#344B50" },
     { color1: "#B78B32", color2: "#F2DEA0", color3: "#584016" },
+
+    // Green, teal and warm contrasts
+    { color1: "#3F8F68", color2: "#E6A6A1", color3: "#1D4938" },
+    { color1: "#3C9C9A", color2: "#DDA3C1", color3: "#1E5051" },
+    { color1: "#7C8F3D", color2: "#C8A1D4", color3: "#3A4523" },
+    { color1: "#4D8A85", color2: "#E5B68F", color3: "#254744" },
+    { color1: "#6E9852", color2: "#D99BA7", color3: "#344B2B" },
+
+    // Blue and orange contrasts
+    { color1: "#3478A8", color2: "#E8B56B", color3: "#183B59" },
+    { color1: "#5674B9", color2: "#E6A28E", color3: "#26385E" },
+    { color1: "#2F7F9B", color2: "#E6C16B", color3: "#164353" },
+    { color1: "#6D7FBD", color2: "#D6A28C", color3: "#30395F" },
+    { color1: "#4C6F91", color2: "#D9A76F", color3: "#263C52" },
+
+    // Purple and yellow contrasts
+    { color1: "#8B6BB1", color2: "#D8B86C", color3: "#44305C" },
+    { color1: "#AE83C1", color2: "#A9CFB0", color3: "#50395D" },
+    { color1: "#7869A6", color2: "#D9A5B5", color3: "#3A3159" },
+    { color1: "#B05E9A", color2: "#A5C9B0", color3: "#512B4D" },
+    { color1: "#A84F78", color2: "#B1CBA0", color3: "#57283F" },
+
+    // Red, orange and turquoise contrasts
+    { color1: "#C45A45", color2: "#8FC9C0", color3: "#642D2A" },
+    { color1: "#B04B3E", color2: "#A8C6DC", color3: "#5B2524" },
+    { color1: "#D07832", color2: "#7CAFC0", color3: "#66371F" },
+    { color1: "#BB6A3C", color2: "#86B6A9", color3: "#62351F" },
+    { color1: "#C06C86", color2: "#9BB8D1", color3: "#653344" },
   ];
 
   const sheetMusicPalettes = [
@@ -838,7 +866,7 @@ export function presetUserObject(userObject, preset) {
       userObject.color1 = "#A6B83F";
       userObject.color2 = "#DDE68B";
       userObject.color3 = "#39451C";
-      setArray(userObject.parameters, [2, 3, 40, 0]);
+      setArray(userObject.parameters, [2, 19, 40, 0]);
       break;
     case "monster4":
       userObject.color1 = "#9363B5";

@@ -1,40 +1,18 @@
-$activesides: 20, 18, bottom, left, right, top
-$canfall: 20, 18, yes
-$color1: 20, 18, #9363B5
-$color2: 20, 18, #D5B4E8
-$color3: 20, 18, #392047
-$userobjectmode: 20, 18, movetoplayer
-$movablebyforce: 20, 18, yes
-$parameters: 20, 18, 1,1,40,0
-$shape: 20, 18, 11
-$activesides: 22, 18, bottom, left, right, top
-$canfall: 22, 18, yes
-$color1: 22, 18, #D0B936
-$color2: 22, 18, #F0E39B
-$color3: 22, 18, #75601C
-$gameovermode: 22, 18, nearactiveside
-$userobjectmode: 22, 18, movetoplayer
-$movablebyforce: 22, 18, yes
-$parameters: 22, 18, 18,16,50,0
-$shape: 22, 18, 11
-$spikedie: 22, 18, yes
-11111111111111111111111111111111
-1                              1
-1                              1
-1                              1
-1                              1
-1                              1
-1                              1
-1                              1
-1                              1
-1                              1
-1                              1
-1                              1
-1                              1
-1                              1
-1                   Ѓ Ѓ        1
-1                   B B        1
-1                              1
-13                             1
-1     2b            Ӿ Ӿ        1
-11111111111111111111111111111111
+$activesides: 2, 3, bottom, left, right, top
+$canfall: 2, 3, yes
+$color1: 2, 3, #78B86A
+$color2: 2, 3, #B7D98B
+$color3: 2, 3, #26352D
+$combustible: 2, 3, yes
+$elecdie: 2, 3, yes
+$gameovermode: 2, 3, nearactiveside
+$userobjectmode: 2, 3, movetoplayer
+$movablebyforce: 2, 3, yes
+$parameters: 2, 3, 0,19,50,0
+$shape: 2, 3, 11
+$spikedie: 2, 3, yes
+00000
+0   0
+3   0
+2 Ӿ 0
+11111

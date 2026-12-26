@@ -1645,21 +1645,301 @@ function drawMouth08(ctx, size, cx, top, outlineColor, offsetY, bigTeeth = false
     drawUpperTooth(-0.108, 0.034, 0.045);
     drawUpperTooth(-0.065, 0.036, 0.055, -0.002);
     drawUpperTooth(-0.022, 0.035, 0.049);
-    drawUpperTooth( 0.023, 0.035, 0.053, 0.002);
-    drawUpperTooth( 0.070, 0.036, 0.050);
-    drawUpperTooth( 0.108, 0.034, 0.043);
+    drawUpperTooth(0.023, 0.035, 0.053, 0.002);
+    drawUpperTooth(0.070, 0.036, 0.050);
+    drawUpperTooth(0.108, 0.034, 0.043);
 
     // Lower teeth
     drawLowerTooth(-0.090, 0.028, 0.035);
     drawLowerTooth(-0.045, 0.032, 0.047, -0.001);
-    drawLowerTooth( 0.000, 0.034, 0.050);
-    drawLowerTooth( 0.045, 0.032, 0.047, 0.001);
-    drawLowerTooth( 0.090, 0.028, 0.035);
+    drawLowerTooth(0.000, 0.034, 0.050);
+    drawLowerTooth(0.045, 0.032, 0.047, 0.001);
+    drawLowerTooth(0.090, 0.028, 0.035);
 
-    // Mouth outline (draw last)
+    // Mouth outline
     ctx.strokeStyle = outlineColor;
     ctx.lineWidth = size * 0.014;
     ctx.stroke(mouthPath);
+}
+
+function drawMouth09(ctx, size, cx, top, outlineColor, offsetY) {
+    // Tooth dimensions
+    const toothLength = size * 0.095;
+    const toothWidth = size * 0.035;
+    const toothOffset = size * 0.08;
+
+    // Mouth
+    const mouthPath = new Path2D();
+
+    mouthPath.moveTo(
+        cx - size * 0.135,
+        top + size * 0.425 + offsetY
+    );
+    mouthPath.quadraticCurveTo(
+        cx,
+        top + size * 0.385 + offsetY,
+        cx + size * 0.135,
+        top + size * 0.425 + offsetY
+    );
+    mouthPath.bezierCurveTo(
+        cx + size * 0.145,
+        top + size * 0.465 + offsetY,
+        cx + size * 0.115,
+        top + size * 0.505 + offsetY,
+        cx + size * 0.045,
+        top + size * 0.510 + offsetY
+    );
+    mouthPath.quadraticCurveTo(
+        cx,
+        top + size * 0.520 + offsetY,
+        cx - size * 0.045,
+        top + size * 0.510 + offsetY
+    );
+    mouthPath.bezierCurveTo(
+        cx - size * 0.115,
+        top + size * 0.505 + offsetY,
+        cx - size * 0.145,
+        top + size * 0.465 + offsetY,
+        cx - size * 0.135,
+        top + size * 0.425 + offsetY
+    );
+    mouthPath.closePath();
+
+    ctx.fillStyle = '#251313';
+    ctx.fill(mouthPath);
+
+    // Lower and side mouth outline
+    const lowerOutlinePath = new Path2D();
+
+    lowerOutlinePath.moveTo(
+        cx + size * 0.135,
+        top + size * 0.425 + offsetY
+    );
+
+    lowerOutlinePath.bezierCurveTo(
+        cx + size * 0.145,
+        top + size * 0.465 + offsetY,
+        cx + size * 0.115,
+        top + size * 0.505 + offsetY,
+        cx + size * 0.045,
+        top + size * 0.510 + offsetY
+    );
+
+    lowerOutlinePath.quadraticCurveTo(
+        cx,
+        top + size * 0.520 + offsetY,
+        cx - size * 0.045,
+        top + size * 0.510 + offsetY
+    );
+
+    lowerOutlinePath.bezierCurveTo(
+        cx - size * 0.115,
+        top + size * 0.505 + offsetY,
+        cx - size * 0.145,
+        top + size * 0.465 + offsetY,
+        cx - size * 0.135,
+        top + size * 0.425 + offsetY
+    );
+
+    ctx.save();
+
+    ctx.strokeStyle = outlineColor;
+    ctx.lineWidth = size * 0.014;
+    ctx.lineJoin = 'round';
+    ctx.lineCap = 'round';
+    ctx.stroke(lowerOutlinePath);
+
+    ctx.restore();
+
+    // Upper mouth contour
+    // Exact height of the original quadratic curve
+    function upperMouthY(x) {
+        const normalizedX = x / (size * 0.135);
+
+        return top + size * (
+            0.405 + 0.020 * normalizedX * normalizedX
+        ) + offsetY;
+    }
+
+    // Snake fangs
+    function drawFang(side) {
+        const halfWidth = toothWidth * 0.5;
+        const centerX = side * toothOffset;
+
+        // Inner and outer edges of the fang
+        const innerX = centerX - side * halfWidth;
+        const outerX = centerX + side * halfWidth;
+
+        // Follow the exact upper mouth contour
+        const innerY = upperMouthY(innerX);
+        const outerY = upperMouthY(outerX);
+        const centerY = upperMouthY(centerX);
+
+        // Control point for the exact quadratic curve segment
+        const controlY =
+            2 * centerY - (innerY + outerY) * 0.5;
+
+        // Slightly inward-pointing tip
+        const tipX = centerX - side * toothWidth * 0.12;
+        const tipY = centerY + toothLength;
+
+        const fangPath = new Path2D();
+
+        // Start at inner edge
+        fangPath.moveTo(
+            cx + innerX,
+            innerY
+        );
+
+        // Upper edge follows the mouth contour exactly
+        fangPath.quadraticCurveTo(
+            cx + centerX,
+            controlY,
+            cx + outerX,
+            outerY
+        );
+
+        // Outer side of fang
+        fangPath.bezierCurveTo(
+            cx + outerX + side * toothWidth * 0.12,
+            centerY + toothLength * 0.28,
+
+            cx + tipX + side * toothWidth * 0.30,
+            centerY + toothLength * 0.78,
+
+            cx + tipX,
+            tipY
+        );
+
+        // Inner side of fang
+        fangPath.bezierCurveTo(
+            cx + tipX - side * toothWidth * 0.28,
+            centerY + toothLength * 0.78,
+
+            cx + innerX - side * toothWidth * 0.10,
+            centerY + toothLength * 0.28,
+
+            cx + innerX,
+            innerY
+        );
+
+        fangPath.closePath();
+
+        ctx.fillStyle = '#E8D6B2';
+        ctx.fill(fangPath);
+
+        ctx.strokeStyle = '#59402E';
+        ctx.lineWidth = size * 0.006;
+        ctx.lineJoin = 'round';
+        ctx.stroke(fangPath);
+    }
+
+    // Left and right fangs
+    drawFang(-1);
+    drawFang(1);
+
+    // Upper mouth outline (draw over fangs)
+    const upperOutlinePath = new Path2D();
+
+    upperOutlinePath.moveTo(
+        cx - size * 0.135,
+        top + size * 0.425 + offsetY
+    );
+
+    upperOutlinePath.quadraticCurveTo(
+        cx,
+        top + size * 0.385 + offsetY,
+        cx + size * 0.135,
+        top + size * 0.425 + offsetY
+    );
+
+    ctx.save();
+
+    ctx.strokeStyle = outlineColor;
+    ctx.lineWidth = size * 0.014;
+    ctx.lineCap = 'round';
+    ctx.stroke(upperOutlinePath);
+
+    ctx.restore();
+
+    // Forked tongue
+    const tonguePath = new Path2D();
+
+    tonguePath.moveTo(
+        cx - size * 0.014,
+        top + size * 0.445 + offsetY
+    );
+
+    tonguePath.bezierCurveTo(
+        cx - size * 0.017,
+        top + size * 0.510 + offsetY,
+        cx - size * 0.025,
+        top + size * 0.570 + offsetY,
+        cx - size * 0.028,
+        top + size * 0.635 + offsetY
+    );
+
+    // Left fork
+    tonguePath.quadraticCurveTo(
+        cx - size * 0.017,
+        top + size * 0.620 + offsetY,
+        cx - size * 0.008,
+        top + size * 0.605 + offsetY
+    );
+
+    // Right fork
+    tonguePath.quadraticCurveTo(
+        cx,
+        top + size * 0.620 + offsetY,
+        cx + size * 0.008,
+        top + size * 0.605 + offsetY
+    );
+
+    tonguePath.quadraticCurveTo(
+        cx + size * 0.017,
+        top + size * 0.620 + offsetY,
+        cx + size * 0.028,
+        top + size * 0.635 + offsetY
+    );
+
+    tonguePath.bezierCurveTo(
+        cx + size * 0.025,
+        top + size * 0.570 + offsetY,
+        cx + size * 0.017,
+        top + size * 0.510 + offsetY,
+        cx + size * 0.014,
+        top + size * 0.445 + offsetY
+    );
+
+    tonguePath.closePath();
+
+    ctx.fillStyle = '#D94B62';
+    ctx.fill(tonguePath);
+
+    ctx.strokeStyle = '#792D40';
+    ctx.lineWidth = size * 0.006;
+    ctx.lineJoin = 'round';
+    ctx.stroke(tonguePath);
+
+    // Tongue split
+    ctx.save();
+
+    ctx.beginPath();
+    ctx.moveTo(
+        cx,
+        top + size * 0.535 + offsetY
+    );
+    ctx.lineTo(
+        cx,
+        top + size * 0.603 + offsetY
+    );
+
+    ctx.strokeStyle = '#922F49';
+    ctx.lineWidth = size * 0.004;
+    ctx.lineCap = 'round';
+    ctx.stroke();
+
+    ctx.restore();
 }
 
 export function drawMonster(ctx, xmin, ymin, xmax, ymax, parameters, color1, color2, color3) {
@@ -2115,6 +2395,9 @@ export function drawMonster(ctx, xmin, ymin, xmax, ymax, parameters, color1, col
             break;
         case 18:
             drawMouth08(ctx, size, cx, top, outline, mouthOffsetY, true);
+            break;
+        case 19:
+            drawMouth09(ctx, size, cx, top, outline, mouthOffsetY)
             break;
         default:
             drawMouth01(ctx, size, cx, top, 1, mouthOffsetY);
