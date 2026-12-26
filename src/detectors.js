@@ -1043,6 +1043,9 @@ function nameToObjectNumber(objName) {
         case "naturalstones1":
         case "spanishbond":
         case "spike1":
+        case "spike2":
+        case "spike3":
+        case "spike4":
         case "squaretile":
         case "stackbond":
         case "stretcherbond1":    

@@ -285,10 +285,7 @@ export function checkSpikeBalls(backData, gameData, gameInfo, gameVars) {
             case 263: {
                 idx = findElementByCoordinates(x, y, gameInfo.userObjects);
                 if (idx >= 0) {
-                    const obj = gameInfo.userObjects[idx];
-                    if (obj.spikeDie) {
-                        obj.isDead = true;
-                    }
+                    gameInfo.userObjects[idx].isDead = true;
                 }
                 break;
             }
@@ -329,7 +326,9 @@ export function checkSpikeBalls(backData, gameData, gameInfo, gameVars) {
     }
     for (let i = 0; i < gameInfo.userObjects.length; i++) {
         const userObject = gameInfo.userObjects[i];
-        points.push({ x: userObject.x, y: userObject.y });
+        if (!userObject.isDead && userObject.spikeDie) {
+            points.push({ x: userObject.x, y: userObject.y });
+        }
     }
 
     for (let i = 0; i < points.length; i++) {

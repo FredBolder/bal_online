@@ -1,7 +1,8 @@
-import { getGameDataValue, hasWeightAbove, hasWeightBelow } from "./balUtils.js";
+import { findElementByCoordinates, getGameDataValue, hasWeightAbove, hasWeightBelow } from "./balUtils.js";
 import { hasForceLeft, hasForceRight } from "./force.js";
 
-function isSpike(gameData, x, y, direction) {
+function isSpike(gameData, gameInfo, x, y, direction, obj) {
+    let idx = -1;
     const gd = getGameDataValue(gameData, x, y);
 
     if (gd === -1) {
@@ -26,6 +27,40 @@ function isSpike(gameData, x, y, direction) {
         case 177:
             left = true;
             break;
+        case 263: {
+            if (obj === null) {
+                // Ignore blue ball, because gameOverMode is used for it
+                return;
+            }
+
+            idx = findElementByCoordinates(x, y, gameInfo.userObjects);
+            if (idx < 0) {
+                return false;
+            }
+
+            const userObject = gameInfo.userObjects[idx];
+            if (userObject.shape !== 9) {
+                return false;
+            }
+            
+            switch (userObject.direction) {
+                case "up":
+                    up = true;
+                    break;
+                case "down":
+                    down = true;
+                    break;
+                case "right":
+                    right = true;
+                    break;
+                case "left":
+                    left = true;
+                    break;
+                default:
+                    break;
+            }
+            break;
+        }
         default:
             break;
     }
@@ -75,7 +110,7 @@ export function checkSpikes(backData, gameData, gameInfo, gameVars) {
         }
 
         if (y < yMax) {
-            if (isSpike(gameData, x, y + 1, "up")) {
+            if (isSpike(gameData, gameInfo, x, y + 1, "up", obj)) {
                 if (hasWeightAbove(backData, gameData, gameInfo, gameVars, x, x, y + 1, false)) {
                     if (obj === null) {
                         return true;
@@ -86,7 +121,7 @@ export function checkSpikes(backData, gameData, gameInfo, gameVars) {
             }
         }
         if (y > 0) {
-            if (isSpike(gameData, x, y - 1, "down")) {
+            if (isSpike(gameData, gameInfo, x, y - 1, "down", obj)) {
                 if (hasWeightBelow(backData, gameData, gameInfo, gameVars, x, x, y - 1, false)) {
                     if (obj === null) {
                         return true;
@@ -97,7 +132,7 @@ export function checkSpikes(backData, gameData, gameInfo, gameVars) {
             }
         }
         if (x > 0) {
-            if (isSpike(gameData, x - 1, y, "right")) {
+            if (isSpike(gameData, gameInfo, x - 1, y, "right", obj)) {
                 if (hasForceLeft(gameData, gameInfo, x, y)) {
                     if (obj === null) {
                         return true;
@@ -108,14 +143,14 @@ export function checkSpikes(backData, gameData, gameInfo, gameVars) {
             }
         }
         if (x < xMax) {
-            if (isSpike(gameData, x + 1, y, "left")) {
+            if (isSpike(gameData, gameInfo, x + 1, y, "left", obj)) {
                 if (hasForceRight(gameData, gameInfo, x, y)) {
-                     if (obj === null) {
+                    if (obj === null) {
                         return true;
                     } else {
                         obj.isDead = true;
                     }
-               }
+                }
             }
         }
     }

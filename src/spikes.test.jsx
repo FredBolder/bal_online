@@ -180,6 +180,48 @@ describe("Spikes", () => {
         expect(info).toBe(true);
     });
 
+    it("checkSpikes J", () => {
+        const gameInfo = {
+            ...defaultGameInfo,
+            blueBall: { x: 1, y: 4 },
+            userObjects: [
+                // Monster
+                {
+                    x: 3, y: 3, targetX: 0, targetY: 0, mode: "movetoplayer", color1: "#78B86A", color2: "#B7D98B", color3: "#26352D", shape: 11,
+                    parameters: [0, 0, 50, 0], direction: "up", movable: true, movableByForce: true, id: 0,
+                    delIfNearSameId: false, delete: false, combustible: true, activeSides: ["bottom", "left", "right", "top"], gameOverMode: "nearactiveside", gameTicks: 0,
+                    elapsed: 0, canFall: true, canJumpHigh: false, elecDie: true, spikeDie: true, isDead: false, range: 5, answer: "uo",
+                    group: 1
+                },
+            ],
+        };
+        const input = [
+            [1, 1, 1, 1, 1, 1, 1, 1],
+            [1, 1, 0, 0, 0, 0, 0, 1],
+            [1, 1, 0, 0, 0, 0, 0, 1],
+            [1, 3, 0, 263, 0, 0, 0, 1],
+            [1, 2, 0, 174, 0, 0, 0, 1],
+            [1, 1, 1, 1, 1, 1, 1, 1],
+        ];
+        let info = checkSpikes(inputBack01, input, gameInfo, defaultGameVars);
+        expect(info).toBe(false);
+        expect(gameInfo.userObjects).toEqual([
+            {
+                x: 3, y: 3, targetX: 0, targetY: 0, mode: "movetoplayer", color1: "#78B86A", color2: "#B7D98B", color3: "#26352D", shape: 11,
+                parameters: [0, 0, 50, 0], direction: "up", movable: true, movableByForce: true, id: 0,
+                delIfNearSameId: false, delete: false, combustible: true, activeSides: ["bottom", "left", "right", "top"], gameOverMode: "nearactiveside", gameTicks: 0,
+                elapsed: 0, canFall: true, canJumpHigh: false, elecDie: true, spikeDie: true, isDead: true, range: 5, answer: "uo",
+                group: 1
+            },
+        ]);
+
+        gameInfo.userObjects[0].spikeDie = false;
+        gameInfo.userObjects[0].isDead = false;
+        info = checkSpikes(inputBack01, input, gameInfo, defaultGameVars);
+        expect(info).toBe(false);
+        expect(gameInfo.userObjects[0].isDead).toBe(false);
+    });
+
     // GRAVITY UP
 
     const inputBack02 = zeroArray(6, 8);

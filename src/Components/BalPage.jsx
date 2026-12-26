@@ -1363,10 +1363,10 @@ function BalPage() {
                 arr2 = [2241, 2242, 2243, 2244, 2245, 2252, 2253, 2254, 2246, 2247, 2248, 2249, 2250, 2251, 2100, 2101];
                 break;
               case 3:
-                arr2 = [2255, 2256, 2257, 2258, 2259, 2260, 2261, 2262, 2270, 2271, 2272, 2273, 2274, 2275, 2100, 2101];
+                arr2 = [2255, 2297, 2298, 2299, 2256, 2257, 2258, 2259, 2260, 2261, 2262, 2270, 2271, 2272, 2273, 2274];
                 break;
               case 4:
-                arr2 = [2276, 2277, 2278, 2279, 2280, 2281, 2282, 0, 0, 0, 0, 0, 0, 0, 2100, 2101];
+                arr2 = [2275, 2100, 2101, 2276, 2277, 2278, 2279, 2280, 2281, 2282, 0, 0, 0, 0, 2100, 2101];
                 break;
               default:
                 // page 1
@@ -3743,7 +3743,7 @@ function BalPage() {
                   }
                 }
 
-                if (createLevelObject >= 2227 && createLevelObject <= 2282) {
+                if (createLevelObject >= 2227 && createLevelObject <= 2299) {
                   deleteIfLava(backData, gameInfo, column, row);
                   deleteIfSeaAnemone(backData, gameInfo, column, row);
                   deleteIfPurpleTeleport(backData, gameInfo, column, row);
@@ -3900,6 +3900,15 @@ function BalPage() {
                       break;
                     case 2282:
                       presetUserObject(obj, "monster13");
+                      break;
+                    case 2297:
+                      presetUserObject(obj, "spike2");
+                      break;
+                    case 2298:
+                      presetUserObject(obj, "spike3");
+                      break;
+                    case 2299:
+                      presetUserObject(obj, "spike4");
                       break;
                     default:
                       break;

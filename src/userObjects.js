@@ -415,7 +415,7 @@ export function moveUserObject(gameData, gameInfo, gameVars) {
     if (userObject.isDead) {
       continue;
     }
-    
+
     if (mode !== "movetoplayer" && mode !== "movetotarget") {
       continue;
     }
@@ -557,9 +557,35 @@ export function moveUserObject(gameData, gameInfo, gameVars) {
   return update;
 }
 
+function commonSettings(userObject, preset) {
+  if (preset.startsWith("monster")) {
+    setArray(userObject.activeSides, ["bottom", "left", "right", "top"]);
+    userObject.canFall = true;
+    userObject.combustible = true;
+    userObject.direction = "up";
+    userObject.elecDie = true;
+    userObject.gameOverMode = "nearactiveside";
+    userObject.mode = "movetoplayer";
+    userObject.movableByForce = true;
+    userObject.shape = 11;
+    userObject.spikeDie = true;
+    return;
+  }
+  if (preset.startsWith("spike")) {
+    userObject.color1 = "#464646";
+    userObject.color2 = "#000000";
+    userObject.gameOverMode = "forceonactiveside";
+    setArray(userObject.parameters, [70, 0, 0, 0]);
+    userObject.shape = 9;
+    return;
+  }
+}
+
 export function presetUserObject(userObject, preset) {
   userObject.color3 = "stone";
   userObject.canFall = false;
+  commonSettings(userObject, preset);
+
   switch (preset) {
     case "stretcherbond1":
       userObject.color1 = "#A64B35";
@@ -759,12 +785,19 @@ export function presetUserObject(userObject, preset) {
       break;
     case "spike1":
       setArray(userObject.activeSides, ["top"]);
-      userObject.color1 = "#464646";
-      userObject.color2 = "#000000";
       userObject.direction = "up";
-      userObject.gameOverMode = "forceonactiveside";
-      setArray(userObject.parameters, [70, 0, 0, 0]);
-      userObject.shape = 9;
+      break;
+    case "spike2":
+      setArray(userObject.activeSides, ["bottom"]);
+      userObject.direction = "down";
+      break;
+    case "spike3":
+      setArray(userObject.activeSides, ["right"]);
+      userObject.direction = "right";
+      break;
+    case "spike4":
+      setArray(userObject.activeSides, ["left"]);
+      userObject.direction = "left";
       break;
     case "ghost1":
     case "ghost2":
@@ -790,172 +823,82 @@ export function presetUserObject(userObject, preset) {
       break;
     }
     case "monster1":
-      setArray(userObject.activeSides, ["bottom", "left", "right", "top"]);
-      userObject.canFall = true;
       userObject.color1 = "#78B86A";
       userObject.color2 = "#B7D98B";
       userObject.color3 = "#26352D";
-      userObject.direction = "up";
-      userObject.gameOverMode = "nearactiveside";
-      userObject.mode = "movetoplayer";
-      userObject.movableByForce = true;
-      userObject.shape = 11;
       setArray(userObject.parameters, [0, 0, 50, 0]);
       break;
     case "monster2":
-      setArray(userObject.activeSides, ["bottom", "left", "right", "top"]);
-      userObject.canFall = true;
       userObject.color1 = "#438FC2";
       userObject.color2 = "#A9D9E8";
       userObject.color3 = "#173B5A";
-      userObject.direction = "up";
-      userObject.gameOverMode = "nearactiveside";
-      userObject.mode = "movetoplayer";
-      userObject.movableByForce = true;
-      userObject.shape = 11;
       setArray(userObject.parameters, [0, 2, 50, 0]);
       break;
     case "monster3":
-      setArray(userObject.activeSides, ["bottom", "left", "right", "top"]);
-      userObject.canFall = true;
       userObject.color1 = "#A6B83F";
       userObject.color2 = "#DDE68B";
       userObject.color3 = "#39451C";
-      userObject.direction = "up";
-      userObject.gameOverMode = "nearactiveside";
-      userObject.mode = "movetoplayer";
-      userObject.movableByForce = true;
-      userObject.shape = 11;
       setArray(userObject.parameters, [2, 3, 40, 0]);
       break;
     case "monster4":
-      setArray(userObject.activeSides, ["bottom", "left", "right", "top"]);
-      userObject.canFall = true;
       userObject.color1 = "#9363B5";
       userObject.color2 = "#D5B4E8";
       userObject.color3 = "#392047";
-      userObject.direction = "up";
       userObject.gameOverMode = "none";
-      userObject.mode = "movetoplayer";
-      userObject.movableByForce = true;
-      userObject.shape = 11;
       setArray(userObject.parameters, [1, 1, 40, 0]);
       break;
     case "monster5":
-      setArray(userObject.activeSides, ["bottom", "left", "right", "top"]);
-      userObject.canFall = true;
       userObject.color1 = "#718F55";
       userObject.color2 = "#B6C994";
       userObject.color3 = "#293A25";
-      userObject.direction = "up";
-      userObject.gameOverMode = "nearactiveside";
-      userObject.mode = "movetoplayer";
-      userObject.movableByForce = true;
-      userObject.shape = 11;
       setArray(userObject.parameters, [4, 4, 50, 2]);
       break;
     case "monster6":
-      setArray(userObject.activeSides, ["bottom", "left", "right", "top"]);
-      userObject.canFall = true;
       userObject.color1 = "#68757A";
       userObject.color2 = "#C0C9C8";
       userObject.color3 = "#30393C";
-      userObject.direction = "up";
-      userObject.gameOverMode = "nearactiveside";
-      userObject.mode = "movetoplayer";
-      userObject.movableByForce = true;
-      userObject.shape = 11;
       setArray(userObject.parameters, [11, 3, 50, 0]);
       break;
     case "monster7":
-      setArray(userObject.activeSides, ["bottom", "left", "right", "top"]);
-      userObject.canFall = true;
       userObject.color1 = "#6F9B52";
       userObject.color2 = "#C9D99A";
       userObject.color3 = "#34452B";
-      userObject.direction = "up";
-      userObject.gameOverMode = "nearactiveside";
-      userObject.mode = "movetoplayer";
-      userObject.movableByForce = true;
-      userObject.shape = 11;
       setArray(userObject.parameters, [0, 2, 50, 37]);
       break;
     case "monster8":
-      setArray(userObject.activeSides, ["bottom", "left", "right", "top"]);
-      userObject.canFall = true;
       userObject.color1 = "#8A929C";
       userObject.color2 = "#C9CDD2";
       userObject.color3 = "#303943";
-      userObject.direction = "up";
-      userObject.gameOverMode = "nearactiveside";
-      userObject.mode = "movetoplayer";
-      userObject.movableByForce = true;
-      userObject.shape = 11;
       setArray(userObject.parameters, [15, 18, 50, 37]);
       break;
     case "monster9":
-      setArray(userObject.activeSides, ["bottom", "left", "right", "top"]);
-      userObject.canFall = true;
       userObject.color1 = "#B85F79";
       userObject.color2 = "#F2C2C9";
       userObject.color3 = "#59303A";
-      userObject.direction = "up";
-      userObject.gameOverMode = "nearactiveside";
-      userObject.mode = "movetoplayer";
-      userObject.movableByForce = true;
-      userObject.shape = 11;
       setArray(userObject.parameters, [14, 5, 50, 0]);
       break;
     case "monster10":
-      setArray(userObject.activeSides, ["bottom", "left", "right", "top"]);
-      userObject.canFall = true;
       userObject.color1 = "#D69B45";
       userObject.color2 = "#F4DDA0";
       userObject.color3 = "#604323";
-      userObject.direction = "up";
-      userObject.gameOverMode = "nearactiveside";
-      userObject.mode = "movetoplayer";
-      userObject.movableByForce = true;
-      userObject.shape = 11;
       setArray(userObject.parameters, [16, 9, 50, 0]);
       break;
     case "monster11":
-      setArray(userObject.activeSides, ["bottom", "left", "right", "top"]);
-      userObject.canFall = true;
       userObject.color1 = "#478FC1";
       userObject.color2 = "#A9D4E8";
       userObject.color3 = "#285477";
-      userObject.direction = "up";
-      userObject.gameOverMode = "nearactiveside";
-      userObject.mode = "movetoplayer";
-      userObject.movableByForce = true;
-      userObject.shape = 11;
       setArray(userObject.parameters, [17, 10, 50, 0]);
       break;
     case "monster12":
-      setArray(userObject.activeSides, ["bottom", "left", "right", "top"]);
-      userObject.canFall = true;
       userObject.color1 = "#D0B936";
       userObject.color2 = "#F0E39B";
       userObject.color3 = "#75601C";
-      userObject.direction = "up";
-      userObject.gameOverMode = "nearactiveside";
-      userObject.mode = "movetoplayer";
-      userObject.movableByForce = true;
-      userObject.shape = 11;
       setArray(userObject.parameters, [18, 16, 50, 0]);
       break;
     case "monster13":
-      setArray(userObject.activeSides, ["bottom", "left", "right", "top"]);
-      userObject.canFall = true;
       userObject.color1 = "#36A99A";
       userObject.color2 = "#A5DFCF";
       userObject.color3 = "#17665F";
-      userObject.direction = "up";
-      userObject.gameOverMode = "nearactiveside";
-      userObject.mode = "movetoplayer";
-      userObject.movableByForce = true;
-      userObject.shape = 11;
       setArray(userObject.parameters, [19, 11, 50, 0]);
       break;
     default:
