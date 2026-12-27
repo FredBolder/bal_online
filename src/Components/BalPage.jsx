@@ -425,8 +425,8 @@ function BalPage() {
     }
   }
 
-  async function getFourPercentages(parameters) {
-    const value = await showInput("Parameters", "Enter 4 percentages separated by commas.", parameters.join(","));
+  async function getFourParameters(parameters) {
+    const value = await showInput("Parameters", "Enter 4 values separated by commas.", parameters.join(","));
     if (value === null) {
       return null;
     }
@@ -438,7 +438,7 @@ function BalPage() {
     const result = [];
     for (let i = 0; i < values.length; i++) {
       const val_int = tryParseInt(values[i], -2);
-      if (val_int >= -1 && val_int <= 100) {
+      if (val_int >= -1) {
         result.push(val_int);
       } else {
         showMessage("Error", "Invalid parameter");
@@ -1366,7 +1366,7 @@ function BalPage() {
                 arr2 = [2255, 2297, 2298, 2299, 2256, 2257, 2258, 2259, 2260, 2261, 2262, 2270, 2271, 2272, 2100, 2101];
                 break;
               case 4:
-                arr2 = [2273, 2274, 2275, 2276, 2277, 2278, 2279, 2280, 2281, 2282, 0, 0, 0, 0, 2100, 2101];
+                arr2 = [2273, 2274, 2275, 2276, 2277, 2278, 2279, 2280, 2281, 2282, 2283, 0, 0, 0, 2100, 2101];
                 break;
               default:
                 // page 1
@@ -3712,7 +3712,7 @@ function BalPage() {
 
                 if (createLevelObject === 2224) {
                   if (createLevelEdit) {
-                    const parameters = await getFourPercentages(userObject.parameters);
+                    const parameters = await getFourParameters(userObject.parameters);
                     if (parameters === null) {
                       continue;
                     }
@@ -3900,6 +3900,9 @@ function BalPage() {
                       break;
                     case 2282:
                       presetUserObject(obj, "monster13");
+                      break;
+                    case 2283:
+                      presetUserObject(obj, "monster14");
                       break;
                     case 2297:
                       presetUserObject(obj, "spike2");
@@ -4773,7 +4776,7 @@ function BalPage() {
             case 2224:
               ok = false;
               if (row > 0) {
-                const parameters = await getFourPercentages([50, 50, 50, 50]);
+                const parameters = await getFourParameters([50, 50, 50, 50]);
                 if (parameters !== null) {
                   setArray(createLevelParameters, parameters);
                   ok = true;

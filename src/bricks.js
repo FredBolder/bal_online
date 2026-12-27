@@ -81,13 +81,13 @@ export function drawBrick(ctx, x, y, w, h, shadowSize, shadowLines, style) {
 
 export function drawBricks(context, objectContext) {
     const { ctx, w1, w2 } = context;
-    const { cx, cy, parameters, p1, p2, x1, x2, y1 } = objectContext;
+    const { cx, cy, p3, p4, q1, q2, x1, x2, y1 } = objectContext;
 
-    const brickStyle = parameters[3];
-    const freeSpaceX = w1 * 0.2 * p1;
-    const freeSpaceY = w2 * 0.2 * p2;
+    const brickStyle = p4;
+    const freeSpaceX = w1 * 0.2 * q1;
+    const freeSpaceY = w2 * 0.2 * q2;
     const halfFreeSpaceX = freeSpaceX * 0.5;
-    const pattern = parameters[2];
+    const pattern = p3;
     const shadowSize = w1 * 0.05;
     let stoneHeight = (w2 * 0.5) - freeSpaceY;
     let stoneWidth = w1 - freeSpaceX;
@@ -95,7 +95,7 @@ export function drawBricks(context, objectContext) {
     switch (pattern) {
         case 2:
         case 3:
-            stoneWidth = w1 * (1.33 - (0.33 * p1));
+            stoneWidth = w1 * (1.33 - (0.33 * q1));
             break;
         case 12:
             stoneHeight = w2 - freeSpaceY;

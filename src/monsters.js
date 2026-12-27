@@ -1,3 +1,235 @@
+function drawHead01(ctx, size, cx, top, bodyColor, outline, lineWidth, variation = 1) {
+    let headScale = 1;
+
+    switch (variation) {
+        case 2:
+            headScale = 0.9;
+            break;
+        case 3:
+            headScale = 0.9;
+            break;
+        default:
+            break;
+    }
+
+    const headPath = new Path2D();
+
+    switch (variation) {
+        case 1: // Original elliptical head
+            headPath.ellipse(
+                cx, top + size * 0.345,
+                size * 0.29, size * 0.235,
+                0, 0, Math.PI * 2
+            );
+            break;
+
+        case 2: // Organic head with narrower chin
+            headPath.moveTo(cx, top + size * 0.11);
+
+            headPath.bezierCurveTo(
+                cx + size * 0.16, top + size * 0.11,
+                cx + size * 0.275, top + size * 0.17,
+                cx + size * 0.29, top + size * 0.285
+            );
+
+            headPath.bezierCurveTo(
+                cx + size * 0.305, top + size * 0.375,
+                cx + size * 0.265, top + size * 0.475,
+                cx + size * 0.19, top + size * 0.535
+            );
+
+            headPath.bezierCurveTo(
+                cx + size * 0.135, top + size * 0.58,
+                cx + size * 0.07, top + size * 0.585,
+                cx, top + size * 0.585
+            );
+
+            headPath.bezierCurveTo(
+                cx - size * 0.07, top + size * 0.585,
+                cx - size * 0.135, top + size * 0.58,
+                cx - size * 0.19, top + size * 0.535
+            );
+
+            headPath.bezierCurveTo(
+                cx - size * 0.265, top + size * 0.475,
+                cx - size * 0.305, top + size * 0.375,
+                cx - size * 0.29, top + size * 0.285
+            );
+
+            headPath.bezierCurveTo(
+                cx - size * 0.275, top + size * 0.17,
+                cx - size * 0.16, top + size * 0.11,
+                cx, top + size * 0.11
+            );
+
+            headPath.closePath();
+            break;
+
+        case 3: // Broad cheeks and robust jaw
+            headPath.moveTo(cx, top + size * 0.115);
+
+            headPath.bezierCurveTo(
+                cx + size * 0.17, top + size * 0.115,
+                cx + size * 0.275, top + size * 0.15,
+                cx + size * 0.285, top + size * 0.255
+            );
+
+            headPath.bezierCurveTo(
+                cx + size * 0.315, top + size * 0.345,
+                cx + size * 0.295, top + size * 0.435,
+                cx + size * 0.23, top + size * 0.51
+            );
+
+            headPath.bezierCurveTo(
+                cx + size * 0.19, top + size * 0.56,
+                cx + size * 0.115, top + size * 0.585,
+                cx, top + size * 0.585
+            );
+
+            headPath.bezierCurveTo(
+                cx - size * 0.115, top + size * 0.585,
+                cx - size * 0.19, top + size * 0.56,
+                cx - size * 0.23, top + size * 0.51
+            );
+
+            headPath.bezierCurveTo(
+                cx - size * 0.295, top + size * 0.435,
+                cx - size * 0.315, top + size * 0.345,
+                cx - size * 0.285, top + size * 0.255
+            );
+
+            headPath.bezierCurveTo(
+                cx - size * 0.275, top + size * 0.15,
+                cx - size * 0.17, top + size * 0.115,
+                cx, top + size * 0.115
+            );
+
+            headPath.closePath();
+            break;
+
+        default:
+            headPath.ellipse(
+                cx, top + size * 0.345,
+                size * 0.29, size * 0.235,
+                0, 0, Math.PI * 2
+            );
+    }
+
+    // Scale around the center of the original head
+    ctx.save();
+
+    const headCenterY = top + size * 0.345;
+
+    ctx.translate(cx, headCenterY);
+    ctx.scale(headScale, headScale);
+    ctx.translate(-cx, -headCenterY);
+
+    ctx.fillStyle = bodyColor;
+    ctx.fill(headPath);
+
+    ctx.strokeStyle = outline;
+    ctx.lineWidth = lineWidth;
+    ctx.stroke(headPath);
+
+    ctx.restore();
+}
+
+function drawEars01(ctx, size, cx, top, bodyColor, outline, lineWidth, variation) {
+    let earScale = 1;
+
+    switch (variation) {
+        case 2:
+            earScale = 0.9;
+            break;
+        case 3:
+            earScale = 0.9;
+            break;
+        default:
+            break;
+    }
+
+    for (const side of [-1, 1]) {
+        const ex = cx + side * size * 0.275;
+        const ey = top + size * 0.34;
+
+        ctx.save();
+        ctx.translate(ex, ey);
+        ctx.scale(side * earScale, earScale);
+
+        const earPath = new Path2D();
+
+        switch (variation) {
+            case 1: // Normal ears
+                earPath.ellipse(
+                    0, 0,
+                    size * 0.075, size * 0.09,
+                    0.2, 0, Math.PI * 2
+                );
+                break;
+
+            case 2: // Elf ears
+                earPath.moveTo(-size * 0.055, -size * 0.065);
+
+                earPath.bezierCurveTo(
+                    -size * 0.015, -size * 0.105,
+                    size * 0.09, -size * 0.105,
+                    size * 0.165, -size * 0.125
+                );
+
+                earPath.bezierCurveTo(
+                    size * 0.135, -size * 0.055,
+                    size * 0.075, size * 0.04,
+                    size * 0.015, size * 0.075
+                );
+
+                earPath.quadraticCurveTo(
+                    -size * 0.055, size * 0.025,
+                    -size * 0.055, -size * 0.065
+                );
+
+                earPath.closePath();
+                break;
+
+            case 3: // Goblin ears
+                earPath.moveTo(-size * 0.055, -size * 0.065);
+
+                earPath.bezierCurveTo(
+                    -size * 0.025, -size * 0.12,
+                    size * 0.045, -size * 0.19,
+                    size * 0.145, -size * 0.205
+                );
+
+                earPath.bezierCurveTo(
+                    size * 0.13, -size * 0.115,
+                    size * 0.085, size * 0.015,
+                    size * 0.015, size * 0.085
+                );
+
+                earPath.bezierCurveTo(
+                    -size * 0.055, size * 0.04,
+                    -size * 0.075, -size * 0.015,
+                    -size * 0.055, -size * 0.065
+                );
+
+                earPath.closePath();
+                break;
+
+            default:
+                ctx.restore();
+                continue;
+        }
+
+        ctx.fillStyle = bodyColor;
+        ctx.fill(earPath);
+
+        ctx.strokeStyle = outline;
+        ctx.lineWidth = lineWidth;
+        ctx.stroke(earPath);
+
+        ctx.restore();
+    }
+}
+
 function drawEyebrows01(ctx, size, cx, top, color) {
     for (const side of [-1, 1]) {
         ctx.beginPath();
@@ -1951,9 +2183,9 @@ export function drawMonster(ctx, xmin, ymin, xmax, ymax, parameters, color1, col
         return;
     }
 
-    const p1 = parameters[0];
-    const p2 = parameters[1];
-    const p3 = parameters[2];
+    const p1 = Math.min(100, parameters[0]);
+    const p2 = Math.min(100, parameters[1]);
+    const p3 = Math.min(100, parameters[2]);
     const p4 = parameters[3];
 
     const size = Math.min(xmax - xmin, ymax - ymin);
@@ -2047,20 +2279,14 @@ export function drawMonster(ctx, xmin, ymin, xmax, ymax, parameters, color1, col
 
     // Ears
     if (ears) {
-        for (const side of [-1, 1]) {
-            ctx.beginPath();
-            ctx.ellipse(
-                cx + side * size * 0.275,
-                top + size * 0.34,
-                size * 0.075, size * 0.09,
-                side * 0.2, 0, Math.PI * 2
-            );
-            ctx.fillStyle = bodyColor;
-            ctx.fill();
-            ctx.strokeStyle = outline;
-            ctx.lineWidth = lineWidth;
-            ctx.stroke();
+        let variation = 1;
+        if ((p4 & 64) > 0) {
+            variation = 3;
         }
+        if ((p4 & 128) > 0) {
+            variation = 2;
+        }
+        drawEars01(ctx, size, cx, top, bodyColor, outline, lineWidth, variation);
     }
 
     // Arms
@@ -2276,17 +2502,11 @@ export function drawMonster(ctx, xmin, ymin, xmax, ymax, parameters, color1, col
 
     // Head
     if (head) {
-        ctx.beginPath();
-        ctx.ellipse(
-            cx, top + size * 0.345,
-            size * 0.29, size * 0.235,
-            0, 0, Math.PI * 2
-        );
-        ctx.fillStyle = bodyColor;
-        ctx.fill();
-        ctx.strokeStyle = outline;
-        ctx.lineWidth = lineWidth;
-        ctx.stroke();
+        let variation = 3;
+        if ((p4 & 256) > 0) {
+            variation = 2;
+        }
+        drawHead01(ctx, size, cx, top, bodyColor, outline, lineWidth, variation);
     }
 
     // Eyes

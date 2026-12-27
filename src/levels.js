@@ -2380,7 +2380,7 @@ export function loadLevelSettings(backData, gameData, gameInfo, gameVars, levelS
           setArray(val_array, []);
           for (let value = 2; value < values.length; value++) {
             val_int = tryParseInt(values[value], -1);
-            if (val_int >= 0 & val_int <= 100) {
+            if (val_int >= 0) {
               val_array.push(val_int);
             } else {
               error = true;

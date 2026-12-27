@@ -929,6 +929,12 @@ export function presetUserObject(userObject, preset) {
       userObject.color3 = "#17665F";
       setArray(userObject.parameters, [19, 11, 50, 0]);
       break;
+    case "monster14":
+      userObject.color1 = "#168ED0";
+      userObject.color2 = "#78D8E5";
+      userObject.color3 = "#123B64";
+      setArray(userObject.parameters, [8, 15, 50, 65]);
+      break;
     default:
       break;
   }

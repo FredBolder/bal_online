@@ -1040,6 +1040,7 @@ function nameToObjectNumber(objName) {
         case "monster11":
         case "monster12":
         case "monster13":
+        case "monster14":
         case "naturalstones1":
         case "spanishbond":
         case "spike1":

@@ -1594,6 +1594,10 @@ function drawLevel(
           presetUserObject(userObject, "monster13");
           drawUserObject(context, currentCol, currentRow, userObject);
           break;
+        case 2283:
+          presetUserObject(userObject, "monster14");
+          drawUserObject(context, currentCol, currentRow, userObject);
+          break;
         case 2297:
           presetUserObject(userObject, "spike2");
           drawUserObject(context, currentCol, currentRow, userObject);
