@@ -134,6 +134,100 @@ function drawHead01(ctx, size, cx, top, bodyColor, outline, lineWidth, variation
     ctx.restore();
 }
 
+function drawHorns01(ctx, size, cx, top, hornColor, outline, lineWidth, variation = 1) {
+    const hornScale = 1;
+    const HornHeight2 = 0.14;
+    const HornWidth2 = 0.042;
+
+    const hornPath = new Path2D();
+
+    switch (variation) {
+        case 1: // Two horns
+            for (const side of [-1, 1]) {
+                ctx.save();
+                ctx.translate(cx, top + size * 0.19);
+                ctx.scale(side * hornScale, hornScale);
+                ctx.translate(-cx, -(top + size * 0.19));
+
+                const path = new Path2D();
+
+                path.moveTo(cx + size * 0.13, top + size * 0.19);
+                path.quadraticCurveTo(
+                    cx + size * 0.19, top + size * 0.02,
+                    cx + size * 0.265, top + size * 0.075
+                );
+                path.quadraticCurveTo(
+                    cx + size * 0.24, top + size * 0.16,
+                    cx + size * 0.22, top + size * 0.21
+                );
+                path.closePath();
+
+                ctx.fillStyle = hornColor;
+                ctx.fill(path);
+
+                ctx.strokeStyle = outline;
+                ctx.lineWidth = lineWidth;
+                ctx.stroke(path);
+
+                ctx.restore();
+            }
+            return;
+        case 2: // Single pointed central horn
+            {
+                const baseY = 0.19;
+                const tipY = baseY - HornHeight2;
+                const width = HornWidth2;
+
+                hornPath.moveTo(
+                    cx - size * width, top + size * baseY
+                );
+
+                // Left curved side towards the sharp tip.
+                hornPath.bezierCurveTo(
+                    cx - size * width * 1.35, top + size * (baseY - 0.035),
+                    cx - size * width * 0.75, top + size * (tipY + 0.035),
+                    cx + size * 0.008, top + size * tipY
+                );
+
+                // Right curved side.
+                hornPath.bezierCurveTo(
+                    cx + size * width * 0.8, top + size * (tipY + 0.035),
+                    cx + size * width * 1.35, top + size * (baseY - 0.035),
+                    cx + size * width, top + size * baseY
+                );
+
+                // Rounded base.
+                hornPath.quadraticCurveTo(
+                    cx, top + size * (baseY + 0.015),
+                    cx - size * width, top + size * baseY
+                );
+
+                hornPath.closePath();
+                break;
+            }
+        default:
+            return;
+    }
+
+    // Scale around the base of the central horn
+    ctx.save();
+
+    const hornCenterY = top + size * 0.19;
+
+    ctx.translate(cx, hornCenterY);
+    ctx.scale(hornScale, hornScale);
+    ctx.translate(-cx, -hornCenterY);
+
+    ctx.fillStyle = hornColor;
+    ctx.fill(hornPath);
+
+    ctx.strokeStyle = outline;
+    ctx.lineWidth = lineWidth;
+    ctx.stroke(hornPath);
+
+    ctx.restore();
+}
+
 function drawEars01(ctx, size, cx, top, bodyColor, outline, lineWidth, variation) {
     let earScale = 1;
 
@@ -143,6 +237,9 @@ function drawEars01(ctx, size, cx, top, bodyColor, outline, lineWidth, variation
             break;
         case 3:
             earScale = 0.9;
+            break;
+        case 4:
+            earScale = 0.85;
             break;
         default:
             break;
@@ -213,6 +310,32 @@ function drawEars01(ctx, size, cx, top, bodyColor, outline, lineWidth, variation
 
                 earPath.closePath();
                 break;
+
+            case 4: {
+                // Broad goblin ears
+                earPath.moveTo(-size * 0.055, -size * 0.065);
+
+                earPath.bezierCurveTo(
+                    -size * 0.015, -size * 0.13,
+                    size * 0.095, -size * 0.13,
+                    size * 0.205, -size * 0.035
+                );
+
+                earPath.bezierCurveTo(
+                    size * 0.17, size * 0.01,
+                    size * 0.125, size * 0.075,
+                    size * 0.045, size * 0.085
+                );
+
+                earPath.bezierCurveTo(
+                    -size * 0.02, size * 0.09,
+                    -size * 0.075, size * 0.03,
+                    -size * 0.055, -size * 0.065
+                );
+
+                earPath.closePath();
+                break;
+            }
 
             default:
                 ctx.restore();
@@ -2256,25 +2379,11 @@ export function drawMonster(ctx, xmin, ymin, xmax, ymax, parameters, color1, col
 
     // Horns
     if (horns) {
-        for (const side of [-1, 1]) {
-            ctx.beginPath();
-            ctx.moveTo(cx + side * size * 0.13, top + size * 0.19);
-            ctx.quadraticCurveTo(
-                cx + side * size * 0.19, top + size * 0.02,
-                cx + side * size * 0.265, top + size * 0.075
-            );
-            ctx.quadraticCurveTo(
-                cx + side * size * 0.24, top + size * 0.16,
-                cx + side * size * 0.22, top + size * 0.21
-            );
-            ctx.closePath();
-
-            ctx.fillStyle = hornColor;
-            ctx.fill();
-            ctx.strokeStyle = outline;
-            ctx.lineWidth = lineWidth;
-            ctx.stroke();
+        let variation = 1;
+        if ((p4 & 512) > 0) {
+            variation = 2;
         }
+        drawHorns01(ctx, size, cx, top, hornColor, outline, lineWidth, variation);
     }
 
     // Ears
@@ -2285,6 +2394,9 @@ export function drawMonster(ctx, xmin, ymin, xmax, ymax, parameters, color1, col
         }
         if ((p4 & 128) > 0) {
             variation = 2;
+        }
+        if (((p4 & 64) > 0) && ((p4 & 128) > 0)) {
+            variation = 4;
         }
         drawEars01(ctx, size, cx, top, bodyColor, outline, lineWidth, variation);
     }
