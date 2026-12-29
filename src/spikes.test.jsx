@@ -190,7 +190,7 @@ describe("Spikes", () => {
                     x: 3, y: 3, targetX: 0, targetY: 0, mode: "movetoplayer", color1: "#78B86A", color2: "#B7D98B", color3: "#26352D", shape: 11,
                     parameters: [0, 0, 50, 0], direction: "up", movable: true, movableByForce: true, id: 0,
                     delIfNearSameId: false, delete: false, combustible: true, activeSides: ["bottom", "left", "right", "top"], gameOverMode: "nearactiveside", gameTicks: 0,
-                    elapsed: 0, canFall: true, canJumpHigh: false, elecDie: true, spikeDie: true, isDead: false, range: 5, answer: "uo",
+                    elapsed: 0, canFall: true, canJumpHigh: false, canSwim: false, elecDie: true, spikeDie: true, waterDie: false, isDead: false, range: 5, answer: "uo",
                     group: 1
                 },
             ],
@@ -208,9 +208,9 @@ describe("Spikes", () => {
         expect(gameInfo.userObjects).toEqual([
             {
                 x: 3, y: 3, targetX: 0, targetY: 0, mode: "movetoplayer", color1: "#78B86A", color2: "#B7D98B", color3: "#26352D", shape: 11,
-                parameters: [0, 0, 50, 0], direction: "up", movable: true, movableByForce: true, id: 0,
-                delIfNearSameId: false, delete: false, combustible: true, activeSides: ["bottom", "left", "right", "top"], gameOverMode: "nearactiveside", gameTicks: 0,
-                elapsed: 0, canFall: true, canJumpHigh: false, elecDie: true, spikeDie: true, isDead: true, range: 5, answer: "uo",
+                parameters: [0, 0, 50, 0], direction: "right", movable: true, movableByForce: true, id: 0,
+                delIfNearSameId: false, delete: false, combustible: true, activeSides: ["right", "left", "top", "bottom"], gameOverMode: "nearactiveside", gameTicks: 0,
+                elapsed: 0, canFall: true, canJumpHigh: false, canSwim: false, elecDie: true, spikeDie: true, waterDie: false, isDead: true, range: 5, answer: "uo",
                 group: 1
             },
         ]);

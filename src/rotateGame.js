@@ -1,6 +1,6 @@
 import { setArray } from "./utils";
 
-function rotateActiveSides(obj, rotateLeft, xmin, ymin, xmax, ymax) {
+export function rotateActiveSides(obj, rotateLeft, xmin, ymin, xmax, ymax) {
   if (obj.x < xmin || obj.y < ymin || obj.x > xmax || obj.y > ymax) {
     return;
   }
@@ -539,9 +539,12 @@ export function rotateArea(backData, gameData, gameInfo, rotateLeft = false, xmi
   // User objects
   for (let i = 0; i < gameInfo.userObjects.length; i++) {
     const obj = gameInfo.userObjects[i];
+    const shape = obj.shape;
     rotateXY(obj, rows, rotateLeft, xmin, ymin, xmax, ymax);
-    rotateDirection(obj, rotateLeft, xmin, ymin, xmax, ymax);
-    rotateActiveSides(obj, rotateLeft, xmin, ymin, xmax, ymax);
+    if (shape !== 10 && shape !== 11) {
+      rotateDirection(obj, rotateLeft, xmin, ymin, xmax, ymax);
+      rotateActiveSides(obj, rotateLeft, xmin, ymin, xmax, ymax);
+    }
   }
 
   // Water with ice

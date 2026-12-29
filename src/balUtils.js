@@ -17,6 +17,7 @@ import { getTimeBombsTime, updateTimeBomb } from "./timeBombs.js";
 import { hasBottomGlideLeftToRight, hasBottomGlideRightToLeft, hasTopGlideLeftToRight, hasTopGlideRightToLeft } from "./triangleStones.js";
 import { tropicalFishPalettes, tropicalFishShapes } from "./tropicalFish.js";
 import { changeUserObjectPalette, userObjectShapes } from "./userObjects.js";
+import { inWater } from "./water.js";
 import { updateYellowBall } from "./yellowBalls.js";
 import { moveYellowBar } from "./yellowBars.js";
 import { checkYellowPausers } from "./yellowPausers.js";
@@ -46,12 +47,15 @@ export function objectCanFall(gameData, gameInfo, x, y, filter = -1) {
     case 245:
     case 256:
       return true;
-    case 263:
+    case 263: {
       idx = findElementByCoordinates(x, y, gameInfo.userObjects);
       if (idx < 0) {
         return false;
       }
-      return gameInfo.userObjects[idx].canFall;
+
+      const userObject = gameInfo.userObjects[idx];
+      return userObject.canFall;
+    }
     default:
       return false;
   }
@@ -1363,11 +1367,6 @@ export function getGameDataValue(gameData, x, y) {
   if ((x >= 0) && (y >= 0) && (x < gameData[0].length) && (y < gameData.length)) {
     result = gameData[y][x];
   }
-  return result;
-}
-
-export function inWater(x, y, backData) {
-  let result = [20, 23, 252].includes(backData[y][x]);
   return result;
 }
 

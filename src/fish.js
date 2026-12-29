@@ -1,7 +1,7 @@
-import { findElementByCoordinates, getGameDataValue, inWater } from "./balUtils.js";
+import { findElementByCoordinates, getGameDataValue } from "./balUtils.js";
 import { dist } from "./graphicUtils.js";
 import { fishToFishName } from "./objects.js";
-import { getConnectedWater } from "./water.js";
+import { getConnectedWater, inWater } from "./water.js";
 
 export function fishAttacksBlueBall(gameData, gameInfo, x, y) {
   let idx = -1;

@@ -1,5 +1,6 @@
 import { findElementByCoordinates } from "./balUtils.js";
 import { globalVars } from "./glob.js";
+import { rotateActiveSides, rotateDirection } from "./rotateGame.js";
 import { getConnectedWater } from "./water.js";
 
 export function checkElectricity(backData, gameData, gameInfo, gameVars) {
@@ -33,12 +34,27 @@ export function checkElectricity(backData, gameData, gameInfo, gameVars) {
                         gameInfo.jellyfish[idx].isDead = true;
                     }
                     break;
-                case 263:
+                case 263: {
                     idx = findElementByCoordinates(elec.x, target, gameInfo.userObjects);
-                    if (idx >= 0 && gameInfo.userObjects[idx].elecDie) {
-                        gameInfo.userObjects[idx].isDead = true;
+                    if (idx < 0) {
+                        break;
+                    }
+
+                    const userObject = gameInfo.userObjects[idx];
+                    const shape = userObject.shape;
+                    if (!userObject.elecDie || userObject.isDead) {
+                        break;
+                    }
+
+                    userObject.isDead = true;
+                    if (shape === 10 || shape === 11) {
+                        const x = userObject.x;
+                        const y = userObject.y;
+                        rotateDirection(userObject, false, x, y, x, y);
+                        rotateActiveSides(userObject, false, x, y, x, y);
                     }
                     break;
+                }
                 default:
                     break;
             }
@@ -74,8 +90,15 @@ export function checkElectricity(backData, gameData, gameInfo, gameVars) {
                 }
                 for (let j = 0; j < gameInfo.userObjects.length; j++) {
                     const userObject = gameInfo.userObjects[j];
-                    if (userObject.elecDie && connectedWater.has(`${userObject.x},${userObject.y}`)) {
+                    const shape = userObject.shape;
+                    if (userObject.elecDie && !userObject.isDead && connectedWater.has(`${userObject.x},${userObject.y}`)) {
                         userObject.isDead = true;
+                        if (shape === 10 || shape === 11) {
+                            const x = userObject.x;
+                            const y = userObject.y;
+                            rotateDirection(userObject, false, x, y, x, y);
+                            rotateActiveSides(userObject, false, x, y, x, y);
+                        }
                     }
                 }
             }

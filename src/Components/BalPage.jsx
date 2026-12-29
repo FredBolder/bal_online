@@ -14,7 +14,6 @@ import {
   changeShape,
   changeStyle,
   dropObject,
-  inWater,
   jump,
   jumpLeftOrRight,
   moveDiagonal,
@@ -90,6 +89,7 @@ import arrowUpRight from "../Images/arrow_up_right.svg";
 import selectButton from "../Images/select_button.png";
 import { changeParameter, changeParameters, presetUserObject, userObjectMaxRange } from "../userObjects.js";
 import { loadMusicFonts } from "../musicFonts.js";
+import { inWater } from "../water.js";
 
 const msgAtLeastFiveColumns = "There must be at least 5 columns.";
 const msgAtLeastFiveRows = "There must be at least 5 rows.";
@@ -101,6 +101,7 @@ let createLevelAnswer = "";
 let createLevelBallsPages = 2;
 let createLevelCanFall = false;
 let createLevelCanJumpHigh = false;
+let createLevelCanSwim = false;
 let createLevelChangerColors = "";
 let createLevelColor = "";
 let createLevelColors = ["stone", "stone", "stone"];
@@ -143,9 +144,10 @@ let createLevelStepsPerMeasure = 8;
 let createLevelStonesPages = 2;
 let createLevelTicks = -1;
 let createLevelTranspose = 0;
-let createLevelVolume = 90;
-let createLevelUserObjectPagesA = 2;
+let createLevelUserObjectPagesA = 3;
 let createLevelUserObjectPagesB = 4;
+let createLevelVolume = 90;
+let createLevelWaterDie = false;
 let createLevelWaterPages = 2;
 let ctx;
 let ignoreGravity = true;
@@ -1350,12 +1352,15 @@ function BalPage() {
           case 10:
             // User objects
             switch (globalVars.createLevelUserObjectPageA) {
+              case 3:
+                arr1 = [2314, 2315, 2316, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2222, 2100, 2101];
+                break;
               case 2:
-                arr1 = [2313, 2144, 2303, 2145, 2304, 2307, 2306, 2300, 2301, 2133, 2302, 2312, 2314, 0, 2222, 2101];
+                arr1 = [2208, 2313, 2144, 2303, 2145, 2304, 2307, 2306, 2300, 2301, 2133, 2302, 2312, 2222, 2100, 2101];
                 break;
               default:
                 // page 1
-                arr1 = [263, 2092, 2215, 2151, 2149, 2225, 2226, 2305, 2224, 2308, 2309, 2310, 2311, 2208, 2222, 2101];
+                arr1 = [263, 2092, 2215, 2151, 2149, 2225, 2226, 2305, 2224, 2308, 2309, 2310, 2311, 2222, 2100, 2101];
                 break;
             }
             switch (globalVars.createLevelUserObjectPageB) {
@@ -3170,6 +3175,9 @@ function BalPage() {
               if (createLevelObject === 2307) {
                 msg = setProp(gameData, gameInfo, column, row, "canJumpHigh", createLevelCanJumpHigh, oneSelected);
               }
+              if (createLevelObject === 2316) {
+                msg = setProp(gameData, gameInfo, column, row, "canSwim", createLevelCanSwim, oneSelected);
+              }
               if (createLevelObject === 2214) {
                 msg = setProp(gameData, gameInfo, column, row, "color", createLevelColor, oneSelected);
               }
@@ -3236,6 +3244,9 @@ function BalPage() {
                   }
                   msg += setProp(gameData, gameInfo, column, row, "targetY", targetY, oneSelected);
                 }
+              }
+              if (createLevelObject === 2315) {
+                msg = setProp(gameData, gameInfo, column, row, "waterDie", createLevelWaterDie, oneSelected);
               }
 
               if (createLevelObject === 2202) {
@@ -4290,6 +4301,32 @@ function BalPage() {
                 if (newValue === "yes" || newValue === "no") {
                   ok = true;
                   createLevelSpikeDie = (newValue === "yes");
+                }
+              }
+            }
+            handleCancel();
+            break;
+          case 2315:
+            ok = false;
+            if (row > 0) {
+              newValue = await showSelect("User objects", "Die by water:", ["yes", "no"], createLevelWaterDie ? 0 : 1);
+              if (newValue !== null) {
+                if (newValue === "yes" || newValue === "no") {
+                  ok = true;
+                  createLevelWaterDie = (newValue === "yes");
+                }
+              }
+            }
+            handleCancel();
+            break;
+          case 2316:
+            ok = false;
+            if (row > 0) {
+              newValue = await showSelect("User objects", "Can swim:", ["yes", "no"], createLevelCanSwim ? 0 : 1);
+              if (newValue !== null) {
+                if (newValue === "yes" || newValue === "no") {
+                  ok = true;
+                  createLevelCanSwim = (newValue === "yes");
                 }
               }
             }

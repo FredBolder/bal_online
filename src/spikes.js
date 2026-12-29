@@ -1,5 +1,6 @@
 import { findElementByCoordinates, getGameDataValue, hasWeightAbove, hasWeightBelow } from "./balUtils.js";
 import { hasForceLeft, hasForceRight } from "./force.js";
+import { rotateActiveSides, rotateDirection } from "./rotateGame.js";
 
 function isSpike(gameData, gameInfo, x, y, direction, obj) {
     let idx = -1;
@@ -42,7 +43,7 @@ function isSpike(gameData, gameInfo, x, y, direction, obj) {
             if (userObject.shape !== 9) {
                 return false;
             }
-            
+
             switch (userObject.direction) {
                 case "up":
                     up = true;
@@ -95,7 +96,7 @@ export function checkSpikes(backData, gameData, gameInfo, gameVars) {
 
     for (let i = 0; i < gameInfo.userObjects.length; i++) {
         const obj = gameInfo.userObjects[i];
-        if (obj.spikeDie) {
+        if (obj.spikeDie && !obj.isDead) {
             points.push({ x: obj.x, y: obj.y, object: obj });
         }
     }
@@ -115,7 +116,7 @@ export function checkSpikes(backData, gameData, gameInfo, gameVars) {
                     if (obj === null) {
                         return true;
                     } else {
-                        obj.isDead = true;
+                        userObjectDie(obj);
                     }
                 }
             }
@@ -126,7 +127,7 @@ export function checkSpikes(backData, gameData, gameInfo, gameVars) {
                     if (obj === null) {
                         return true;
                     } else {
-                        obj.isDead = true;
+                        userObjectDie(obj);
                     }
                 }
             }
@@ -137,7 +138,7 @@ export function checkSpikes(backData, gameData, gameInfo, gameVars) {
                     if (obj === null) {
                         return true;
                     } else {
-                        obj.isDead = true;
+                        userObjectDie(obj);
                     }
                 }
             }
@@ -148,11 +149,26 @@ export function checkSpikes(backData, gameData, gameInfo, gameVars) {
                     if (obj === null) {
                         return true;
                     } else {
-                        obj.isDead = true;
+                        userObjectDie(obj);
                     }
                 }
             }
         }
     }
     return false;
+}
+
+function userObjectDie(userObject) {
+    if (userObject.isDead) {
+        return;
+    }
+
+    userObject.isDead = true;
+    const shape = userObject.shape;
+    if (shape === 10 || shape === 11) {
+        const x = userObject.x;
+        const y = userObject.y;
+        rotateDirection(userObject, false, x, y, x, y);
+        rotateActiveSides(userObject, false, x, y, x, y);
+    }
 }

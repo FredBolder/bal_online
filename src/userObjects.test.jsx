@@ -24,49 +24,49 @@ describe("user objects", () => {
                     x: 6, y: 2, targetX: 0, targetY: 0, mode: "static", color1: "stone", color2: "stone", color3: "stone", shape: 1, parameters: [50, 50, 50, 50],
                     direction: "up", movable: true, movableByForce: false, id: 1, delIfNearSameId: true, delete: false,
                     combustible: false, activeSides: [], gameOverMode: "none", gameTicks: 0, elapsed: 0, canFall: false, 
-                    canJumpHigh: false, elecDie: false, spikeDie: false, isDead: false, range: 5, answer: "uo", group: 12
+                    canJumpHigh: false, canSwim: false, elecDie: false, spikeDie: false, waterDie: false, isDead: false, range: 5, answer: "uo", group: 12
                 },
                 {
                     x: 2, y: 3, targetX: 0, targetY: 0, mode: "static", color1: "green", color2: "stone", color3: "stone", shape: 1, parameters: [50, 50, 50, 50],
                     direction: "up", movable: true, movableByForce: false, id: 2, delIfNearSameId: true, delete: false,
                     combustible: false, activeSides: [], gameOverMode: "none", gameTicks: 0, elapsed: 0, canFall: false, 
-                    canJumpHigh: false, elecDie: false, spikeDie: false, isDead: false, range: 5, answer: "uo", group: 1
+                    canJumpHigh: false, canSwim: false, elecDie: false, spikeDie: false, waterDie: false, isDead: false, range: 5, answer: "uo", group: 1
                 },
                 {
                     x: 3, y: 3, targetX: 0, targetY: 0, mode: "static", color1: "stone", color2: "stone", color3: "stone", shape: 1, parameters: [50, 50, 50, 50],
                     direction: "up", movable: true, movableByForce: false, id: 1, delIfNearSameId: true, delete: false,
                     combustible: false, activeSides: [], gameOverMode: "none", gameTicks: 0, elapsed: 0, canFall: false, 
-                    canJumpHigh: false, elecDie: false, spikeDie: false, isDead: false, range: 5, answer: "uo", group: 1
+                    canJumpHigh: false, canSwim: false, elecDie: false, spikeDie: false, waterDie: false, isDead: false, range: 5, answer: "uo", group: 1
                 },
                 {
                     x: 3, y: 4, targetX: 0, targetY: 0, mode: "static", color1: "stone", color2: "stone", color3: "stone", shape: 1, parameters: [50, 50, 50, 50],
                     direction: "up", movable: true, movableByForce: false, id: 1, delIfNearSameId: true, delete: false,
                     combustible: false, activeSides: [], gameOverMode: "none", gameTicks: 0, elapsed: 0, canFall: false, 
-                    canJumpHigh: false, elecDie: false, spikeDie: false, isDead: false, range: 5, answer: "uo", group: 1
+                    canJumpHigh: false, canSwim: false, elecDie: false, spikeDie: false, waterDie: false, isDead: false, range: 5, answer: "uo", group: 1
                 },
                 {
                     x: 6, y: 4, targetX: 0, targetY: 0, mode: "static", color1: "stone", color2: "stone", color3: "stone", shape: 1, parameters: [50, 50, 50, 50],
                     direction: "up", movable: true, movableByForce: false, id: 1, delIfNearSameId: false, delete: false,
                     combustible: false, activeSides: [], gameOverMode: "none", gameTicks: 0, elapsed: 0, canFall: false, 
-                    canJumpHigh: false, elecDie: false, spikeDie: false, isDead: false, range: 5, answer: "uo", group: 1
+                    canJumpHigh: false, canSwim: false, elecDie: false, spikeDie: false, waterDie: false, isDead: false, range: 5, answer: "uo", group: 1
                 },
                 {
                     x: 3, y: 5, targetX: 0, targetY: 0, mode: "static", color1: "stone", color2: "stone", color3: "stone", shape: 1, parameters: [50, 50, 50, 50],
                     direction: "up", movable: true, movableByForce: false, id: 1, delIfNearSameId: true, delete: false,
                     combustible: false, activeSides: [], gameOverMode: "none", gameTicks: 0, elapsed: 0, canFall: false, 
-                    canJumpHigh: false, elecDie: false, spikeDie: false, isDead: false, range: 5, answer: "uo", group: 1
+                    canJumpHigh: false, canSwim: false, elecDie: false, spikeDie: false, waterDie: false, isDead: false, range: 5, answer: "uo", group: 1
                 },
                 {
                     x: 5, y: 5, targetX: 0, targetY: 0, mode: "static", color1: "stone", color2: "stone", color3: "stone", shape: 1, parameters: [50, 50, 50, 50],
                     direction: "up", movable: true, movableByForce: false, id: 1, delIfNearSameId: true, delete: false,
                     combustible: false, activeSides: [], gameOverMode: "none", gameTicks: 0, elapsed: 0, canFall: false, 
-                    canJumpHigh: false, elecDie: false, spikeDie: false, isDead: false, range: 5, answer: "uo", group: 1
+                    canJumpHigh: false, canSwim: false, elecDie: false, spikeDie: false, waterDie: false, isDead: false, range: 5, answer: "uo", group: 1
                 },
                 {
                     x: 6, y: 5, targetX: 0, targetY: 0, mode: "static", color1: "stone", color2: "stone", color3: "stone", shape: 1, parameters: [50, 50, 50, 50],
                     direction: "up", movable: true, movableByForce: false, id: 1, delIfNearSameId: true, delete: false,
                     combustible: false, activeSides: [], gameOverMode: "none", gameTicks: 0, elapsed: 0, canFall: false, 
-                    canJumpHigh: false, elecDie: false, spikeDie: false, isDead: false, range: 5, answer: "uo", group: 1
+                    canJumpHigh: false, canSwim: false, elecDie: false, spikeDie: false, waterDie: false, isDead: false, range: 5, answer: "uo", group: 1
                 },
             ],
             greenBalls: 1,
@@ -99,19 +99,19 @@ describe("user objects", () => {
                 x: 6, y: 2, targetX: 0, targetY: 0, mode: "static", color1: "stone", color2: "stone", color3: "stone", shape: 1, parameters: [50, 50, 50, 50],
                 direction: "up", movable: true, movableByForce: false, id: 1, delIfNearSameId: true, delete: false,
                 combustible: false, activeSides: [], gameOverMode: "none", gameTicks: 0, elapsed: 0, canFall: false, 
-                canJumpHigh: false, elecDie: false, spikeDie: false, isDead: false, range: 5, answer: "uo", group: 12
+                canJumpHigh: false, canSwim: false, elecDie: false, spikeDie: false, waterDie: false, isDead: false, range: 5, answer: "uo", group: 12
             },
             {
                 x: 2, y: 3, targetX: 0, targetY: 0, mode: "static", color1: "green", color2: "stone", color3: "stone", shape: 1, parameters: [50, 50, 50, 50],
                 direction: "up", movable: true, movableByForce: false, id: 2, delIfNearSameId: true, delete: false,
                 combustible: false, activeSides: [], gameOverMode: "none", gameTicks: 0, elapsed: 0, canFall: false, 
-                canJumpHigh: false, elecDie: false, spikeDie: false, isDead: false, range: 5, answer: "uo", group: 1
+                canJumpHigh: false, canSwim: false, elecDie: false, spikeDie: false, waterDie: false, isDead: false, range: 5, answer: "uo", group: 1
             },
             {
                 x: 6, y: 4, targetX: 0, targetY: 0, mode: "static", color1: "stone", color2: "stone", color3: "stone", shape: 1, parameters: [50, 50, 50, 50],
                 direction: "up", movable: true, movableByForce: false, id: 1, delIfNearSameId: false, delete: false,
                 combustible: false, activeSides: [], gameOverMode: "none", gameTicks: 0, elapsed: 0, canFall: false, 
-                canJumpHigh: false, elecDie: false, spikeDie: false, isDead: false, range: 5, answer: "uo", group: 1
+                canJumpHigh: false, canSwim: false, elecDie: false, spikeDie: false, waterDie: false, isDead: false, range: 5, answer: "uo", group: 1
             }
         ]);
     });
@@ -125,7 +125,7 @@ describe("user objects", () => {
                     x: 3, y: 3, targetX: 0, targetY: 0, mode: "static", color1: "stone", color2: "stone", color3: "stone", shape: 1, parameters: [50, 50, 50, 50],
                     direction: "up", movable: false, movableByForce: false, id: 0, delIfNearSameId: false, delete: false,
                     combustible: false, activeSides: [ "left" ], gameOverMode: "nearactiveside", gameTicks: 0, elapsed: 0, canFall: false, 
-                    canJumpHigh: false, elecDie: false, spikeDie: false, isDead: false, range: 5, answer: "uo", group: 1
+                    canJumpHigh: false, canSwim: false, elecDie: false, spikeDie: false, waterDie: false, isDead: false, range: 5, answer: "uo", group: 1
                 },
             ],
             greenBalls: 1,
@@ -153,7 +153,7 @@ describe("user objects", () => {
                     x: 3, y: 3, targetX: 0, targetY: 0, mode: "static", color1: "stone", color2: "stone", color3: "stone", shape: 1, parameters: [50, 50, 50, 50],
                     direction: "up", movable: false, movableByForce: false, id: 0, delIfNearSameId: false, delete: false,
                     combustible: false, activeSides: [ "left" ], gameOverMode: "none", gameTicks: 0, elapsed: 0, canFall: false, 
-                    canJumpHigh: false, elecDie: false, spikeDie: false, isDead: false, range: 5, answer: "uo", group: 1
+                    canJumpHigh: false, canSwim: false, elecDie: false, spikeDie: false, waterDie: false, isDead: false, range: 5, answer: "uo", group: 1
                 },
             ],
             greenBalls: 1,
@@ -181,7 +181,7 @@ describe("user objects", () => {
                     x: 3, y: 3, targetX: 0, targetY: 0, mode: "static", color1: "stone", color2: "stone", color3: "stone", shape: 1, parameters: [50, 50, 50, 50],
                     direction: "up", movable: false, movableByForce: false, id: 0, delIfNearSameId: false, delete: false,
                     combustible: false, activeSides: [ "left" ], gameOverMode: "nearactiveside", gameTicks: 0, elapsed: 0, canFall: false, 
-                    canJumpHigh: false, elecDie: false, spikeDie: false, isDead: false, range: 5, answer: "uo", group: 1
+                    canJumpHigh: false, canSwim: false, elecDie: false, spikeDie: false, waterDie: false, isDead: false, range: 5, answer: "uo", group: 1
                 },
             ],
             greenBalls: 1,
@@ -209,7 +209,7 @@ describe("user objects", () => {
                     x: 3, y: 3, targetX: 0, targetY: 0, mode: "static", color1: "stone", color2: "stone", color3: "stone", shape: 1, parameters: [50, 50, 50, 50],
                     direction: "up", movable: false, movableByForce: false, id: 0, delIfNearSameId: false, delete: false,
                     combustible: false, activeSides: [ "top" ], gameOverMode: "forceonactiveside", gameTicks: 0, elapsed: 0, canFall: false, 
-                    canJumpHigh: false, elecDie: false, spikeDie: false, isDead: false, range: 5, answer: "uo", group: 1
+                    canJumpHigh: false, canSwim: false, elecDie: false, spikeDie: false, waterDie: false, isDead: false, range: 5, answer: "uo", group: 1
                 },
             ],
             greenBalls: 1,
@@ -241,7 +241,7 @@ describe("user objects", () => {
                     x: 3, y: 3, targetX: 0, targetY: 0, mode: "static", color1: "stone", color2: "stone", color3: "stone", shape: 1, parameters: [50, 50, 50, 50],
                     direction: "up", movable: false, movableByForce: false, id: 0, delIfNearSameId: false, delete: false,
                     combustible: false, activeSides: [ "right" ], gameOverMode: "forceonactiveside", gameTicks: 0, elapsed: 0, canFall: false, 
-                    canJumpHigh: false, elecDie: false, spikeDie: false, isDead: false, range: 5, answer: "uo", group: 1
+                    canJumpHigh: false, canSwim: false, elecDie: false, spikeDie: false, waterDie: false, isDead: false, range: 5, answer: "uo", group: 1
                 },
             ],
             greenBalls: 1,

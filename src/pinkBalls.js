@@ -1,6 +1,7 @@
-import { falling, findElementByCoordinates, inWater, moveObject } from "./balUtils.js";
+import { falling, findElementByCoordinates, moveObject } from "./balUtils.js";
 import { hasForceDown, hasForceUp } from "./force.js";
 import { hasBottomGlideLeftToRight, hasBottomGlideRightToLeft, hasTopGlideLeftToRight, hasTopGlideRightToLeft } from "./triangleStones.js";
+import { inWater } from "./water.js";
 
 export function movePinkBalls(backData, gameData, gameInfo, gameVars) {
     let update = false;

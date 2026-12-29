@@ -23,6 +23,11 @@ function inBounds(x, y, maxX, maxY) {
     return x >= 0 && y >= 0 && x <= maxX && y <= maxY;
 }
 
+export function inWater(x, y, backData) {
+  const bd = getGameDataValue(backData, x, y);
+  return [20, 23, 252].includes(bd);
+}
+
 function isWater(objectNumber) {
     return [20, 23, 252].includes(objectNumber);
 }

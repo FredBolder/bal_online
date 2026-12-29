@@ -183,6 +183,7 @@ export function setProp(gameData, gameInfo, x, y, prop, value, message) {
             break;
         case "canFall":
         case "canJumpHigh":
+        case "canSwim":
         case "combustible":
         case "delIfNearSameId":
         case "elecDie":
@@ -195,6 +196,7 @@ export function setProp(gameData, gameInfo, x, y, prop, value, message) {
         case "sequence":
         case "spikeDie":
         case "sticky":
+        case "waterDie":
             if (typeof value !== "boolean") {
                 error = true;
             }
@@ -467,8 +469,8 @@ export function setProp(gameData, gameInfo, x, y, prop, value, message) {
         "stripes", "tailStripes"].includes(prop)) {
         list = "tropicalFish";
     }
-    if (isUserObject && ["activeSides", "answer", "canFall", "canJumpHigh", "color1", "color2", "color3", "combustible", "delIfNearSameId", "direction",
-        "elecDie", "gameOverMode", "gameTicks", "group", "id", "mode", "movable", "movableByForce", "range", "spikeDie", "targetX", "targetY"].includes(prop)) {
+    if (isUserObject && ["activeSides", "answer", "canFall", "canJumpHigh", "canSwim", "color1", "color2", "color3", "combustible", "delIfNearSameId", "direction",
+        "elecDie", "gameOverMode", "gameTicks", "group", "id", "mode", "movable", "movableByForce", "range", "spikeDie", "targetX", "targetY", "waterDie"].includes(prop)) {
         list = "userObjects";
     }
 

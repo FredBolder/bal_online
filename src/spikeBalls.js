@@ -1,5 +1,6 @@
 import { getGameDataValue, findElementByCoordinates, objectCanFall } from "./balUtils.js";
 import { hasForceDown, hasForceLeft, hasForceRight, hasForceUp, movableByForceOrEmpty } from "./force.js";
+import { rotateActiveSides, rotateDirection } from "./rotateGame.js";
 
 export function drawSpikeBall(ctx, xc, yc, size, angle = 0) {
     const R = size * 0.5;
@@ -284,8 +285,22 @@ export function checkSpikeBalls(backData, gameData, gameInfo, gameVars) {
                 break;
             case 263: {
                 idx = findElementByCoordinates(x, y, gameInfo.userObjects);
-                if (idx >= 0) {
-                    gameInfo.userObjects[idx].isDead = true;
+                if (idx < 0) {
+                    break;
+                }
+
+                const userObject = gameInfo.userObjects[idx];
+                if (userObject.isDead) {
+                    break;
+                }
+
+                const shape = userObject.shape;
+                userObject.isDead = true;
+                if (shape === 10 || shape === 11) {
+                    const x = userObject.x;
+                    const y = userObject.y;
+                    rotateDirection(userObject, false, x, y, x, y);
+                    rotateActiveSides(userObject, false, x, y, x, y);
                 }
                 break;
             }

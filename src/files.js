@@ -909,6 +909,10 @@ function buildLevelText(backData, gameData, gameInfo, gameVars) {
             line = `$canjumphigh: ${coordinates}, yes`;
             lines.push(line);
         }
+        if (userObject.canSwim) {
+            line = `$canswim: ${coordinates}, yes`;
+            lines.push(line);
+        }
         if (userObject.color1 !== "stone") {
             line = `$color1: ${coordinates}, ${userObject.color1}`;
             lines.push(line);
@@ -987,6 +991,10 @@ function buildLevelText(backData, gameData, gameInfo, gameVars) {
         }
         if (userObject.targetY !== 0) {
             line = `$targety: ${coordinates}, ${userObject.targetY}`;
+            lines.push(line);
+        }
+        if (userObject.waterDie) {
+            line = `$waterdie: ${coordinates}, yes`;
             lines.push(line);
         }
     }

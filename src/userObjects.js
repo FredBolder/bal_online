@@ -1,7 +1,9 @@
 import { findElementByCoordinates, getGameDataValue, hasWeightAbove, hasWeightBelow, moveObject } from "./balUtils";
 import { hasForceLeft, hasForceRight } from "./force.js";
 import { dist } from "./graphicUtils.js";
+import { rotateActiveSides, rotateDirection } from "./rotateGame.js";
 import { setArray, tryParseInt } from "./utils";
+import { inWater } from "./water.js";
 
 export function changeParameter(gameInfo, x, y, p, decrease) {
   const step = decrease ? -1 : 1;
@@ -252,6 +254,7 @@ export function checkUserObjects(backData, gameData, gameInfo, gameVars) {
   let gameOver = false;
   let update = false;
 
+  // Delete if near same ID
   for (let i = 0; i < gameInfo.userObjects.length; i++) {
     const userObject = gameInfo.userObjects[i];
 
@@ -301,6 +304,25 @@ export function checkUserObjects(backData, gameData, gameInfo, gameVars) {
     gameInfo.userObjects.splice(0, gameInfo.userObjects.length,
       ...gameInfo.userObjects.filter(obj => !obj.delete)
     );
+  }
+
+  // Check water
+  for (let i = 0; i < gameInfo.userObjects.length; i++) {
+    const userObject = gameInfo.userObjects[i];
+    if (!userObject.waterDie || userObject.isDead) {
+      continue;
+    }
+
+    if (inWater(userObject.x, userObject.y, backData)) {
+      userObject.isDead = true;
+      const shape = userObject.shape;
+      if (shape === 10 || shape === 11) {
+        const x = userObject.x;
+        const y = userObject.y;
+        rotateDirection(userObject, false, x, y, x, y);
+        rotateActiveSides(userObject, false, x, y, x, y);
+      }
+    }
   }
 
   // Check game over

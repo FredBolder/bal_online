@@ -82,6 +82,7 @@ const settingsInfo = [
   { name: "$bgcolor", params: 5, xy: true, yesno: -1 },
   { name: "$canfall", params: 3, xy: true, yesno: 2 },
   { name: "$canjumphigh", params: 3, xy: true, yesno: 2 },
+  { name: "$canswim", params: 3, xy: true, yesno: 2 },
   { name: "$changer", params: 5, xy: true, yesno: 2 },
   { name: "$color", params: 2, xy: false, yesno: -1 },
   { name: "$color1", params: -1, xy: true, yesno: -1 },
@@ -180,6 +181,7 @@ const settingsInfo = [
   { name: "$userkey2", params: -1, xy: false, yesno: -1 },
   { name: "$userobjectmode", params: 3, xy: true, yesno: -1 },
   { name: "$value", params: -1, xy: true, yesno: -1 },
+  { name: "$waterdie", params: 3, xy: true, yesno: 2 },
   { name: "$wavedirection", params: 1, xy: false, yesno: -1 },
   { name: "$waveheight", params: 1, xy: false, yesno: -1 },
   { name: "$wavelength", params: 1, xy: false, yesno: -1 },
@@ -604,6 +606,11 @@ export function checkSettings(data, settings) {
         }
         break;
       case "$canjumphigh":
+        if (validXY && !["Ӿ", 263].includes(data[y][x])) {
+          msg += `${settingNr(i)}No user object found at the coordinates ${x}, ${y}.\n`;
+        }
+        break;
+      case "$canswim":
         if (validXY && !["Ӿ", 263].includes(data[y][x])) {
           msg += `${settingNr(i)}No user object found at the coordinates ${x}, ${y}.\n`;
         }
@@ -1239,6 +1246,11 @@ export function checkSettings(data, settings) {
           msg += `${settingNr(i)}No detector found at the coordinates ${x}, ${y}.\n`;
         }
         break;
+      case "$waterdie":
+        if (validXY && !["Ӿ", 263].includes(data[y][x])) {
+          msg += `${settingNr(i)}No user object found at the coordinates ${x}, ${y}.\n`;
+        }
+        break;
       case "$wavedirection":
         if (valuesLowerCase[0] !== "left" && valuesLowerCase[0] !== "right") {
           msg += `${settingNr(i)}Invalid value ${valuesLowerCase[0]} for ${name}.\n`;
@@ -1367,12 +1379,13 @@ export function firstOfSeries(level) {
 
 export function fixLevel(backData, gameData, gameInfo) {
   const empty = [];
+  const gameRotatorPositions = [];
   const gravityChangerPositions = [];
   let result = "";
   let deleteCells = [];
-  let errorGameRotatorInNonSquareLevel = false;
   let errorMoreThanTwoBlueBalls = false;
   let foundBlue = false;
+  let foundGameRotator = false;
   let foundGravityChanger = false;
   let foundLava = false;
   let foundSmallGreen = false;
@@ -1422,10 +1435,8 @@ export function fixLevel(backData, gameData, gameInfo) {
           break;
         case 89:
         case 183:
-          if (xMax !== yMax) {
-            errorGameRotatorInNonSquareLevel = true;
-            gameData[i][j] = 0;
-          }
+          foundGameRotator = true;
+          gameRotatorPositions.push({ x: j, y: i });
           break;
         case 184:
         case 185:
@@ -1448,12 +1459,26 @@ export function fixLevel(backData, gameData, gameInfo) {
     }
   }
 
-  if (errorGameRotatorInNonSquareLevel) {
+  if (foundGameRotator && (xMax !== yMax)) {
     result += "There was a game rotator in a non square level.\n";
+    for (let i = 0; i < gameRotatorPositions.length; i++) {
+      const position = gameRotatorPositions[i];
+      gameData[position.y][position.x] = 0;
+    }
   }
+
   if (errorMoreThanTwoBlueBalls) {
     result += "There were more than two blue balls.\n";
   }
+
+  if (foundGameRotator && (foundWater || foundLava)) {
+    result += "There was a game rotator in a level with water and/or lava.\n";
+    for (let i = 0; i < gameRotatorPositions.length; i++) {
+      const position = gameRotatorPositions[i];
+      gameData[position.y][position.x] = 0;
+    }
+  }
+  
   if (foundGravityChanger && (foundWater || foundLava)) {
     result += "There was a gravity changer in a level with water and/or lava.\n";
     for (let i = 0; i < gravityChangerPositions.length; i++) {
@@ -1956,6 +1981,9 @@ export function loadLevelSettings(backData, gameData, gameInfo, gameVars, levelS
         break;
       case "$canjumphigh":
         setProp(gameData, gameInfo, x, y, "canJumpHigh", valuesLowerCase[2] === "yes", false);
+        break;
+      case "$canswim":
+        setProp(gameData, gameInfo, x, y, "canSwim", valuesLowerCase[2] === "yes", false);
         break;
       case "$changer":
         idx = findElementByCoordinates(x, y, gameInfo.changers);
@@ -2562,6 +2590,9 @@ export function loadLevelSettings(backData, gameData, gameInfo, gameVars, levelS
         break;
       case "$userkey2":
         gameInfo.userKey2 = value;
+        break;
+      case "$waterdie":
+        setProp(gameData, gameInfo, x, y, "waterDie", valuesLowerCase[2] === "yes", false);
         break;
       case "$wavedirection":
         if (valuesLowerCase[0] === "left" || valuesLowerCase[0] === "right") {

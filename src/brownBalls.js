@@ -1,7 +1,8 @@
-import { falling, findElementByCoordinates, getGameDataValue, inWater, moveObject } from "./balUtils.js";
+import { falling, findElementByCoordinates, getGameDataValue, moveObject } from "./balUtils.js";
 import { hasForceDown, hasForceUp } from "./force.js";
 import { hasBottomGlideLeftToRight, hasBottomGlideRightToLeft, hasTopGlideLeftToRight, hasTopGlideRightToLeft } from "./triangleStones.js";
 import { setArray } from "./utils.js";
+import { inWater } from "./water.js";
 
 export function checkBrownBalls(gameData, gameInfo) {
     let update = false;

@@ -1,0 +1,42 @@
+$activesides: 5, 9, bottom, left, right, top
+$canfall: 5, 9, yes
+$color1: 5, 9, #A6B83F
+$color2: 5, 9, #DDE68B
+$color3: 5, 9, #39451C
+$combustible: 5, 9, yes
+$elecdie: 5, 9, yes
+$gameovermode: 5, 9, nearactiveside
+$userobjectmode: 5, 9, movetoplayer
+$movablebyforce: 5, 9, yes
+$parameters: 5, 9, 2,19,40,0
+$shape: 5, 9, 11
+$spikedie: 5, 9, yes
+$waterdie: 5, 9, yes
+$activesides: 10, 9, bottom, left, right, top
+$canfall: 10, 9, yes
+$color1: 10, 9, #168ED0
+$color2: 10, 9, #78D8E5
+$color3: 10, 9, #123B64
+$combustible: 10, 9, yes
+$elecdie: 10, 9, yes
+$gameovermode: 10, 9, nearactiveside
+$userobjectmode: 10, 9, movetoplayer
+$movablebyforce: 10, 9, yes
+$parameters: 10, 9, 8,15,50,65
+$shape: 10, 9, 11
+$spikedie: 10, 9, yes
+111111111111111
+1             1
+1             1
+1             1
+1             1
+1             1
+1             1
+1             1
+1   1      1  1
+1   1Ӿ    Ӿ1  1
+1   11WWWW11  1
+11   1wwww1   1
+13   111111   1
+12            1
+111111111111111

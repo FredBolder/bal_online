@@ -316,7 +316,7 @@ function drawLevel(
         x: currentCol, y: currentRow, targetX: 0, targetY: 0, mode: "static", color1: "stone", color2: "stone", color3: "stone", 
         shape: 1, parameters: [50, 50, 50, 50], direction: "up", movable: true, movableByForce: false, id: 0,
         delIfNearSameId: false, delete: false, combustible: false, activeSides: [], gameOverMode: "none", gameTicks: 0, 
-        elapsed: 0, canFall: false, canJumpHigh: false, elecDie: false, spikeDie: false, isDead: false, range: 5, answer: "uo", 
+        elapsed: 0, canFall: false, canJumpHigh: false, canSwim: false, elecDie: false, spikeDie: false, waterDie: false, isDead: false, range: 5, answer: "uo", 
         group: 1
       };
 
@@ -1655,6 +1655,12 @@ function drawLevel(
           break;
         case 2314:
           drawTwoTextLines(context, "spike", "=die");
+          break;
+        case 2315:
+          drawTwoTextLines(context, "water", "=die");
+          break;
+        case 2316:
+          drawTwoTextLines(context, "can", "swim");
           break;
         default:
           drawFilledBox(ctx, xmin, ymin, w1, w2, "#464646");

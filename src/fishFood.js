@@ -1,9 +1,9 @@
 import { addObject } from "./addRemoveObject.js";
-import { falling, findElementByCoordinates, inWater, moveObject } from "./balUtils.js";
+import { falling, findElementByCoordinates, moveObject } from "./balUtils.js";
 import { hasForceUp } from "./force.js";
 import { dist } from "./graphicUtils.js";
 import { hasTopGlideLeftToRight, hasTopGlideRightToLeft } from "./triangleStones.js";
-import { getConnectedWater } from "./water.js";
+import { getConnectedWater, inWater } from "./water.js";
 
 function seededRandom(seed) {
     let x = Math.sin(seed) * 10000;
