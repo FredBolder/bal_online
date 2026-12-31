@@ -472,6 +472,8 @@ function BalPage() {
     p = code.indexOf(",");
     if (code.startsWith("!") && globalVars.uf) {
       showMessage("Info", stringToCode(code.slice(1).trim()));
+    } else if (code.startsWith("#") && globalVars.uf) { 
+       level = tryParseInt(code.slice(1), -1);
     } else if (p >= 0) {
       s1 = code.slice(0, p).trim();
       s2 = code.slice(p + 1).trim();

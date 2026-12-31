@@ -32,7 +32,7 @@ $color1: 6, 0, #9363B5
 $color2: 6, 0, #D5B4E8
 $color3: 6, 0, #392047
 $userobjectmode: 6, 0, movetoplayer
-$parameters: 6, 0, 1,1,40,400
+$parameters: 6, 0, 1,1,40,593
 $shape: 6, 0, 11
 $activesides: 7, 0, bottom, left, right, top
 $canfall: 7, 0, yes
@@ -59,7 +59,7 @@ $color2: 3, 1, #B5DDD2
 $color3: 3, 1, #1F4948
 $gameovermode: 3, 1, nearactiveside
 $userobjectmode: 3, 1, movetoplayer
-$parameters: 3, 1, 5,3,50,512
+$parameters: 3, 1, 5,3,50,1280
 $shape: 3, 1, 11
 $activesides: 4, 1, bottom, left, right, top
 $canfall: 4, 1, yes
@@ -68,7 +68,7 @@ $color2: 4, 1, #F3B46B
 $color3: 4, 1, #57251F
 $gameovermode: 4, 1, nearactiveside
 $userobjectmode: 4, 1, movetoplayer
-$parameters: 4, 1, 6,0,50,0
+$parameters: 4, 1, 6,0,50,384
 $shape: 4, 1, 11
 $activesides: 5, 1, bottom, left, right, top
 $canfall: 5, 1, yes
@@ -89,7 +89,7 @@ $elecdie: 6, 1, yes
 $gameovermode: 6, 1, nearactiveside
 $userobjectmode: 6, 1, movetoplayer
 $movablebyforce: 6, 1, yes
-$parameters: 6, 1, 8,15,50,65
+$parameters: 6, 1, 8,15,50,129
 $shape: 6, 1, 11
 $spikedie: 6, 1, yes
 $activesides: 7, 1, bottom, left, right, top

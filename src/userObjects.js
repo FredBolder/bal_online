@@ -915,7 +915,7 @@ export function presetUserObject(userObject, preset) {
       userObject.color2 = "#D5B4E8";
       userObject.color3 = "#392047";
       userObject.gameOverMode = "none";
-      setArray(userObject.parameters, [1, 1, 40, 384]);
+      setArray(userObject.parameters, [1, 1, 40, 577]);
       break;
     case "monster5":
       userObject.color1 = "#718F55";
@@ -975,7 +975,7 @@ export function presetUserObject(userObject, preset) {
       userObject.color1 = "#168ED0";
       userObject.color2 = "#78D8E5";
       userObject.color3 = "#123B64";
-      setArray(userObject.parameters, [8, 15, 50, 65]);
+      setArray(userObject.parameters, [8, 15, 50, 129]);
       break;
     default:
       break;
