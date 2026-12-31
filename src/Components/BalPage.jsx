@@ -87,7 +87,7 @@ import arrowUp from "../Images/arrow_up.svg";
 import arrowUpLeft from "../Images/arrow_up_left.svg";
 import arrowUpRight from "../Images/arrow_up_right.svg";
 import selectButton from "../Images/select_button.png";
-import { changeParameter, changeParameters, presetUserObject, userObjectMaxRange } from "../userObjects.js";
+import { changeGravity, changeParameter, changeParameters, presetUserObject, userObjectMaxRange } from "../userObjects.js";
 import { loadMusicFonts } from "../musicFonts.js";
 import { inWater } from "../water.js";
 
@@ -883,6 +883,7 @@ function BalPage() {
       if (globalVars.createLevel) {
         saveUndo("Import level", "level");
       }
+      createLevelSelectedCell = null;
       clearMemory(1);
       clearMemory(2);
       globalVars.isInOtherWorld = false;
@@ -2325,11 +2326,13 @@ function BalPage() {
         break;
       case "gravityDown":
         gameVars.gravity = "down";
+        changeGravity(gameInfo, gameVars);
         updateGameButtonsDisplay();
         info.update = true;
         break;
       case "gravityUp":
         gameVars.gravity = "up";
+        changeGravity(gameInfo, gameVars);
         updateGameButtonsDisplay();
         info.update = true;
         break;

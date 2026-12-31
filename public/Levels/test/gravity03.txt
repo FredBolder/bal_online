@@ -1,0 +1,37 @@
+$activesides: 18, 9, bottom, left, right, top
+$canfall: 18, 9, yes
+$color1: 18, 9, #A6B83F
+$color2: 18, 9, #DDE68B
+$color3: 18, 9, #39451C
+$combustible: 18, 9, yes
+$elecdie: 18, 9, yes
+$gameovermode: 18, 9, nearactiveside
+$userobjectmode: 18, 9, movetoplayer
+$movablebyforce: 18, 9, yes
+$parameters: 18, 9, 2,19,40,0
+$shape: 18, 9, 11
+$spikedie: 18, 9, yes
+$activesides: 22, 9, bottom, left, right, top
+$canfall: 22, 9, yes
+$color1: 22, 9, #168ED0
+$color2: 22, 9, #78D8E5
+$color3: 22, 9, #123B64
+$combustible: 22, 9, yes
+$elecdie: 22, 9, yes
+$gameovermode: 22, 9, nearactiveside
+$userobjectmode: 22, 9, movetoplayer
+$movablebyforce: 22, 9, yes
+$parameters: 22, 9, 8,15,50,65
+$shape: 22, 9, 11
+$spikedie: 22, 9, yes
+111111111111111111111111
+1     З                1
+1                      1
+1                      1
+1                      1
+1                      1
+1                      1
+1                      1
+13                     1
+1    2Є           Ӿ   Ӿ1
+111111111111111111111111

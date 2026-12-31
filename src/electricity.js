@@ -47,7 +47,7 @@ export function checkElectricity(backData, gameData, gameInfo, gameVars) {
                     }
 
                     userObject.isDead = true;
-                    if (shape === 10 || shape === 11) {
+                    if (shape === 11) {
                         const x = userObject.x;
                         const y = userObject.y;
                         rotateDirection(userObject, false, x, y, x, y);
@@ -93,7 +93,7 @@ export function checkElectricity(backData, gameData, gameInfo, gameVars) {
                     const shape = userObject.shape;
                     if (userObject.elecDie && !userObject.isDead && connectedWater.has(`${userObject.x},${userObject.y}`)) {
                         userObject.isDead = true;
-                        if (shape === 10 || shape === 11) {
+                        if (shape === 11) {
                             const x = userObject.x;
                             const y = userObject.y;
                             rotateDirection(userObject, false, x, y, x, y);

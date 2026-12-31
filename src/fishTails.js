@@ -302,19 +302,6 @@ export function getTailDimensions(tail, bodyLength, bodyHeight) {
     return { tailWidth, tailHeight };
 }
 
-export function drawCross(ctx, x, y) {
-    // for debug
-    const l = 2;
-
-    ctx.beginPath();
-    ctx.strokeStyle = "green";
-    ctx.moveTo(x - l, y - l);
-    ctx.lineTo(x + l, y + l);
-    ctx.moveTo(x - l, y + l);
-    ctx.lineTo(x + l, y - l);
-    ctx.stroke();
-}
-
 export function drawTail(ctx, xLeft, yCenter, tailType, tailWidth, tailHeight, connectionHeight, colors, stripes) {
     const color = colors.tail;
     const tailTop = yCenter - (tailHeight * 0.5);

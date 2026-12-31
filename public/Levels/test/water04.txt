@@ -1,0 +1,32 @@
+$has: divingglasses
+$activesides: 13, 1, bottom, left, right, top
+$canfall: 13, 1, yes
+$canswim: 13, 1, yes
+$color1: 13, 1, #438FC2
+$color2: 13, 1, #A9D9E8
+$color3: 13, 1, #173B5A
+$combustible: 13, 1, yes
+$elecdie: 13, 1, yes
+$gameovermode: 13, 1, nearactiveside
+$userobjectmode: 13, 1, movetoplayer
+$movablebyforce: 13, 1, yes
+$parameters: 13, 1, 0,2,50,0
+$range: 13, 1, 20
+$shape: 13, 1, 11
+$spikedie: 13, 1, yes
+$background: 1, 10, 1, 1, 23
+111111111111111
+1            Ӿ1
+13        11111
+1             1
+1WWWWWWWWWWWWW1
+1wwwwwwwwwwwww1
+1wwwwwwwwwwwww1
+1wwwwwwwwwwwww1
+1wwwwwwwwwwwww1
+1wwwwwwwwwwwww1
+12wwwwwwwwwwww1
+1wwwwwwwwwwwww1
+1wwwwwwwwwwwww1
+1wwwwwwwwwwwww1
+111111111111111

@@ -8,6 +8,7 @@ import { checkSettings, loadLevelSettings } from "./levels.js";
 import { coordinatesToFishName, objectNumberToObjectGeneralName, objectNumberToObjectName, objectNumberToObjectAbbreviation } from "./objects.js";
 import { movePusher } from "./pushers.js";
 import { setTimeBombsTime } from "./timeBombs.js";
+import { changeGravity } from "./userObjects.js";
 import { randomInt, tryParseInt } from "./utils.js";
 import { activateYellowPushers } from "./yellowPushers.js";
 
@@ -557,10 +558,12 @@ export function checkPistonsTriggers(backData, gameData, gameInfo, gameVars, par
                     }
                     if (detector.target === "gravitydown") {
                         gameVars.gravity = "down";
+                        changeGravity(gameInfo, gameVars);
                         result.updated = true;
                     }
                     if (detector.target === "gravityup") {
                         gameVars.gravity = "up";
+                        changeGravity(gameInfo, gameVars);
                         result.updated = true;
                     }
 

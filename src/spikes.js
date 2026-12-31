@@ -165,7 +165,7 @@ function userObjectDie(userObject) {
 
     userObject.isDead = true;
     const shape = userObject.shape;
-    if (shape === 10 || shape === 11) {
+    if (shape === 11) {
         const x = userObject.x;
         const y = userObject.y;
         rotateDirection(userObject, false, x, y, x, y);

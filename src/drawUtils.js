@@ -10,6 +10,17 @@ export function drawCircle(ctx, xc, yc, radius, color) {
   ctx.stroke();
 }
 
+export function drawCross(ctx, x, y, size = 2) {
+    // for debug
+    ctx.beginPath();
+    ctx.strokeStyle = "green";
+    ctx.moveTo(x - size, y - size);
+    ctx.lineTo(x + size, y + size);
+    ctx.moveTo(x - size, y + size);
+    ctx.lineTo(x + size, y - size);
+    ctx.stroke();
+}
+
 export function drawFilledBox(ctx, x, y, width, height, colorOrPattern, shadow = false) {
   const rx = Math.round(x);
   const ry = Math.round(y);

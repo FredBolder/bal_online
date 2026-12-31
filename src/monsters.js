@@ -228,15 +228,13 @@ function drawHorns01(ctx, size, cx, top, hornColor, outline, lineWidth, variatio
     ctx.restore();
 }
 
-function drawEars01(ctx, size, cx, top, bodyColor, outline, lineWidth, variation) {
+function drawEars01(ctx, size, cx, top, headScale, bodyColor, outline, lineWidth, variation) {
     let earScale = 1;
 
     switch (variation) {
         case 2:
-            earScale = 0.9;
-            break;
         case 3:
-            earScale = 0.9;
+            earScale = 0.7;
             break;
         case 4:
             earScale = 0.85;
@@ -244,6 +242,15 @@ function drawEars01(ctx, size, cx, top, bodyColor, outline, lineWidth, variation
         default:
             break;
     }
+
+    const headCenterY = top + size * 0.345;
+
+    // Apply the same scaling as the head
+    ctx.save();
+
+    ctx.translate(cx, headCenterY);
+    ctx.scale(headScale, headScale);
+    ctx.translate(-cx, -headCenterY);
 
     for (const side of [-1, 1]) {
         const ex = cx + side * size * 0.275;
@@ -264,78 +271,122 @@ function drawEars01(ctx, size, cx, top, bodyColor, outline, lineWidth, variation
                 );
                 break;
 
-            case 2: // Elf ears
-                earPath.moveTo(-size * 0.055, -size * 0.065);
+            case 2: { // Elf ears
+                // Anchor points
+                const pt1 = {
+                    x: -size * 0.04,
+                    y: -size * 0.04
+                };
 
-                earPath.bezierCurveTo(
-                    -size * 0.015, -size * 0.105,
-                    size * 0.09, -size * 0.105,
-                    size * 0.165, -size * 0.125
-                );
+                const pt2 = {
+                    x: size * 0.215,
+                    y: -size * 0.25
+                };
 
-                earPath.bezierCurveTo(
-                    size * 0.135, -size * 0.055,
-                    size * 0.075, size * 0.04,
-                    size * 0.015, size * 0.075
-                );
+                const pt3 = {
+                    x: -size * 0.04,
+                    y: size * 0.08
+                };
 
+                // Control points
+                const cp1 = {
+                    x: size * 0.03,
+                    y: -size * 0.15
+                };
+
+                const cp2 = {
+                    x: size * 0.08,
+                    y: size * 0.09
+                };
+
+                earPath.moveTo(pt1.x, pt1.y);
+
+                // Upper contour: pt1 -> pt2
                 earPath.quadraticCurveTo(
-                    -size * 0.055, size * 0.025,
-                    -size * 0.055, -size * 0.065
+                    cp1.x, cp1.y,
+                    pt2.x, pt2.y
+                );
+
+                // Lower contour: pt2 -> pt3
+                earPath.quadraticCurveTo(
+                    cp2.x, cp2.y,
+                    pt3.x, pt3.y
                 );
 
                 earPath.closePath();
+
                 break;
+            }
 
-            case 3: // Goblin ears
-                earPath.moveTo(-size * 0.055, -size * 0.065);
+            case 3: { // Goblin ears
+                // Anchor points
+                const pt1 = {
+                    x: -size * 0.045,
+                    y: -size * 0.045
+                };
 
-                earPath.bezierCurveTo(
-                    -size * 0.025, -size * 0.12,
-                    size * 0.045, -size * 0.19,
-                    size * 0.145, -size * 0.205
+                const pt2 = {
+                    x: size * 0.19,
+                    y: -size * 0.19
+                };
+
+                const pt3 = {
+                    x: -size * 0.045,
+                    y: size * 0.10
+                };
+
+                // Control points
+                const cp1 = {
+                    x: size * 0.025,
+                    y: -size * 0.13
+                };
+
+                const cp2 = {
+                    x: size * 0.085,
+                    y: size * 0.15
+                };
+
+                earPath.moveTo(pt1.x, pt1.y);
+
+                // Upper contour: pt1 -> pt2
+                earPath.quadraticCurveTo(
+                    cp1.x, cp1.y,
+                    pt2.x, pt2.y
                 );
 
-                earPath.bezierCurveTo(
-                    size * 0.13, -size * 0.115,
-                    size * 0.085, size * 0.015,
-                    size * 0.015, size * 0.085
-                );
-
-                earPath.bezierCurveTo(
-                    -size * 0.055, size * 0.04,
-                    -size * 0.075, -size * 0.015,
-                    -size * 0.055, -size * 0.065
-                );
-
-                earPath.closePath();
-                break;
-
-            case 4: {
-                // Broad goblin ears
-                earPath.moveTo(-size * 0.055, -size * 0.065);
-
-                earPath.bezierCurveTo(
-                    -size * 0.015, -size * 0.13,
-                    size * 0.095, -size * 0.13,
-                    size * 0.205, -size * 0.035
-                );
-
-                earPath.bezierCurveTo(
-                    size * 0.17, size * 0.01,
-                    size * 0.125, size * 0.075,
-                    size * 0.045, size * 0.085
-                );
-
-                earPath.bezierCurveTo(
-                    -size * 0.02, size * 0.09,
-                    -size * 0.075, size * 0.03,
-                    -size * 0.055, -size * 0.065
+                // Lower contour: pt2 -> pt3
+                earPath.quadraticCurveTo(
+                    cp2.x, cp2.y,
+                    pt3.x, pt3.y
                 );
 
                 earPath.closePath();
                 break;
             }
+
+            case 4: // Broad goblin ears
+                earPath.moveTo(-size * 0.13, -size * 0.075);
+
+                earPath.bezierCurveTo(
+                    -size * 0.07, -size * 0.14,
+                    size * 0.08, -size * 0.14,
+                    size * 0.205, -size * 0.035
+                );
+
+                earPath.bezierCurveTo(
+                    size * 0.17, size * 0.015,
+                    size * 0.105, size * 0.08,
+                    size * 0.025, size * 0.09
+                );
+
+                earPath.bezierCurveTo(
+                    -size * 0.06, size * 0.10,
+                    -size * 0.15, size * 0.025,
+                    -size * 0.13, -size * 0.075
+                );
+
+                earPath.closePath();
+                break;
 
             default:
                 ctx.restore();
@@ -351,6 +402,8 @@ function drawEars01(ctx, size, cx, top, bodyColor, outline, lineWidth, variation
 
         ctx.restore();
     }
+
+    ctx.restore();
 }
 
 function drawEyebrows01(ctx, size, cx, top, color) {
@@ -2328,6 +2381,7 @@ export function drawMonster(ctx, xmin, ymin, xmax, ymax, parameters, color1, col
     const frogEyes = (p1 >= 16 && p1 <= 19);
 
     // Variations
+    let headVariation = 3;
     let horns = !eyeStalks && !frogEyes;
     let ears = !eyeStalks && !frogEyes;
     let eyebrows = true;
@@ -2356,7 +2410,9 @@ export function drawMonster(ctx, xmin, ymin, xmax, ymax, parameters, color1, col
     if (!eyeStalks && (!frogEyes) && ((p4 & 32) !== 0)) {
         legSize = 3;
     }
-
+    if ((p4 & 256) > 0) {
+        headVariation = 2;
+    }
     const head = !eyeStalks && !frogEyes && legSize === 1;
 
     ctx.save();
@@ -2388,6 +2444,19 @@ export function drawMonster(ctx, xmin, ymin, xmax, ymax, parameters, color1, col
 
     // Ears
     if (ears) {
+        // Scaling must be the same as in drawHead01
+        let headScale = 1;
+        switch (headVariation) {
+            case 2:
+                headScale = 0.9;
+                break;
+            case 3:
+                headScale = 0.9;
+                break;
+            default:
+                break;
+        }
+
         let variation = 1;
         if ((p4 & 64) > 0) {
             variation = 3;
@@ -2398,7 +2467,8 @@ export function drawMonster(ctx, xmin, ymin, xmax, ymax, parameters, color1, col
         if (((p4 & 64) > 0) && ((p4 & 128) > 0)) {
             variation = 4;
         }
-        drawEars01(ctx, size, cx, top, bodyColor, outline, lineWidth, variation);
+
+        drawEars01(ctx, size, cx, top, headScale, bodyColor, outline, lineWidth, variation);
     }
 
     // Arms
@@ -2614,11 +2684,7 @@ export function drawMonster(ctx, xmin, ymin, xmax, ymax, parameters, color1, col
 
     // Head
     if (head) {
-        let variation = 3;
-        if ((p4 & 256) > 0) {
-            variation = 2;
-        }
-        drawHead01(ctx, size, cx, top, bodyColor, outline, lineWidth, variation);
+        drawHead01(ctx, size, cx, top, bodyColor, outline, lineWidth, headVariation);
     }
 
     // Eyes

@@ -26,14 +26,10 @@ import { checkYellowStoppers } from "./yellowStoppers.js";
 
 export const canFall = [2, 4, 8, 40, 93, 94, 245, 256];
 
-export function objectCanFall(gameData, gameInfo, x, y, filter = -1) {
+export function objectCanFall(gameData, gameInfo, x, y) {
   // Pink balls and brown balls can also fall, but that works in a different way because of the falling speed.
   const gd = getGameDataValue(gameData, x, y);
   let idx = -1;
-
-  if (filter >= 0 && filter !== gd) {
-    return false;
-  }
 
   switch (gd) {
     case 2:
@@ -59,6 +55,35 @@ export function objectCanFall(gameData, gameInfo, x, y, filter = -1) {
     default:
       return false;
   }
+}
+
+function userObjectFall(backData, gameData, gameInfo, gameVars, x, y) {
+  const gd = getGameDataValue(gameData, x, y);
+  if (gd !== 263) {
+    return false;
+  }
+
+  const idx = findElementByCoordinates(x, y, gameInfo.userObjects);
+  if (idx < 0) {
+    return false;
+  }
+
+  const userObject = gameInfo.userObjects[idx];
+  const bd = getGameDataValue(backData, x, y);
+  const water = (bd === 23);
+
+  if ((gameVars.gravity === "down") && userObject.canFall && hasSpikeBallWeightAbove(gameData, gameInfo, x, y)) {
+    return true;
+  }
+
+  if ((gameVars.gravity === "up") && userObject.canFall && hasSpikeBallWeightBelow(gameData, gameInfo, x, y)) {
+    return true;
+  }
+
+  if (water && userObject.canSwim && !userObject.isDead) {
+    return false;
+  }
+  return userObject.canFall;
 }
 
 const phaseThroughObjects = [1, 10, 11, 12, 15, 16, 17, 18, 21, 30, 35, 87, 88, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 169, 198];
@@ -831,8 +856,6 @@ export function charToNumber(c) {
 }
 
 export function checkFalling(backData, gameData, gameInfo, gameVars) {
-  let forceDown = false;
-  let forceUp = false;
   let idx = -1;
   let skip = false;
   let result = {};
@@ -909,11 +932,11 @@ export function checkFalling(backData, gameData, gameInfo, gameVars) {
 
         if (element2 !== 0) continue;
 
-        forceUp = hasForceUp(gameData, gameInfo, j, i);
+        if (hasForceUp(gameData, gameInfo, j, i)) continue;
 
         if (([2, 8, 93, 94].includes(element1) && falling(j, i, backData, gameData, gameInfo, gameVars)) ||
-          (([4, 40, 245, 256].includes(element1) || objectCanFall(gameData, gameInfo, j, i, 263)) && !forceUp) ||
-          ([27, 243, 248].includes(element1) && !forceUp && (backData[i][j] !== 23 || hasSpikeBallWeightAbove(gameData, gameInfo, j, i)))) {
+          ([4, 40, 245, 256].includes(element1) || userObjectFall(backData, gameData, gameInfo, gameVars, j, i)) ||
+          ([27, 243, 248].includes(element1) && (backData[i][j] !== 23 || hasSpikeBallWeightAbove(gameData, gameInfo, j, i)))) {
           skip = ((element1 === 2) && (gameVars.skipFalling > 0));
           if (skip) {
             gameVars.skipFalling--;
@@ -995,11 +1018,12 @@ export function checkFalling(backData, gameData, gameInfo, gameVars) {
         const element1 = getGameDataValue(gameData, j, i);
         const element2 = getGameDataValue(gameData, j, i - 1);
 
-        forceDown = hasForceDown(gameData, gameInfo, j, i);
+        if (element2 !== 0) continue;
 
-        if (element2 === 0 &&
-          (([2, 8, 93, 94].includes(element1) && falling(j, i, backData, gameData, gameInfo, gameVars)) ||
-            (([4, 40, 245, 256].includes(element1) || objectCanFall(gameData, gameInfo, j, i, 263)) && !forceDown))) {
+        if (hasForceDown(gameData, gameInfo, j, i)) continue;
+
+        if (([2, 8, 93, 94].includes(element1) && falling(j, i, backData, gameData, gameInfo, gameVars)) ||
+          ([4, 40, 245, 256].includes(element1) || userObjectFall(backData, gameData, gameInfo, gameVars, j, i))) {
           skip = ((element1 === 2) && (gameVars.skipFalling > 0));
           if (skip) {
             gameVars.skipFalling--;

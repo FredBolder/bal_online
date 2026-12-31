@@ -5,6 +5,25 @@ import { rotateActiveSides, rotateDirection } from "./rotateGame.js";
 import { setArray, tryParseInt } from "./utils";
 import { inWater } from "./water.js";
 
+export function changeGravity(gameInfo, gameVars) {
+  for (let i = 0; i < gameInfo.userObjects.length; i++) {
+    const userObject = gameInfo.userObjects[i];
+    if (userObject.shape !== 11) continue;
+
+    const direction = userObject.direction;
+    if (direction !== "up" && direction !== "down") continue;
+    if (gameVars.gravity === "down" && userObject.direction === "up") continue;
+    if (gameVars.gravity === "up" && userObject.direction === "down") continue;
+
+    const x = userObject.x;
+    const y = userObject.y;
+    rotateDirection(userObject, false, x, y, x, y);
+    rotateDirection(userObject, false, x, y, x, y);
+    rotateActiveSides(userObject, false, x, y, x, y);
+    rotateActiveSides(userObject, false, x, y, x, y);
+  }
+}
+
 export function changeParameter(gameInfo, x, y, p, decrease) {
   const step = decrease ? -1 : 1;
   let idx = -1;
@@ -316,7 +335,7 @@ export function checkUserObjects(backData, gameData, gameInfo, gameVars) {
     if (inWater(userObject.x, userObject.y, backData)) {
       userObject.isDead = true;
       const shape = userObject.shape;
-      if (shape === 10 || shape === 11) {
+      if (shape === 11) {
         const x = userObject.x;
         const y = userObject.y;
         rotateDirection(userObject, false, x, y, x, y);
@@ -425,7 +444,7 @@ export function gameOverModes() {
   return ["forceonactiveside", "forcetoolongonactiveside", "nearactiveside", "none", "toolongnearactiveside"];
 }
 
-export function moveUserObject(gameData, gameInfo, gameVars) {
+export function moveUserObject(backData, gameData, gameInfo, gameVars) {
   let update = false;
 
   const gravityDown = (gameVars.gravity === "down");
@@ -453,6 +472,7 @@ export function moveUserObject(gameData, gameInfo, gameVars) {
     const range = userObject.range;
     const x = userObject.x;
     const y = userObject.y;
+    const swim = (userObject.canSwim && (getGameDataValue(backData, x, y) === 23));
     const xb1 = gameInfo.blueBall1.x;
     const yb1 = gameInfo.blueBall1.y;
     const xb2 = gameInfo.blueBall2.x;
@@ -532,7 +552,7 @@ export function moveUserObject(gameData, gameInfo, gameVars) {
         newX--;
       }
     }
-    if (!canFall) {
+    if (!canFall || swim) {
       emptyAbove = getGameDataValue(gameData, newX, newY - 1) === 0;
       emptyBelow = getGameDataValue(gameData, newX, newY + 1) === 0;
       if (y < targetY && emptyBelow) {
@@ -543,7 +563,7 @@ export function moveUserObject(gameData, gameInfo, gameVars) {
       }
     }
 
-    if ((!canFall || gravityDown) && newX === x && newY === y) {
+    if ((!canFall || swim || gravityDown) && newX === x && newY === y) {
       emptyAbove = getGameDataValue(gameData, newX, newY - 1) === 0;
       emptyAboveLeft = getGameDataValue(gameData, newX - 1, newY - 1) === 0;
       emptyAboveRight = getGameDataValue(gameData, newX + 1, newY - 1) === 0;
@@ -555,7 +575,7 @@ export function moveUserObject(gameData, gameInfo, gameVars) {
         newY--;
       }
     }
-    if ((!canFall || !gravityDown) && newX === x && newY === y) {
+    if ((!canFall || swim || !gravityDown) && newX === x && newY === y) {
       emptyBelow = getGameDataValue(gameData, newX, newY + 1) === 0;
       emptyBelowLeft = getGameDataValue(gameData, newX - 1, newY + 1) === 0;
       emptyBelowRight = getGameDataValue(gameData, newX + 1, newY + 1) === 0;
@@ -568,7 +588,7 @@ export function moveUserObject(gameData, gameInfo, gameVars) {
       }
     }
 
-    if (canJumpHigh && (!canFall || gravityDown) && newX === x && newY === y) {
+    if (canJumpHigh && canFall && gravityDown && newX === x && newY === y) {
       emptyAbove = getGameDataValue(gameData, newX, newY - 1) === 0;
       emptyAbove2 = getGameDataValue(gameData, newX, newY - 2) === 0;
       emptyAboveLeft2 = getGameDataValue(gameData, newX - 1, newY - 2) === 0;
@@ -581,7 +601,7 @@ export function moveUserObject(gameData, gameInfo, gameVars) {
         newY -= 2;
       }
     }
-    if (canJumpHigh && (!canFall || !gravityDown) && newX === x && newY === y) {
+    if (canJumpHigh && canFall && !gravityDown && newX === x && newY === y) {
       emptyBelow = getGameDataValue(gameData, newX, newY + 1) === 0;
       emptyBelow2 = getGameDataValue(gameData, newX, newY + 2) === 0;
       emptyBelowLeft2 = getGameDataValue(gameData, newX - 1, newY + 2) === 0;

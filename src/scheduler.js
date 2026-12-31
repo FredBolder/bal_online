@@ -474,7 +474,7 @@ export async function gameScheduler(backData, gameData, gameInfo, gameVars, chec
             if ((gameVars.timeFreezer === 0) && (gameInfo.userObjects.length > 0)) {
                 if (gameVars.userObjectCounter >= gameVars.userObjectCountTo) {
                     gameVars.userObjectCounter = 0;
-                    if (moveUserObject(gameData, gameInfo, gameVars)) {
+                    if (moveUserObject(backData, gameData, gameInfo, gameVars)) {
                         updateCanvas = true;
                     }
                 }
