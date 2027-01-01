@@ -1374,7 +1374,7 @@ function BalPage() {
                 arr2 = [2255, 2297, 2298, 2299, 2256, 2257, 2258, 2259, 2260, 2261, 2262, 2270, 2271, 2272, 2100, 2101];
                 break;
               case 4:
-                arr2 = [2273, 2274, 2275, 2276, 2277, 2278, 2279, 2280, 2281, 2282, 2283, 0, 0, 0, 2100, 2101];
+                arr2 = [2273, 2274, 2275, 2276, 2277, 2278, 2279, 2280, 2281, 2282, 2283, 2284, 0, 0, 2100, 2101];
                 break;
               default:
                 // page 1
@@ -3919,6 +3919,9 @@ function BalPage() {
                       break;
                     case 2283:
                       presetUserObject(obj, "monster14");
+                      break;
+                    case 2284:
+                      presetUserObject(obj, "monster15");
                       break;
                     case 2297:
                       presetUserObject(obj, "spike2");

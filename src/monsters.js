@@ -1,3 +1,100 @@
+function drawBodyVariation(ctx, cx, top, size, bodyColor, outline, lineWidth, bodyOffsetY = 0, bottomOffset = 0) {
+    const headScale = 0.9;
+    const headCenterY = 0.35;
+
+    // Clamp bottomOffset to 0-1
+    bottomOffset = Math.max(0, Math.min(1, bottomOffset));
+
+    // Vertical compression of the lower half of the body
+    const bodyJoinY = 0.594266;
+    const bodyScale = 1 - bottomOffset * 0.65;
+
+    const hx = value => cx + size * value * headScale;
+
+    const hy = value =>
+        top + size * (headCenterY + (value - headCenterY) * headScale) + bodyOffsetY;
+
+    // Original Y coordinates (head and upper body)
+    const by = value => top + size * value + bodyOffsetY;
+
+    // Compressed Y coordinates (lower body)
+    const bodyY = value =>
+        by(bodyJoinY + (value - bodyJoinY) * bodyScale);
+
+    ctx.beginPath();
+
+    // Top and right side of head
+    ctx.moveTo(cx, hy(0.115));
+
+    ctx.bezierCurveTo(
+        hx(0.17), hy(0.115),
+        hx(0.275), hy(0.15),
+        hx(0.285), hy(0.255)
+    );
+
+    ctx.bezierCurveTo(
+        hx(0.297), hy(0.291),
+        hx(0.301), hy(0.327),
+        hx(0.29732), hy(0.36204)
+    );
+
+    // Right transition to body
+    ctx.bezierCurveTo(
+        cx + size * 0.26024, by(0.430836),
+        cx + size * 0.261066, by(0.524266),
+        cx + size * 0.261186, by(0.594266)
+    );
+
+    // Right side of body
+    ctx.bezierCurveTo(
+        cx + size * 0.2613, bodyY(0.65935),
+        cx + size * 0.248, bodyY(0.736),
+        cx + size * 0.22, bodyY(0.82)
+    );
+
+    // Bottom
+    ctx.bezierCurveTo(
+        cx + size * 0.16, bodyY(0.92),
+        cx - size * 0.16, bodyY(0.92),
+        cx - size * 0.22, bodyY(0.82)
+    );
+
+    // Left side of body
+    ctx.bezierCurveTo(
+        cx - size * 0.248, bodyY(0.736),
+        cx - size * 0.2613, bodyY(0.65935),
+        cx - size * 0.261186, by(0.594266)
+    );
+
+    // Left transition to head
+    ctx.bezierCurveTo(
+        cx - size * 0.261066, by(0.524266),
+        cx - size * 0.26024, by(0.430836),
+        hx(-0.29732), hy(0.36204)
+    );
+
+    // Left side of head
+    ctx.bezierCurveTo(
+        hx(-0.301), hy(0.327),
+        hx(-0.297), hy(0.291),
+        hx(-0.285), hy(0.255)
+    );
+
+    ctx.bezierCurveTo(
+        hx(-0.275), hy(0.15),
+        hx(-0.17), hy(0.115),
+        cx, hy(0.115)
+    );
+
+    ctx.closePath();
+
+    ctx.fillStyle = bodyColor;
+    ctx.fill();
+    ctx.strokeStyle = outline;
+    ctx.lineWidth = lineWidth;
+    ctx.stroke();
+}
+
 function drawHead01(ctx, size, cx, top, bodyColor, outline, lineWidth, variation = 1) {
     let headScale = 1;
 
@@ -2379,8 +2476,10 @@ export function drawMonster(ctx, xmin, ymin, xmax, ymax, parameters, color1, col
 
     const eyeStalks = (p1 >= 10 && p1 <= 14);
     const frogEyes = (p1 >= 16 && p1 <= 19);
+    const longLegs = ((p4 & 32) > 0);
 
     // Variations
+    let bodyVariation = ((p4 & 2048) > 0) && !eyeStalks && !frogEyes;
     let headVariation = 3;
     let horns = !eyeStalks && !frogEyes;
     let ears = !eyeStalks && !frogEyes;
@@ -2404,16 +2503,16 @@ export function drawMonster(ctx, xmin, ymin, xmax, ymax, parameters, color1, col
     if ((p4 & 16) !== 0) {
         rightHandUp = true;
     }
-    if (frogEyes) {
+    if (frogEyes || bodyVariation) {
         legSize = 2;
     }
-    if (!eyeStalks && (!frogEyes) && ((p4 & 32) !== 0)) {
+    if (!bodyVariation && !eyeStalks && (!frogEyes) && longLegs) {
         legSize = 3;
     }
     if ((p4 & 512) > 0) {
         headVariation = 2;
     }
-    const head = !eyeStalks && !frogEyes && legSize === 1;
+    const head = !bodyVariation && !eyeStalks && !frogEyes && legSize === 1;
 
     ctx.save();
     ctx.lineCap = 'round';
@@ -2456,6 +2555,9 @@ export function drawMonster(ctx, xmin, ymin, xmax, ymax, parameters, color1, col
             default:
                 break;
         }
+        if (!head) {
+            headScale = 0.9;
+        }
 
         let variation = (p4 & (64 + 128 + 256)) / 64;
         drawEars01(ctx, size, cx, top, headScale, bodyColor, outline, lineWidth, variation);
@@ -2472,6 +2574,10 @@ export function drawMonster(ctx, xmin, ymin, xmax, ymax, parameters, color1, col
             break;
         default:
             break;
+    }
+
+    if (bodyVariation) {
+      armsOffsetY = -size * 0.1; 
     }
 
     if (rightHandUp) {
@@ -2600,7 +2706,9 @@ export function drawMonster(ctx, xmin, ymin, xmax, ymax, parameters, color1, col
             break;
     }
 
-    if (head) {
+    if (bodyVariation) {
+        drawBodyVariation(ctx, cx, top, size, bodyColor, outline, lineWidth, 0, longLegs ? 0.5 : 0);
+    } else if (head) {
         ctx.beginPath();
         ctx.moveTo(cx - (size * 0.18), top + (size * 0.48) + bodyOffsetY);
         ctx.bezierCurveTo(

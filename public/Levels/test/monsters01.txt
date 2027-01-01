@@ -186,8 +186,17 @@ $gameovermode: 4, 3, nearactiveside
 $userobjectmode: 4, 3, movetoplayer
 $parameters: 4, 3, 19,11,50,0
 $shape: 4, 3, 11
+$activesides: 5, 3, bottom, left, right, top
+$canfall: 5, 3, yes
+$color1: 5, 3, #B04B3E
+$color2: 5, 3, #EDB7A5
+$color3: 5, 3, #5B2524
+$gameovermode: 5, 3, nearactiveside
+$userobjectmode: 5, 3, movetoplayer
+$parameters: 5, 3, 8,2,50,2400
+$shape: 5, 3, 11
 111ӾӾӾӾӾӾ00
 111ӾӾӾӾӾӾ 0
 131ӾӾӾӾӾӾ 0
-121ӾӾ     0
+121ӾӾӾ    0
 11100000000
