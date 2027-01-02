@@ -188,15 +188,24 @@ $parameters: 4, 3, 19,11,50,0
 $shape: 4, 3, 11
 $activesides: 5, 3, bottom, left, right, top
 $canfall: 5, 3, yes
-$color1: 5, 3, #B04B3E
-$color2: 5, 3, #EDB7A5
-$color3: 5, 3, #5B2524
+$color1: 5, 3, #3F8F68
+$color2: 5, 3, #BFE3A5
+$color3: 5, 3, #1D4938
 $gameovermode: 5, 3, nearactiveside
 $userobjectmode: 5, 3, movetoplayer
-$parameters: 5, 3, 8,2,50,2400
+$parameters: 5, 3, 20,20,50,2368
 $shape: 5, 3, 11
+$activesides: 6, 3, bottom, left, right, top
+$canfall: 6, 3, yes
+$color1: 6, 3, #B04B3E
+$color2: 6, 3, #EDB7A5
+$color3: 6, 3, #5B2524
+$gameovermode: 6, 3, nearactiveside
+$userobjectmode: 6, 3, movetoplayer
+$parameters: 6, 3, 22,22,50,2400
+$shape: 6, 3, 11
 111ӾӾӾӾӾӾ00
 111ӾӾӾӾӾӾ 0
 131ӾӾӾӾӾӾ 0
-121ӾӾӾ    0
+121ӾӾӾӾ   0
 11100000000
